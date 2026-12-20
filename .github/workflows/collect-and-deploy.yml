@@ -50,6 +50,9 @@ jobs:
       - name: Collect new items from every source
         run: npm run collect
 
+      - name: Write the collection report (shown on this run's Summary page)
+        run: node scripts/run-summary.mjs
+
       - name: Build the site, search index and feeds (and check the feeds)
         run: npm run build
 
@@ -67,6 +70,9 @@ jobs:
             git commit -m "Update collected data ($(TZ=Asia/Kolkata date '+%d %b %Y, %H:%M IST'))"
             git pull --rebase --autostash
             git push
+            echo "New items were saved to data/." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No new items: nothing saved to data/." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Package the site for GitHub Pages
