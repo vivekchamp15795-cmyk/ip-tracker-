@@ -17,6 +17,13 @@ button { cursor: pointer; }
 p, h1, h2, h3, h4, li, dd { overflow-wrap: break-word; }
 table { border-collapse: collapse; }
 
+/* Text links that stand on their own (headlines, list links) get a tap area at least 44px tall.
+   Vertical padding on an inline link enlarges the area you can tap or click without moving
+   any text, because it doesn't change the height of the line. The tappable box starts at
+   roughly the height of the letters (a little over 1em), so padding of (44px - 1em) / 2
+   on each side always reaches at least 44px. */
+.tap { padding-block: max(0px, calc((var(--tap-min) - 1em) / 2)); }
+
 /* Respect readers who ask their device for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

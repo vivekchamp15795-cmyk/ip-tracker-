@@ -26,7 +26,7 @@ const notes = await getNotes();
               {n.data.rights.map((r) => <RightBadge right={r as Right} />)}
               {n.data.ai_assisted && <span class="ai-label">AI-assisted</span>}
             </p>
-            <h2 class="h3"><a href={noteHref(n.id)}>{n.data.title}</a></h2>
+            <h2 class="h3"><a class="tap" href={noteHref(n.id)}>{n.data.title}</a></h2>
             <p class="meta"><time datetime={iso(n.data.date)}>{dateText(n.data.date)}</time></p>
             <p>{n.data.summary}</p>
           </li>

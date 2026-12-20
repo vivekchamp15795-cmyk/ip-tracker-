@@ -21,13 +21,13 @@ const { rows } = Astro.props;
     <li class="speed-row">
       <p class="speed"><span class="mono">{r.speed}</span></p>
       <div class="what">
-        <h3 class="label"><a href={url(r.path)}>{r.label}</a></h3>
+        <h3 class="label"><a class="tap" href={url(r.path)}>{r.label}</a></h3>
         {r.newest
-          ? <p class="newest"><a href={r.newest.href}>{r.newest.title}{r.newest.external && <span class="ext" aria-hidden="true"> ↗</span>}</a></p>
+          ? <p class="newest"><a class="tap" href={r.newest.href}>{r.newest.title}{r.newest.external && <span class="ext" aria-hidden="true"> ↗</span>}</a></p>
           : <p class="newest empty">{r.emptyText}</p>}
       </div>
       {r.count > 1 && (
-        <p class="more"><a href={url(r.path)}>{r.count - 1} more<span class="visually-hidden"> in {r.label}</span> →</a></p>
+        <p class="more"><a href={url(r.path)}>{r.count - 1} more<span class="visually-hidden"> in {r.label}</span><span aria-hidden="true"> →</span></a></p>
       )}
     </li>
   ))}

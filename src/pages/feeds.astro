@@ -28,7 +28,7 @@ const countText = (f: FeedDef) => {
     <section class="card main-feed" aria-labelledby="all-heading">
       <h2 id="all-heading" class="h3">Everything</h2>
       <p>{allFeed.description} <span class="meta">({countText(allFeed)})</span></p>
-      <p class="address"><a href={url(allFeed.path)} class="mono">{absolute(allFeed.path)}</a></p>
+      <p class="address"><a href={url(allFeed.path)} class="mono tap">{absolute(allFeed.path)}</a></p>
     </section>
 
     {groups.map((g) => (

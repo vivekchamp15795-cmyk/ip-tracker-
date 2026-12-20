@@ -13,7 +13,7 @@ const groups = Astro.props.groups.filter((g) => g.links.length);
         <h3 class="group-heading">{g.heading}</h3>
         <ul role="list">
           {g.links.map((l) => (
-            <li><a href={l.href}>{l.title}</a>{l.meta && <span class="meta">{l.meta}</span>}</li>
+            <li><a class="tap" href={l.href}>{l.title}</a>{l.meta && <span class="meta">{l.meta}</span>}</li>
           ))}
         </ul>
       </div>

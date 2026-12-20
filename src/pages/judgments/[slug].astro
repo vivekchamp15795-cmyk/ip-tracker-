@@ -57,7 +57,7 @@ const related = await relatedToJudgment(j);
           <p>{d.why_it_matters}</p>
         </section>
 
-        <p><a class="button button--primary" href={d.official_url}>Read the judgment<span class="visually-hidden"> (official copy)</span> ↗</a></p>
+        <p><a class="button button--primary" href={d.official_url}>Read the judgment<span class="visually-hidden"> (official copy)</span><span aria-hidden="true"> ↗</span></a></p>
         <p class="meta source-note">Opens the official copy on the court or IP Office website.</p>
 
         <Provenance added_on={d.added_on} ai_assisted={d.ai_assisted} reviewed_on={d.reviewed_on} updated_on={d.updated_on} />

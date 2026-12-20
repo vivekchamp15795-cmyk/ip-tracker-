@@ -62,7 +62,7 @@ const speedRows = [
         <section aria-labelledby="judgments-heading">
           <div class="block-head">
             <h2 id="judgments-heading">Judgments to read</h2>
-            <a class="all" href={url('judgments/')}>All judgments →</a>
+            <a class="all" href={url('judgments/')}>All judgments<span aria-hidden="true"> →</span></a>
           </div>
           {judgments.length ? (
             <div class="cards">
@@ -91,7 +91,7 @@ const speedRows = [
           {tracking.length ? (
             <ul class="plain links" role="list">
               {tracking.map((t) => (
-                <li><a href={t.href}>{t.title}</a> <span class="meta"><time datetime={t.date}>{formatDateIST(t.date)}</time></span></li>
+                <li><a class="tap" href={t.href}>{t.title}</a> <span class="meta"><time datetime={t.date}>{formatDateIST(t.date)}</time></span></li>
               ))}
             </ul>
           ) : (

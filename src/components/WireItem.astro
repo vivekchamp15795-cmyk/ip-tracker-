@@ -7,6 +7,7 @@ import RightBadge from './RightBadge.astro';
 import ForumBadge from './ForumBadge.astro';
 import TypeBadge from './TypeBadge.astro';
 import type { Item } from '../lib/types';
+import { langOf } from '../lib/lang';
 import { formatIST, formatDateIST, isNew } from '../lib/time';
 
 interface Props {
@@ -34,7 +35,7 @@ const fresh = forceNew ?? isNew(item.published_at);
   </p>
   <div class="body">
     <p class="title">
-      <a href={item.url} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true"> ↗</span></a>
+      <a href={item.url} class="tap" lang={langOf(item.title)} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true"> ↗</span></a>
     </p>
     {item.summary && <p class="summary">{item.summary}</p>}
     <p class="meta-row">

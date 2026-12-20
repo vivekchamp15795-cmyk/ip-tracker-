@@ -29,7 +29,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     {rights.map((r) => <RightBadge right={r} />)}
     {status && <StatusPill status={status} />}
   </p>
-  <Heading class="title"><a href={href} data-demo={demoState}>{title}</a></Heading>
+  <Heading class="title"><a class="tap" href={href} data-demo={demoState}>{title}</a></Heading>
   <p class="meta">
     {bench && <>{bench} · </>}<time datetime={decided}>{formatDateIST(decided)}</time>
     {caseNumber && <> · <span class="mono">{caseNumber}</span></>}

@@ -32,7 +32,7 @@ const groups = [
             return (
               <li class="card issue">
                 <p><StatusPill status={issue.data.status} /></p>
-                <h3><a href={issueHref(issue.id)}>{issue.data.question}</a></h3>
+                <h3><a class="tap" href={issueHref(issue.id)}>{issue.data.question}</a></h3>
                 <p class="meta">
                   Last moved <time datetime={iso(lastMoved(issue))}>{dateText(lastMoved(issue))}</time>
                   {' '}· followed since <time datetime={iso(issue.data.followed_since)}>{dateText(issue.data.followed_since)}</time>

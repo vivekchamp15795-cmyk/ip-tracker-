@@ -103,7 +103,7 @@ const sections = [
       const subs = (d.sub_results ?? []).filter((sr) => sr.url !== d.url).slice(0, 3);
       return `<li class="result">
         ${label ? `<p class="section">${esc(label)}</p>` : ''}
-        <h2 class="h3 title"><a href="${esc(d.url)}">${esc(d.meta.title ?? d.url)}</a></h2>
+        <h2 class="h3 title"><a class="tap" href="${esc(d.url)}">${esc(d.meta.title ?? d.url)}</a></h2>
         <p class="excerpt">${d.excerpt}</p>
         ${subs.length ? `<ul class="subs" role="list">${subs.map((sr) => `<li><a href="${esc(sr.url)}">${esc(sr.title)}</a>: <span>${sr.excerpt}</span></li>`).join('')}</ul>` : ''}
       </li>`;

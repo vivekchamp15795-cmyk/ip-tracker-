@@ -52,7 +52,7 @@ const METHOD_LABEL: Record<string, string> = {
           {rows.map(({ source, status, health }) => (
             <tr class={`is-${health}`}>
               <th scope="row">
-                <a href={source.homepage ?? source.url}>{source.name}</a>
+                <a class="tap" href={source.homepage ?? source.url}>{source.name}</a>
               </th>
               <td>
                 {FORUMS[source.forum] ?? source.forum} · {JURISDICTIONS[source.jurisdiction] ?? source.jurisdiction}
