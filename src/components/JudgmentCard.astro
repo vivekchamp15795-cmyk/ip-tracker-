@@ -1,0 +1,60 @@
+---
+// A card for one judgment: court, rights, party names (linking to our judgment page),
+// bench and date, case number, a one-sentence holding in our own words, and an optional status.
+import RightBadge from './RightBadge.astro';
+import ForumBadge from './ForumBadge.astro';
+import StatusPill from './StatusPill.astro';
+import type { Right, Forum, Status } from '../lib/taxonomy';
+import { formatDateIST } from '../lib/time';
+
+interface Props {
+  title: string;          // party names, e.g. "Acme Pharma v. Zenith Labs"
+  href: string;           // our judgment page
+  forum: Forum;
+  rights: Right[];
+  decided: string;        // decision date (ISO)
+  holding: string;        // one sentence, our own words
+  bench?: string;         // e.g. "Mini Pushkarna J."
+  caseNumber?: string;    // e.g. "CS(COMM) 123/2026"
+  status?: Status;
+  headingLevel?: 2 | 3;   // 3 inside a section with its own H2 (the usual case)
+  demoState?: 'hover' | 'focus'; // styleguide only
+}
+const { title, href, forum, rights, decided, holding, bench, caseNumber, status, headingLevel = 3, demoState } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+<article class="card judgment-card" data-demo={demoState}>
+  <p class="tags">
+    <ForumBadge forum={forum} />
+    {rights.map((r) => <RightBadge right={r} />)}
+    {status && <StatusPill status={status} />}
+  </p>
+  <Heading class="title"><a href={href} data-demo={demoState}>{title}</a></Heading>
+  <p class="meta">
+    {bench && <>{bench} · </>}<time datetime={decided}>{formatDateIST(decided)}</time>
+    {caseNumber && <> · <span class="mono">{caseNumber}</span></>}
+  </p>
+  <p class="holding"><span class="visually-hidden">Held: </span>{holding}</p>
+</article>
+
+<style>
+  .judgment-card > * + * { margin-top: var(--space-3); }
+  .judgment-card:hover,
+  .judgment-card:has(a:focus-visible),
+  .judgment-card[data-demo] { border-color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .title {
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover,
+  .title a[data-demo='hover'] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .title a[data-demo='focus'] { outline: var(--focus-ring); outline-offset: 2px; }
+  .holding { color: var(--ink); }
+</style>

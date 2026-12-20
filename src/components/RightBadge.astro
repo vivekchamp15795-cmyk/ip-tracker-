@@ -1,0 +1,11 @@
+---
+// A coloured pill naming an IP right, e.g. PATENT. Colour comes from the right's design token;
+// rights without their own colour (plant varieties, confidential information, domain names) use --other.
+import { RIGHTS, rightColour, type Right } from '../lib/taxonomy';
+
+interface Props {
+  right: Right;
+}
+const { right } = Astro.props;
+---
+<span class={`badge badge--${rightColour(right)}`}>{RIGHTS[right]}</span>

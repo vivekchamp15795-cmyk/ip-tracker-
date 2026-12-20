@@ -138,3 +138,24 @@ a:hover { text-decoration-thickness: 2px; }
 .badge--design    { --badge: var(--design); }
 .badge--gi        { --badge: var(--gi); }
 .badge--other     { --badge: var(--other); }
+
+/* Button: plain bordered button for secondary actions like "Clear filters".
+   Add .button--primary for the one main action on a screen. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: var(--text-meta);
+  text-decoration: none;
+}
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.button--primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.button--primary:hover { background: color-mix(in srgb, var(--accent) 85%, var(--ink)); color: var(--surface); }

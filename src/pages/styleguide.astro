@@ -3,6 +3,17 @@
 // It isn't linked from the menu and asks search engines not to list it.
 import Base from '../layouts/Base.astro';
 import { baseColours, rightColours, contrast, mix, aaRating } from '../lib/tokens';
+import RightBadge from '../components/RightBadge.astro';
+import ForumBadge from '../components/ForumBadge.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import StatusPill from '../components/StatusPill.astro';
+import WireItem from '../components/WireItem.astro';
+import JudgmentCard from '../components/JudgmentCard.astro';
+import DeadlineRow from '../components/DeadlineRow.astro';
+import FilterChips from '../components/FilterChips.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { RIGHTS, FORUMS, TYPES, STATUSES, type Right, type Forum, type ItemType, type Status } from '../lib/taxonomy';
+import type { Item } from '../lib/types';
 
 // Background colours that text is never placed on, so contrast doesn't apply to them as text.
 const notText = new Set(['paper', 'surface', 'rule']);
@@ -23,6 +34,77 @@ const typeScale = [
 
 const spacing = [4, 8, 12, 16, 24, 32, 48, 64];
 const themes = ['light', 'dark'] as const;
+
+// ---- Demo data for the components section (made up; not real cases or notices) ----
+const allRights = Object.keys(RIGHTS) as Right[];
+const allForums = Object.keys(FORUMS) as Forum[];
+const allTypes = Object.keys(TYPES) as ItemType[];
+const allStatuses = Object.keys(STATUSES) as Status[];
+
+const now = Date.now();
+const minutesAgo = (m: number) => new Date(now - m * 60_000).toISOString();
+const demoItems: { item: Item; sourceName: string; forceNew: boolean; note: string; demoState?: 'hover' | 'focus' }[] = [
+  {
+    note: 'New (under 2 hours old)',
+    forceNew: true,
+    sourceName: 'IP India',
+    item: {
+      id: 'demo-1', url: '#components', source_id: 'demo', published_at: minutesAgo(35), fetched_at: minutesAgo(30),
+      title: 'Public notice: revised fee schedule for trade mark filings (sample)',
+      right: ['trademark'], forum: 'ip-office', jurisdiction: 'in', type: 'notice',
+    },
+  },
+  {
+    note: 'Older, with our one-line summary, two rights',
+    forceNew: false,
+    sourceName: 'Delhi High Court',
+    item: {
+      id: 'demo-2', url: '#components', source_id: 'demo', published_at: minutesAgo(60 * 9), fetched_at: minutesAgo(60 * 9),
+      title: 'Sample Pharma v. Example Labs: interim injunction on look-alike packaging',
+      summary: 'Sample summary in our own words: the court found the trade dress deceptively similar and restrained sales.',
+      right: ['trademark', 'design'], forum: 'hc-delhi', jurisdiction: 'in', type: 'judgment',
+    },
+  },
+  {
+    note: 'Title link in hover state',
+    forceNew: false,
+    demoState: 'hover',
+    sourceName: 'WIPO',
+    item: {
+      id: 'demo-3', url: '#components', source_id: 'demo', published_at: minutesAgo(60 * 26), fetched_at: minutesAgo(60 * 26),
+      title: 'Sample: diplomatic conference adopts new treaty text',
+      right: ['patent'], forum: 'treaty', jurisdiction: 'intl', type: 'law',
+    },
+  },
+  {
+    note: 'Title link in keyboard-focus state',
+    forceNew: false,
+    demoState: 'focus',
+    sourceName: 'EUIPO',
+    item: {
+      id: 'demo-4', url: '#components', source_id: 'demo', published_at: minutesAgo(60 * 50), fetched_at: minutesAgo(60 * 50),
+      title: 'Sample: consultation opens on GI protection for craft products',
+      right: ['gi'], forum: 'foreign', jurisdiction: 'eu', type: 'consultation',
+    },
+  },
+];
+
+// Deadlines counted from today's date in India, so the demo always shows each state.
+const istToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(now));
+const inDays = (d: number) => {
+  const [y, m, day] = istToday.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, day + d)).toISOString().slice(0, 10);
+};
+const demoDeadlines = [
+  { days: 0, label: 'Sample: comments due today on draft rules' },
+  { days: 1, label: 'Sample: e-KYC deadline for IP agents' },
+  { days: 3, label: 'Sample: last day to file opposition (3 days: still orange)' },
+  { days: 4, label: 'Sample: consultation closes (4 days: normal)' },
+  { days: 21, label: 'Sample: hearing date we follow' },
+  { days: -2, label: 'Sample: consultation that has closed' },
+];
+
+const rightOptions = (['patent', 'trademark', 'copyright', 'design', 'gi'] as Right[]).map((r, i) => ({ value: r, label: RIGHTS[r], count: [12, 31, 8, 4, 2][i] }));
 ---
 <Base title="Styleguide" noindex description="Design tokens for IP Unpacked: colours, type, badges and both themes.">
   <div class="sg">
@@ -155,17 +237,19 @@ const themes = ['light', 'dark'] as const;
         {themes.map((t) => (
           <div class="theme-panel" data-theme={t}>
             <p class="meta theme-name">{t === 'light' ? 'Light' : 'Dark'}</p>
-            <article class="card demo-card">
-              <p class="badges">
-                <span class="badge badge--trademark">Trade mark</span>
-                <span class="badge badge--other">Delhi HC</span>
-              </p>
-              <p class="h3">Court restrains look-alike pharma mark</p>
-              <p class="meta"><time>20 Dec 2026, 14:30 IST</time> · <a href="#themes">Source name</a></p>
-              <p>Body text with an <a href="#themes">inline link</a> and a citation <span class="mono">CS(COMM) 123/2026</span>.</p>
-              <p class="alert-text">Consultation closes in 3 days</p>
-              <p><button type="button" class="demo-btn">A button (Tab to it)</button></p>
-            </article>
+            <JudgmentCard
+              title="Sample Pharma v. Example Labs"
+              href="#themes"
+              forum="hc-delhi"
+              rights={['trademark']}
+              decided="2026-12-18"
+              caseNumber="CS(COMM) 123/2026"
+              status="decided"
+              holding="Body text: a look-alike pack was deceptively similar; interim injunction granted."
+            />
+            <p class="badges">{allStatuses.map((st) => <StatusPill status={st} />)}</p>
+            <FilterChips legend={`Chips (${t})`} name={`sg-theme-${t}`} type="checkbox" options={rightOptions.slice(0, 3)} selected={['trademark']} />
+            <p><button type="button" class="button">A button (Tab to it)</button> <button type="button" class="button button--primary">Primary</button></p>
             <p class="badges all-badges">
               {rightColours.map((c) => (
                 <span class={`badge badge--${c.name}`}>{c.name === 'gi' ? 'GI' : c.name === 'trademark' ? 'Trade mark' : c.name}</span>
@@ -178,6 +262,130 @@ const themes = ['light', 'dark'] as const;
             </div>
           </div>
         ))}
+      </div>
+    </section>
+
+    <!-- 6. Components -->
+    <section aria-labelledby="components" class="components">
+      <h2 id="components">Components</h2>
+      <p class="meta">Every component in each of its states. Hover and focus are shown pinned on, so you can see them without a mouse; the live ones respond too. All demo content is made up.</p>
+
+      <div class="demo">
+        <h3>RightBadge</h3>
+        <p class="meta"><code>&lt;RightBadge right="patent" /&gt;</code> · plant varieties, confidential information and domain names share the "other" colour.</p>
+        <p class="row">{allRights.map((r) => <RightBadge right={r} />)}</p>
+      </div>
+
+      <div class="demo">
+        <h3>ForumBadge</h3>
+        <p class="meta"><code>&lt;ForumBadge forum="hc-delhi" /&gt;</code></p>
+        <p class="row">{allForums.map((f) => <ForumBadge forum={f} />)}</p>
+      </div>
+
+      <div class="demo">
+        <h3>TypeBadge</h3>
+        <p class="meta"><code>&lt;TypeBadge type="judgment" /&gt;</code> · hover a badge for the full type name.</p>
+        <p class="row">{allTypes.map((t) => <TypeBadge type={t} />)}</p>
+      </div>
+
+      <div class="demo">
+        <h3>StatusPill</h3>
+        <p class="meta"><code>&lt;StatusPill status="stayed" /&gt;</code> · each status differs by fill, outline or dot as well as colour.</p>
+        <p class="row">{allStatuses.map((st) => <StatusPill status={st} />)}</p>
+      </div>
+
+      <div class="demo">
+        <h3>WireItem</h3>
+        <p class="meta"><code>&lt;WireItem item={'{item}'} sourceName="IP India" /&gt;</code> · the orange dot marks items under 2 hours old.</p>
+        <ul class="plain" role="list">
+          {demoItems.map((d) => (
+            <li>
+              <p class="state-note">{d.note}</p>
+              <WireItem item={d.item} sourceName={d.sourceName} forceNew={d.forceNew} demoState={d.demoState} />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>JudgmentCard</h3>
+        <p class="meta"><code>&lt;JudgmentCard title=… href=… forum="hc-delhi" rights={'{[…]}'} decided=… holding=… /&gt;</code></p>
+        <div class="card-grid">
+          <div>
+            <p class="state-note">Default</p>
+            <JudgmentCard
+              title="Sample Pharma v. Example Labs"
+              href="#components"
+              forum="hc-delhi"
+              rights={['trademark']}
+              decided="2026-12-18"
+              bench="Sample J."
+              caseNumber="CS(COMM) 123/2026"
+              status="decided"
+              holding="Sample holding: a look-alike pack for the same medicine was deceptively similar; interim injunction granted."
+            />
+          </div>
+          <div>
+            <p class="state-note">Hover</p>
+            <JudgmentCard
+              title="Example Seeds v. Union of India"
+              href="#components"
+              forum="sc"
+              rights={['plant-varieties', 'patent']}
+              decided="2026-12-11"
+              status="appealed"
+              demoState="hover"
+              holding="Sample holding: the registration question was sent back to the Registrar for fresh consideration."
+            />
+          </div>
+          <div>
+            <p class="state-note">Keyboard focus</p>
+            <JudgmentCard
+              title="Sample Music v. Demo Streaming"
+              href="#components"
+              forum="hc-bombay"
+              rights={['copyright']}
+              decided="2026-12-02"
+              caseNumber="IA(L) 4567/2026"
+              status="stayed"
+              demoState="focus"
+              holding="Sample holding: the order restraining streaming is stayed pending appeal."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>DeadlineRow</h3>
+        <p class="meta"><code>&lt;DeadlineRow date="2026-12-24" label=… href=… /&gt;</code> · 3 days or fewer turns orange with a warning icon.</p>
+        <ul class="plain" role="list">
+          {demoDeadlines.map((d) => (
+            <li><DeadlineRow date={inDays(d.days)} label={d.label} href={d.days === 1 ? '#components' : undefined} /></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="demo">
+        <h3>FilterChips</h3>
+        <p class="meta"><code>&lt;FilterChips legend="Right" name="right" type="checkbox" options={'{[…]}'} /&gt;</code> · real checkboxes and radio buttons drawn as chips. Try them with the mouse and with Tab, Space and arrow keys.</p>
+        <div class="stack">
+          <FilterChips legend="Right (checkbox: pick any)" name="sg-right" type="checkbox" options={rightOptions} selected={['trademark']} />
+          <FilterChips legend="Where (radio: pick one)" name="sg-where" type="radio"
+            options={[{ value: 'all', label: 'All' }, { value: 'in', label: 'India' }, { value: 'global', label: 'Global' }]}
+            selected={['in']} />
+          <FilterChips legend="States, pinned: default · hover · focus · selected" name="sg-states" type="checkbox"
+            options={[{ value: 'a', label: 'Default' }, { value: 'b', label: 'Hover' }, { value: 'c', label: 'Focus' }, { value: 'd', label: 'Selected' }]}
+            selected={['d']}
+            demo={{ b: 'hover', c: 'focus' }} />
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>EmptyState</h3>
+        <p class="meta"><code>&lt;EmptyState title=… message=…&gt;…action…&lt;/EmptyState&gt;</code></p>
+        <EmptyState title="Nothing matches these filters" message="No items in the last 72 hours match Design + Calcutta HC. Try removing a filter.">
+          <button type="button" class="button">Clear filters</button>
+        </EmptyState>
       </div>
     </section>
   </div>
@@ -222,17 +430,26 @@ const themes = ['light', 'dark'] as const;
   .theme-panel { padding: var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius-card); }
   .theme-panel > * + * { margin-top: var(--space-4); }
   .theme-name { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
-  .demo-card > * + * { margin-top: var(--space-3); }
   .badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .alert-text { color: var(--alert); font-weight: 500; }
-  .demo-btn {
-    min-height: var(--tap-min);
-    padding: 0 var(--space-4);
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-card);
-  }
   .swatches { display: flex; gap: var(--space-2); }
   .mini-swatch { width: 28px; height: 28px; border-radius: var(--radius-card); border: 1px solid var(--rule); }
+
+  /* Components section */
+  .components > .demo { padding-top: var(--space-6); border-top: 1px solid var(--rule); }
+  .demo > * + * { margin-top: var(--space-3); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .plain { padding: 0; list-style: none; }
+  .state-note {
+    margin-top: var(--space-4);
+    font-size: var(--text-badge);
+    line-height: var(--leading-badge);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .plain > li:first-child .state-note, .card-grid .state-note { margin-top: 0; margin-bottom: var(--space-2); }
+  .card-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+  .stack > * + * { margin-top: var(--space-5); }
 </style>

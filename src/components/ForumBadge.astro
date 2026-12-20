@@ -1,0 +1,28 @@
+---
+// Names the court or office, e.g. DELHI HC. Outlined and neutral, so it never competes with the right's colour.
+import { FORUMS, type Forum } from '../lib/taxonomy';
+
+interface Props {
+  forum: Forum;
+}
+const { forum } = Astro.props;
+---
+<span class="forum-badge">{FORUMS[forum]}</span>
+
+<style>
+  .forum-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--text-badge);
+    line-height: var(--leading-badge);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+// One line on the Live wire: time, badges, headline (linking to the source), source name.
+// Items under 2 hours old get an orange "new" dot. Because a built page stays online for a while,
+// a small script re-checks the age in the reader's browser and removes the dot once it's 2 hours old.
+// Only the headline and our own one-line summary are ever shown (CLAUDE.md data rule).
+import RightBadge from './RightBadge.astro';
+import ForumBadge from './ForumBadge.astro';
+import TypeBadge from './TypeBadge.astro';
+import type { Item } from '../lib/types';
+import { formatIST, isNew } from '../lib/time';
+
+interface Props {
+  item: Item;
+  sourceName: string;
+  /** Styleguide only: force the dot on or off, and show the title link's hover/focus look. */
+  forceNew?: boolean;
+  demoState?: 'hover' | 'focus';
+}
+const { item, sourceName, forceNew, demoState } = Astro.props;
+const fresh = forceNew ?? isNew(item.published_at);
+---
+<article
+  class="wire-item"
+  data-wire-item
+  data-published={item.published_at}
+  data-new-fixed={forceNew === undefined ? undefined : String(forceNew)}
+>
+  <p class="when">
+    <span class="new" data-new-marker hidden={!fresh}>
+      <span class="dot" aria-hidden="true"></span><span class="visually-hidden">New: </span>
+    </span>
+    <time datetime={item.published_at}>{formatIST(item.published_at)}</time>
+  </p>
+  <div class="body">
+    <p class="title">
+      <a href={item.url} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true"> ↗</span></a>
+    </p>
+    {item.summary && <p class="summary">{item.summary}</p>}
+    <p class="meta-row">
+      {item.right.map((r) => <RightBadge right={r} />)}
+      <ForumBadge forum={item.forum} />
+      <TypeBadge type={item.type} />
+      <span class="source">{sourceName}</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  .wire-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 640px) {
+    .wire-item { grid-template-columns: 13rem 1fr; }
+  }
+  .when {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    padding-top: 3px;
+    white-space: nowrap;
+  }
+  .new[hidden] { display: none; }
+  .dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--alert);
+  }
+  .body > * + * { margin-top: var(--space-1); }
+  .title { font-weight: 500; }
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .title a:hover,
+  .title a[data-demo='hover'] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .title a[data-demo='focus'] { outline: var(--focus-ring); outline-offset: 2px; }
+  .ext { color: var(--muted); font-weight: 400; }
+  .summary { color: var(--ink); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+  .source { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+</style>
+
+<script>
+  import { isNew } from '../lib/time';
+  // Recheck "new" against the reader's clock; skip items the styleguide pinned on purpose.
+  document.querySelectorAll<HTMLElement>('[data-wire-item]').forEach((el) => {
+    if (el.dataset.newFixed) return;
+    const marker = el.querySelector<HTMLElement>('[data-new-marker]');
+    if (marker) marker.hidden = !isNew(el.dataset.published);
+  });
+</script>

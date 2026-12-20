@@ -1,0 +1,126 @@
+---
+// A labelled group of filter chips. Each chip is a real radio button or checkbox (so keyboards,
+// screen readers and forms all work), hidden visually and drawn as a pill.
+// - radio: pick one (e.g. India / Global / All). Arrow keys move between chips.
+// - checkbox: pick any number (e.g. Patent + Trade mark). Space toggles a chip.
+// Selected chips get a teal fill AND a tick, so selection isn't shown by colour alone.
+interface Option {
+  value: string;
+  label: string;
+  count?: number;        // optional number of matching items
+}
+interface Props {
+  legend: string;        // the group's label, read out by screen readers and shown above the chips
+  name: string;          // form field name, e.g. "right" (also used in the page address later)
+  type?: 'radio' | 'checkbox';
+  options: Option[];
+  selected?: string[];
+  hideLegend?: boolean;  // keep the label for screen readers only
+  /** Styleguide only: show a chip's hover or focus look without hovering. */
+  demo?: Record<string, 'hover' | 'focus'>;
+}
+const { legend, name, type = 'checkbox', options, selected = [], hideLegend = false, demo = {} } = Astro.props;
+const groupId = `chips-${name}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<fieldset class="chips" data-filter-group={name}>
+  <legend class:list={['legend', { 'visually-hidden': hideLegend }]}>{legend}</legend>
+  <div class="chip-list">
+    {options.map((opt) => {
+      const id = `${groupId}-${opt.value}`;
+      return (
+        <label class="chip" for={id} data-demo={demo[opt.value]}>
+          <input
+            id={id}
+            class="chip-input"
+            type={type}
+            name={name}
+            value={opt.value}
+            checked={selected.includes(opt.value)}
+          />
+          <span class="chip-face">
+            <svg class="tick" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+              <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {opt.label}
+            {opt.count !== undefined && <span class="count">{opt.count}</span>}
+          </span>
+        </label>
+      );
+    })}
+  </div>
+</fieldset>
+
+<style>
+  .chips { border: 0; padding: 0; min-width: 0; }
+  .legend {
+    padding: 0;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  /* The label is the 44px tap target; the pill is drawn inside it. */
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    cursor: pointer;
+  }
+  /* Real input stays in the page for keyboards and screen readers, but invisible. */
+  .chip-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip-face {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tick { display: none; }
+  .count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  /* Hover */
+  .chip:hover .chip-face,
+  .chip[data-demo='hover'] .chip-face {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  /* Keyboard focus: the standard 2px teal outline, drawn around the pill */
+  .chip-input:focus-visible + .chip-face,
+  .chip[data-demo='focus'] .chip-face {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  /* Selected: teal fill, contrasting text and a tick */
+  .chip-input:checked + .chip-face {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+  .chip-input:checked + .chip-face .tick { display: block; }
+  .chip-input:checked + .chip-face .count { color: inherit; }
+  .chip:hover .chip-input:checked + .chip-face { background: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
+</style>

@@ -1,0 +1,42 @@
+---
+// Shown when a list has nothing to show (e.g. filters with no matches).
+// Put an action in the slot, such as a "Clear filters" button or a link.
+interface Props {
+  title: string;
+  message?: string;
+}
+const { title, message } = Astro.props;
+---
+<div class="empty-state" role="status">
+  <svg class="icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
+    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <path d="M20 20l-3.5-3.5M8 11h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+  </svg>
+  <p class="title">{title}</p>
+  {message && <p class="message">{message}</p>}
+  <div class="actions"><slot /></div>
+</div>
+
+<style>
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-7) var(--space-5);
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    text-align: center;
+  }
+  .icon { color: var(--muted); }
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+  }
+  .message { color: var(--muted); max-width: 32rem; }
+  .actions:empty { display: none; }
+  .actions { margin-top: var(--space-2); }
+</style>

@@ -1,0 +1,68 @@
+---
+// Where a matter stands: Pending, Decided, Stayed, Appealed, In force, Consultation open.
+// Fully rounded (badges are only slightly rounded), and each status differs in fill or outline,
+// not only in colour, so it reads in greyscale too. All pairs pass WCAG AA contrast.
+import { STATUSES, type Status } from '../lib/taxonomy';
+
+interface Props {
+  status: Status;
+}
+const { status } = Astro.props;
+---
+<span class={`status-pill status-pill--${status}`}>{STATUSES[status]}</span>
+
+<style>
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 1px var(--space-3);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: var(--text-badge);
+    line-height: var(--leading-badge);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* Waiting: quiet grey tint */
+  .status-pill--pending {
+    background: color-mix(in srgb, var(--muted) var(--tint), var(--surface));
+    color: var(--muted);
+  }
+  /* Settled by the court: teal tint */
+  .status-pill--decided {
+    background: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
+    color: var(--accent);
+  }
+  /* On hold: dashed orange outline (orange text on an orange tint would fail contrast) */
+  .status-pill--stayed {
+    background: var(--surface);
+    border-color: var(--alert);
+    border-style: dashed;
+    color: var(--alert);
+  }
+  /* Gone to a higher court: ink outline */
+  .status-pill--appealed {
+    background: var(--surface);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  /* Law now applies: solid teal */
+  .status-pill--in-force {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  /* Open for comments: orange outline with a dot, because it has a deadline */
+  .status-pill--consultation-open {
+    background: var(--surface);
+    border-color: var(--alert);
+    color: var(--alert);
+  }
+  .status-pill--consultation-open::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+</style>

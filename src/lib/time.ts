@@ -43,3 +43,37 @@ export function isStale(iso: string | null | undefined, now: number = Date.now()
   const t = iso ? new Date(iso).getTime() : NaN;
   return Number.isNaN(t) || now - t > STALE_AFTER_MS;
 }
+
+/** How recent an item must be to get the "new" dot (2 hours). */
+export const NEW_WITHIN_MS = 2 * 60 * 60 * 1000;
+
+/** True if `iso` is within the last 2 hours of `now` (and not in the future by more than a minute). */
+export function isNew(iso: string | null | undefined, now: number = Date.now()): boolean {
+  const t = iso ? new Date(iso).getTime() : NaN;
+  if (Number.isNaN(t)) return false;
+  const age = now - t;
+  return age >= -60_000 && age <= NEW_WITHIN_MS;
+}
+
+// Calendar date in India as "YYYY-MM-DD" (en-CA happens to format dates that way).
+const dayKeyFormat = new Intl.DateTimeFormat('en-CA', { timeZone: IST, year: 'numeric', month: '2-digit', day: '2-digit' });
+function istDayNumber(date: Date): number {
+  const [y, m, d] = dayKeyFormat.format(date).split('-').map(Number);
+  return Date.UTC(y, m - 1, d) / 86_400_000;
+}
+
+/**
+ * Whole calendar days from today (in India) until `iso`: 0 = today, 1 = tomorrow, -1 = yesterday.
+ * Counts calendar days, not 24-hour blocks, so a deadline "tomorrow at 10am" is always 1.
+ */
+export function daysUntilIST(iso: string, now: number = Date.now()): number {
+  return istDayNumber(new Date(iso)) - istDayNumber(new Date(now));
+}
+
+/** "Today", "Tomorrow", "4 days left", "Closed". */
+export function daysLeftLabel(days: number): string {
+  if (days < 0) return 'Closed';
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Tomorrow';
+  return `${days} days left`;
+}
