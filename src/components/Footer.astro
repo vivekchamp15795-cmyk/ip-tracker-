@@ -1,0 +1,21 @@
+---
+// Site footer. The "not legal advice" line appears on every page (a must-have in CLAUDE.md).
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <p class="meta">
+      IP Unpacked is for information only. It is not legal advice and does not create an advocate–client relationship.
+    </p>
+    <p class="meta">© {year} IP Unpacked. Fonts: IBM Plex, SIL Open Font Licence.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+  .site-footer p + p { margin-top: var(--space-2); }
+</style>

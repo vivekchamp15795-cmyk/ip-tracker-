@@ -1,0 +1,109 @@
+/*
+  Design tokens for IP Unpacked: the single place where colours, fonts and spacing are defined.
+  Every other style uses these names (e.g. var(--accent)), so changing a value here changes the whole site.
+  Values come from CLAUDE.md. If you change one here, change it there too (and in src/lib/tokens.ts,
+  which only feeds the /styleguide/ page).
+
+  How light/dark works:
+  - Light values are the default.
+  - Dark values apply when the reader's device is set to dark AND they haven't picked light on our toggle,
+    or when they picked dark on our toggle (data-theme="dark" on <html>).
+  - data-theme can also be put on any element to force a theme inside it (the styleguide uses this).
+*/
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --paper: #FAF8F3;     /* page background */
+  --surface: #FFFFFF;   /* cards, filter bar */
+  --ink: #1B2433;       /* main text */
+  --muted: #5B6573;     /* meta text */
+  --rule: #D9D4C7;      /* borders, dividers */
+  --accent: #0F766E;    /* links, active filters, wordmark */
+  --alert: #C2410C;     /* deadlines, stale-data warning, "new" dot */
+
+  /* One colour per type of IP right (used for badges) */
+  --patent: #1D4ED8;
+  --trademark: #7C3AED;
+  --copyright: #047857;
+  --design: #BE185D;
+  --gi: #92400E;
+  --other: #475569;
+}
+
+/* Dark values, written once and used by the two dark rules below. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #12161C;
+  --surface: #1A2029;
+  --ink: #E6E9EE;
+  --muted: #9AA3AF;
+  --rule: #2C3440;
+  --accent: #2DD4BF;
+  --alert: #FB923C;
+  --patent: #60A5FA;
+  --trademark: #A78BFA;
+  --copyright: #34D399;
+  --design: #F472B6;
+  --gi: #FBBF24;
+  --other: #94A3B8;
+}
+
+/* Device set to dark and no choice made on our toggle: use the dark values. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #12161C;
+    --surface: #1A2029;
+    --ink: #E6E9EE;
+    --muted: #9AA3AF;
+    --rule: #2C3440;
+    --accent: #2DD4BF;
+    --alert: #FB923C;
+    --patent: #60A5FA;
+    --trademark: #A78BFA;
+    --copyright: #34D399;
+    --design: #F472B6;
+    --gi: #FBBF24;
+    --other: #94A3B8;
+  }
+}
+
+/* Everything below is the same in both themes. */
+:root {
+  /* Fonts (self-hosted in /public/fonts; the fallbacks are used while they load) */
+  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, "Courier New", monospace;
+
+  /* Type scale: size / line height */
+  --text-h1: 2.25rem;     --leading-h1: 2.75rem;    /* 36 / 44 */
+  --text-h2: 1.75rem;     --leading-h2: 2.25rem;    /* 28 / 36 */
+  --text-h3: 1.25rem;     --leading-h3: 1.75rem;    /* 20 / 28 */
+  --text-lead: 1.125rem;  --leading-lead: 1.75rem;  /* 18 / 28 */
+  --text-body: 1rem;      --leading-body: 1.625rem; /* 16 / 26 */
+  --text-meta: 0.8125rem; --leading-meta: 1.25rem;  /* 13 / 20 */
+  --text-badge: 0.75rem;  --leading-badge: 1rem;    /* 12 / 16 */
+
+  /* Spacing: 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Layout and shapes */
+  --container: 1200px;
+  --radius-card: 6px;
+  --radius-pill: 8px;
+  --tap-min: 44px;   /* smallest size for anything you click or tap */
+  --focus-ring: 2px solid var(--accent);
+
+  /* Badge background: 12% of the right's colour mixed into the card colour */
+  --tint: 12%;
+}

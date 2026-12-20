@@ -3,8 +3,12 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base>
-  <main>
+  <div class="prose intro">
     <h1>IP Unpacked: the updates from IP law</h1>
-    <p>India-first tracker of intellectual property law developments. Coming soon.</p>
-  </main>
+    <p class="lead">India-first tracker of intellectual property law developments. Coming soon.</p>
+  </div>
 </Base>
+
+<style>
+  .intro { padding-block: var(--space-7); }
+</style>

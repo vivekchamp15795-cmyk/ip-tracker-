@@ -1,0 +1,238 @@
+---
+// Styleguide: a reference page showing every design token in use, in both themes.
+// It isn't linked from the menu and asks search engines not to list it.
+import Base from '../layouts/Base.astro';
+import { baseColours, rightColours, contrast, mix, aaRating } from '../lib/tokens';
+
+// Background colours that text is never placed on, so contrast doesn't apply to them as text.
+const notText = new Set(['paper', 'surface', 'rule']);
+
+// Contrast of a colour against the page background, in light and dark.
+const paper = baseColours.find((c) => c.name === 'paper')!;
+const surface = baseColours.find((c) => c.name === 'surface')!;
+
+const typeScale = [
+  { token: 'h1', label: 'H1', spec: '36 / 44 · Plex Serif 600', sample: 'Delhi High Court restrains look-alike mark', cls: 'h1' },
+  { token: 'h2', label: 'H2', spec: '28 / 36 · Plex Serif 600', sample: 'Judgments to read this week', cls: 'h2' },
+  { token: 'h3', label: 'H3', spec: '20 / 28 · Plex Serif 600', sample: 'Pre-suit mediation in IP suits', cls: 'h3' },
+  { token: 'lead', label: 'Lead', spec: '18 / 28 · Plex Sans 400', sample: 'New IP law developments, India first, updated every 30 minutes.', cls: 'lead' },
+  { token: 'body', label: 'Body', spec: '16 / 26 · Plex Sans 400', sample: 'The court held that the marks were deceptively similar, given the identical trade channels.', cls: '' },
+  { token: 'meta', label: 'Meta', spec: '13 / 20 · Plex Sans 400, muted', sample: 'SpicyIP · 2 hours ago', cls: 'meta' },
+  { token: 'mono', label: 'Mono', spec: '13 / 20 · Plex Mono 400', sample: 'CS(COMM) 123/2026 · 2026:DHC:4567', cls: 'mono' },
+];
+
+const spacing = [4, 8, 12, 16, 24, 32, 48, 64];
+const themes = ['light', 'dark'] as const;
+---
+<Base title="Styleguide" noindex description="Design tokens for IP Unpacked: colours, type, badges and both themes.">
+  <div class="sg">
+    <header class="prose sg-intro">
+      <h1>Styleguide</h1>
+      <p class="lead">Every colour, type size and badge the site uses, in light and dark. Values come from <code>src/styles/tokens.css</code>.</p>
+      <p class="meta">Contrast is checked against WCAG AA: 4.5:1 for normal text, 3:1 for large text and borders.</p>
+    </header>
+
+    <!-- 1. Colours -->
+    <section aria-labelledby="colours">
+      <h2 id="colours">Colours</h2>
+      <div class="table-wrap">
+        <table class="sg-table">
+          <caption class="visually-hidden">Base colours in light and dark, with text contrast against the page background</caption>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Used for</th>
+              <th scope="col">Light</th>
+              <th scope="col">Dark</th>
+            </tr>
+          </thead>
+          <tbody>
+            {baseColours.map((c) => (
+              <tr>
+                <th scope="row"><code>--{c.name}</code></th>
+                <td>{c.use}</td>
+                {themes.map((t) => {
+                  const hex = c[t];
+                  const ratio = notText.has(c.name) ? null : contrast(hex, paper[t]);
+                  return (
+                    <td>
+                      <span class="swatch-row">
+                        <span class="swatch" style={`background:${hex}`} aria-hidden="true"></span>
+                        <span>
+                          <code>{hex}</code>
+                          {ratio !== null && (
+                            <span class={`rating rating--${aaRating(ratio) === 'Pass' ? 'ok' : 'warn'}`}>
+                              {ratio.toFixed(1)}:1 on paper · {aaRating(ratio)}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Rights badges -->
+    <section aria-labelledby="badges">
+      <h2 id="badges">Rights and badge colours</h2>
+      <p class="meta">Badge background is a 12% tint of the right's colour mixed into <code>--surface</code>; the text is the right's colour.</p>
+      <div class="table-wrap">
+        <table class="sg-table">
+          <caption class="visually-hidden">IP right colours with badge text contrast in light and dark</caption>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Right</th>
+              <th scope="col">Light</th>
+              <th scope="col">Dark</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rightColours.map((c) => (
+              <tr>
+                <th scope="row"><code>--{c.name}</code></th>
+                <td>{c.use}</td>
+                {themes.map((t) => {
+                  const ratio = contrast(c[t], mix(c[t], surface[t], 12));
+                  return (
+                    <td data-theme={t} class="badge-cell">
+                      <span class={`badge badge--${c.name}`}>{c.name === 'gi' ? 'GI' : c.name === 'trademark' ? 'Trade mark' : c.name}</span>
+                      <code>{c[t]}</code>
+                      <span class={`rating rating--${aaRating(ratio) === 'Pass' ? 'ok' : 'warn'}`}>{ratio.toFixed(1)}:1 · {aaRating(ratio)}</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Type scale -->
+    <section aria-labelledby="type">
+      <h2 id="type">Type scale</h2>
+      <ul class="type-list" role="list">
+        {typeScale.map((t) => (
+          <li class="type-row">
+            <p class="meta type-spec"><strong>{t.label}</strong> · {t.spec}</p>
+            {/* Shown as <p> with a class so the page keeps a single real H1 */}
+            <p class={t.cls}>{t.sample}</p>
+          </li>
+        ))}
+        <li class="type-row">
+          <p class="meta type-spec"><strong>Badge</strong> · 12 / 16 · Plex Sans 500, uppercase, 0.04em</p>
+          <p><span class="badge badge--patent">Patent</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Spacing -->
+    <section aria-labelledby="spacing">
+      <h2 id="spacing">Spacing</h2>
+      <p class="meta">4px base. Steps <code>--space-1</code> to <code>--space-8</code>.</p>
+      <ul class="space-list" role="list">
+        {spacing.map((px, i) => (
+          <li>
+            <code>--space-{i + 1}</code>
+            <span class="space-bar" style={`width:${px}px`} aria-hidden="true"></span>
+            <span class="meta">{px}px</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 5. Both themes side by side -->
+    <section aria-labelledby="themes">
+      <h2 id="themes">Both themes</h2>
+      <p class="meta">The same components drawn in light and dark, whatever the toggle above says.</p>
+      <div class="theme-grid">
+        {themes.map((t) => (
+          <div class="theme-panel" data-theme={t}>
+            <p class="meta theme-name">{t === 'light' ? 'Light' : 'Dark'}</p>
+            <article class="card demo-card">
+              <p class="badges">
+                <span class="badge badge--trademark">Trade mark</span>
+                <span class="badge badge--other">Delhi HC</span>
+              </p>
+              <p class="h3">Court restrains look-alike pharma mark</p>
+              <p class="meta"><time>20 Dec 2026, 14:30 IST</time> · <a href="#themes">Source name</a></p>
+              <p>Body text with an <a href="#themes">inline link</a> and a citation <span class="mono">CS(COMM) 123/2026</span>.</p>
+              <p class="alert-text">Consultation closes in 3 days</p>
+              <p><button type="button" class="demo-btn">A button (Tab to it)</button></p>
+            </article>
+            <p class="badges all-badges">
+              {rightColours.map((c) => (
+                <span class={`badge badge--${c.name}`}>{c.name === 'gi' ? 'GI' : c.name === 'trademark' ? 'Trade mark' : c.name}</span>
+              ))}
+            </p>
+            <div class="swatches" aria-hidden="true">
+              {baseColours.map((c) => (
+                <span class="mini-swatch" style={`background:var(--${c.name})`} title={`--${c.name}`}></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sg { padding-block: var(--space-7); }
+  .sg > * + * { margin-top: var(--space-7); }
+  .sg section > * + * { margin-top: var(--space-4); }
+
+  /* Tables scroll sideways on phones instead of squashing. */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--surface); }
+  .sg-table { width: 100%; font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .sg-table th, .sg-table td { text-align: left; vertical-align: middle; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--rule); }
+  .sg-table thead th { font-weight: 500; color: var(--muted); }
+  .sg-table tbody tr:last-child > * { border-bottom: 0; }
+  .sg-table th[scope="row"] { font-weight: 400; white-space: nowrap; }
+
+  .swatch-row { display: flex; align-items: center; gap: var(--space-3); }
+  .swatch-row > span:last-child { display: flex; flex-direction: column; }
+  .swatch { width: 32px; height: 32px; flex: none; border-radius: var(--radius-card); border: 1px solid var(--rule); }
+
+  /* Each cell repaints itself in its theme, so badges sit on the right card colour. */
+  .badge-cell { background: var(--surface); }
+  .badge-cell > * + * { margin-left: var(--space-2); }
+
+  .rating { font-size: var(--text-meta); }
+  .rating--ok { color: var(--muted); }
+  .rating--warn { color: var(--alert); font-weight: 500; }
+
+  .type-list { padding: 0; list-style: none; }
+  .type-row { padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+  .type-spec { margin-bottom: var(--space-1); }
+
+  .space-list { padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+  .space-list li { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: var(--space-3); }
+  .space-list li .meta { grid-column: 2; }
+  .space-bar { display: block; height: 12px; background: var(--accent); border-radius: 2px; }
+
+  .theme-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 1024px) { .theme-grid { grid-template-columns: 1fr 1fr; } }
+  .theme-panel { padding: var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius-card); }
+  .theme-panel > * + * { margin-top: var(--space-4); }
+  .theme-name { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  .demo-card > * + * { margin-top: var(--space-3); }
+  .badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .alert-text { color: var(--alert); font-weight: 500; }
+  .demo-btn {
+    min-height: var(--tap-min);
+    padding: 0 var(--space-4);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+  }
+  .swatches { display: flex; gap: var(--space-2); }
+  .mini-swatch { width: 28px; height: 28px; border-radius: var(--radius-card); border: 1px solid var(--rule); }
+</style>

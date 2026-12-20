@@ -1,0 +1,18 @@
+---
+// "Skip to content" link: hidden until a keyboard user presses Tab, then it lets them jump past the header.
+---
+<a class="skip-link" href="#main">Skip to content</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -100px;
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+  }
+  .skip-link:focus { top: var(--space-4); }
+</style>

@@ -1,0 +1,22 @@
+---
+// Tells the browser where our self-hosted IBM Plex fonts are (files and licence in /public/fonts/).
+// Why here and not in global.css: font file addresses must include the site prefix (/ip-tracker-/),
+// and only the page frame knows that prefix reliably in both preview and the published site.
+// font-display: swap shows text straight away in a fallback font, then swaps in Plex when it arrives.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const faces = [
+  { family: 'IBM Plex Sans', file: 'IBMPlexSans-Regular.woff2', weight: 400 },
+  { family: 'IBM Plex Sans', file: 'IBMPlexSans-Medium.woff2', weight: 500 },
+  { family: 'IBM Plex Serif', file: 'IBMPlexSerif-SemiBold.woff2', weight: 600 },
+  { family: 'IBM Plex Mono', file: 'IBMPlexMono-Regular.woff2', weight: 400 },
+];
+
+const css = faces
+  .map((f) => `@font-face{font-family:"${f.family}";src:url("${base}fonts/${f.file}") format("woff2");font-weight:${f.weight};font-style:normal;font-display:swap}`)
+  .join('\n');
+---
+<style is:inline set:html={css}></style>
+<!-- Start downloading the two fonts every page uses straight away. -->
+<link rel="preload" href={`${base}fonts/IBMPlexSans-Regular.woff2`} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={`${base}fonts/IBMPlexSerif-SemiBold.woff2`} as="font" type="font/woff2" crossorigin />

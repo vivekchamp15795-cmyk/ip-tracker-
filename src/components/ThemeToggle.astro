@@ -1,0 +1,79 @@
+---
+// Light/dark switch.
+// - Until the reader clicks it, the site follows their device setting.
+// - After a click, their choice is saved in this browser (localStorage) and wins over the device setting.
+// The very first paint is handled by a tiny script in Base.astro, so there's no white flash in dark mode.
+---
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+  <svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </svg>
+  <span class="label">Dark mode</span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    padding: 0 var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+    color: var(--ink);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+  .theme-toggle:hover { border-color: var(--muted); }
+  /* Show the moon in light mode (click to go dark) and the sun in dark mode. */
+  .icon--sun { display: none; }
+  .theme-toggle[aria-pressed="true"] .icon--sun { display: block; }
+  .theme-toggle[aria-pressed="true"] .icon--moon { display: none; }
+  /* On narrow screens keep just the icon; the label stays for screen readers. */
+  @media (max-width: 639px) {
+    .label {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'theme';
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  // What the reader sees right now: their saved choice, otherwise their device setting.
+  function currentTheme(): 'light' | 'dark' {
+    const chosen = root.dataset.theme;
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+    return systemDark.matches ? 'dark' : 'light';
+  }
+
+  // Keep every toggle button's pressed state in step with the theme on screen.
+  function syncButtons() {
+    const isDark = currentTheme() === 'dark';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem(STORAGE_KEY, next); } catch { /* private mode: the choice just isn't remembered */ }
+      syncButtons();
+    });
+  });
+
+  // If the reader hasn't chosen and changes their device setting, follow it live.
+  systemDark.addEventListener('change', syncButtons);
+  syncButtons();
+</script>
