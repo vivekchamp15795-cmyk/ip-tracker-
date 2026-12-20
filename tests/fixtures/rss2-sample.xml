@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made test feed in RSS 2.0 format (the kind WordPress blogs publish). Not copied from any site. -->
+<rss version="2.0">
+  <channel>
+    <title>Example IP Blog</title>
+    <link>https://blog.example.com/</link>
+    <description>Test feed</description>
+    <item>
+      <title>Delhi High Court on trade mark &amp;#8216;look-alike&amp;#8217; packs</title>
+      <link>https://blog.example.com/2026/12/look-alike-packs/?utm_source=rss&amp;utm_medium=rss</link>
+      <pubDate>Sat, 19 Dec 2026 10:30:00 +0000</pubDate>
+      <description>&lt;p&gt;Long post body that must never be stored.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Guest post: Section 3(d) and the patent thicket</title>
+      <link>https://blog.example.com/2026/12/section-3d/</link>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>An entry with no date</title>
+      <link>https://blog.example.com/2026/12/no-date/</link>
+    </item>
+    <item>
+      <title>An entry with no link</title>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Very old entry outside the 30-day window</title>
+      <link>https://blog.example.com/2026/10/old/</link>
+      <pubDate>Thu, 01 Oct 2026 08:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

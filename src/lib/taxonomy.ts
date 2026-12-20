@@ -40,6 +40,7 @@ export const FORUMS = {
   government: 'Government',
   foreign: 'Foreign office or court',
   treaty: 'Treaty body',
+  media: 'News and blogs', // commentary sites: not a court or office, but where much IP news first appears
 } as const;
 export type Forum = keyof typeof FORUMS;
 

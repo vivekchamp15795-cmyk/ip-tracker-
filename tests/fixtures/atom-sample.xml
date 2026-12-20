@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made test feed in Atom format (the kind Blogger publishes): each entry has several links,
+     and only rel="alternate" is the article itself. Not copied from any site. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Kat Blog</title>
+  <id>tag:example.com,2026:blog</id>
+  <updated>2026-12-19T12:00:00Z</updated>
+  <entry>
+    <id>tag:example.com,2026:post-1</id>
+    <title type="text">Copyright and AI training: a new reference to the CJEU</title>
+    <published>2026-12-19T12:00:00Z</published>
+    <updated>2026-12-19T12:30:00Z</updated>
+    <link rel="replies" type="application/atom+xml" href="https://kat.example.com/feeds/1/comments/default"/>
+    <link rel="edit" type="application/atom+xml" href="https://www.example.com/feeds/1/posts/default/1"/>
+    <link rel="alternate" type="text/html" href="https://kat.example.com/2026/12/copyright-ai-training.html"/>
+    <content type="html">Body text that must never be stored.</content>
+  </entry>
+  <entry>
+    <id>tag:example.com,2026:post-2</id>
+    <title type="text">Never Too Late: 1 year of UPC case law</title>
+    <published>2026-12-17T09:15:00Z</published>
+    <link rel="alternate" type="text/html" href="https://kat.example.com/2026/12/upc-year.html#more"/>
+  </entry>
+</feed>

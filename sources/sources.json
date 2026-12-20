@@ -1,0 +1,127 @@
+{
+  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped').",
+  "sources": [
+    {
+      "id": "wipo-press",
+      "name": "WIPO press releases",
+      "homepage": "https://www.wipo.int/pressroom/en/",
+      "url": "https://www.wipo.int/pressroom/en/rss.xml",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "verify": true
+    },
+    {
+      "id": "wipo-lex",
+      "name": "WIPO Lex news",
+      "homepage": "https://www.wipo.int/wipolex/en/",
+      "url": "https://www.wipo.int/en/web/wipolex/news/-/journal/rss/497678/7224680",
+      "method": "rss",
+      "type": "law",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "verify": true
+    },
+    {
+      "id": "eu-ip-helpdesk",
+      "name": "EU IP Helpdesk news",
+      "homepage": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news_en",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/node/30/rss_en",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "verify": true
+    },
+    {
+      "id": "spicyip",
+      "name": "SpicyIP",
+      "homepage": "https://spicyip.com/",
+      "url": "https://spicyip.com/feed",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true
+    },
+    {
+      "id": "ipkat",
+      "name": "The IPKat",
+      "homepage": "https://ipkitten.blogspot.com/",
+      "url": "https://ipkitten.blogspot.com/feeds/posts/default",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "forum": "media",
+      "jurisdiction": "uk",
+      "verify": true,
+      "enabled": false,
+      "note": "Off: the IPKat's robots.txt says 'Disallow: /feeds/' for all bots (checked 20 Dec 2026). Turn back on only if that changes."
+    },
+    {
+      "id": "patently-o",
+      "name": "Patently-O",
+      "homepage": "https://patentlyo.com/",
+      "url": "https://patentlyo.com/feed",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "patent"
+      ],
+      "detect_right": false,
+      "forum": "media",
+      "jurisdiction": "us",
+      "verify": true
+    },
+    {
+      "id": "kluwer-patent",
+      "name": "Kluwer Patent Blog",
+      "homepage": "https://legalblogs.wolterskluwer.com/patent-blog/",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/rss.xml",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "patent"
+      ],
+      "detect_right": false,
+      "forum": "media",
+      "jurisdiction": "eu",
+      "verify": true
+    },
+    {
+      "id": "kluwer-copyright",
+      "name": "Kluwer Copyright Blog",
+      "homepage": "https://legalblogs.wolterskluwer.com/copyright-blog/",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/rss.xml",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "copyright"
+      ],
+      "detect_right": false,
+      "forum": "media",
+      "jurisdiction": "eu",
+      "verify": true
+    }
+  ]
+}

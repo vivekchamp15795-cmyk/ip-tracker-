@@ -1,0 +1,105 @@
+// Turns a raw feed entry into an item in the shape CLAUDE.md lists:
+// id, title, url, source_id, published_at, fetched_at, right[], forum, jurisdiction, type.
+// No summary: feeds' own text is never stored. Summaries are written by us, later.
+import { createHash } from 'node:crypto';
+
+/** Query parameters that only track clicks; removing them makes the same page compare equal. */
+const TRACKING_PARAM = /^(utm_[a-z]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|_ga|igshid)$/i;
+
+/**
+ * The "canonical" form of a link, so the same page always gives the same id:
+ * lower-case host, no #fragment, no tracking parameters, remaining parameters sorted,
+ * no trailing slash (except the bare domain).
+ */
+export function canonicalUrl(href, base) {
+  const u = new URL(href, base);
+  u.hash = '';
+  for (const key of [...u.searchParams.keys()]) {
+    if (TRACKING_PARAM.test(key)) u.searchParams.delete(key);
+  }
+  u.searchParams.sort();
+  if (u.pathname.length > 1) u.pathname = u.pathname.replace(/\/+$/, '');
+  return u.toString();
+}
+
+/** Item id: a short fingerprint (hash) of the canonical URL. */
+export function itemId(canonical) {
+  return createHash('sha256').update(canonical).digest('hex').slice(0, 16);
+}
+
+const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…' };
+
+/** Cleans a headline: removes HTML tags, decodes entities like &amp; and &#8217;, tidies spaces. */
+export function cleanTitle(raw) {
+  let t = String(raw ?? '');
+  t = t.replace(/<[^>]*>/g, ' ');
+  // Some feeds encode twice (&amp;#8217;), so decode until nothing changes (at most 3 times).
+  for (let i = 0; i < 3; i++) {
+    const next = t
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+      .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m);
+    if (next === t) break;
+    t = next;
+  }
+  t = t.replace(/\s+/g, ' ').trim();
+  // A headline, not an article: cap very long titles.
+  return t.length > 300 ? `${t.slice(0, 297).trimEnd()}…` : t;
+}
+
+/** Words in a headline that point to a type of IP right. */
+const RIGHT_PATTERNS = [
+  ['patent', /\bpatent/i],
+  ['trademark', /\btrade ?marks?\b|\btrade-marks?\b|\bpassing off\b|\bbrand names?\b/i],
+  ['copyright', /\bcopyright|\bpiracy\b|\bpirated\b/i],
+  ['design', /\b(industrial|registered|community) designs?\b|\bdesigns? (right|act|registration|law)s?\b/i],
+  ['gi', /\bgeographical indications?\b|\bGIs?\b/],
+  ['plant-varieties', /\bplant variet(y|ies)\b|\bplant breeders?\b/i],
+  ['confidential', /\btrade secrets?\b|\bconfidential information\b/i],
+  ['domain', /\bdomain names?\b|\bUDRP\b|\bcybersquat/i],
+];
+
+/** Rights mentioned in a headline, in a fixed order. Empty if none. */
+export function detectRights(title) {
+  return RIGHT_PATTERNS.filter(([, re]) => re.test(title)).map(([right]) => right);
+}
+
+const HOUR = 3_600_000;
+
+/**
+ * One feed entry → one item, or null if it has no usable headline or link.
+ * `source` gives the default tags; `fetchedAt` is the time of this run (ISO).
+ */
+export function normaliseEntry(entry, source, fetchedAt) {
+  const title = cleanTitle(entry.title);
+  if (!title || !entry.link) return null;
+
+  let url;
+  try {
+    url = canonicalUrl(String(entry.link).trim(), source.url);
+  } catch {
+    return null; // not a real link
+  }
+  if (!/^https?:/.test(url)) return null;
+
+  // Use the feed's date; if it's missing, broken or more than an hour in the future, use the time we found it.
+  const fetchedMs = new Date(fetchedAt).getTime();
+  const publishedMs = entry.published ? new Date(entry.published).getTime() : NaN;
+  const published_at =
+    Number.isNaN(publishedMs) || publishedMs > fetchedMs + HOUR ? fetchedAt : new Date(publishedMs).toISOString();
+
+  const detected = source.detect_right ? detectRights(title) : [];
+
+  return {
+    id: itemId(url),
+    title,
+    url,
+    source_id: source.id,
+    published_at,
+    fetched_at: fetchedAt,
+    right: detected.length ? detected : [...source.right],
+    forum: source.forum,
+    jurisdiction: source.jurisdiction,
+    type: source.type,
+  };
+}

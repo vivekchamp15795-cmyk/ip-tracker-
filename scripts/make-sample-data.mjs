@@ -8,7 +8,19 @@
 //
 // Run: npm run sample-data
 import { createHash } from 'node:crypto';
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
+
+// Safety: never overwrite real collected data unless asked with --force.
+try {
+  const current = JSON.parse(await readFile('data/items.json', 'utf8'));
+  const isSample = typeof current._note === 'string' && current._note.includes('SAMPLE');
+  if (!isSample && !process.argv.includes('--force')) {
+    console.error('data/items.json holds real collected items, so sample data was NOT written.\nTo replace them anyway: npm run sample-data -- --force');
+    process.exit(1);
+  }
+} catch {
+  // No file yet (or unreadable): fine to write samples.
+}
 
 const now = Date.now();
 const hoursAgo = (h) => new Date(now - h * 3_600_000).toISOString();

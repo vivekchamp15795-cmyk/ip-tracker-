@@ -1,0 +1,89 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { canonicalUrl, itemId, cleanTitle, detectRights, normaliseEntry } from '../scripts/lib/normalise.mjs';
+
+const source = {
+  id: 'example-blog', url: 'https://blog.example.com/feed', type: 'commentary',
+  right: ['other'], detect_right: true, forum: 'media', jurisdiction: 'in',
+};
+const FETCHED = '2026-12-20T09:00:00.000Z';
+
+test('canonicalUrl removes tracking, fragments and trailing slashes, and sorts parameters', () => {
+  assert.equal(
+    canonicalUrl('HTTPS://Blog.Example.com/post/?utm_source=rss&b=2&a=1#comments'),
+    'https://blog.example.com/post?a=1&b=2',
+  );
+  assert.equal(canonicalUrl('https://example.com/'), 'https://example.com/');
+  assert.equal(canonicalUrl('/relative/link/', 'https://example.com/feed'), 'https://example.com/relative/link');
+});
+
+test('the same page always gets the same id, different pages get different ids', () => {
+  const a = itemId(canonicalUrl('https://example.com/p/?utm_medium=rss'));
+  const b = itemId(canonicalUrl('https://example.com/p'));
+  const c = itemId(canonicalUrl('https://example.com/q'));
+  assert.equal(a, b);
+  assert.notEqual(a, c);
+  assert.match(a, /^[0-9a-f]{16}$/);
+});
+
+test('cleanTitle decodes entities (even double-encoded), strips tags and tidies spaces', () => {
+  assert.equal(cleanTitle('Court&amp;#8217;s   <em>view</em> on &quot;TM&quot;'), 'Court’s view on "TM"');
+  assert.equal(cleanTitle('  A &amp; B\n'), 'A & B');
+  assert.equal(cleanTitle('x'.repeat(400)).length, 298);
+});
+
+test('detectRights finds rights named in a headline', () => {
+  assert.deepEqual(detectRights('Patent and trade mark news'), ['patent', 'trademark']);
+  assert.deepEqual(detectRights('Copyright piracy: dynamic injunction'), ['copyright']);
+  assert.deepEqual(detectRights('Darjeeling tea GI upheld'), ['gi']);
+  assert.deepEqual(detectRights('New design act consultation'), ['design']);
+  assert.deepEqual(detectRights('Trade secrets and confidential information'), ['confidential']);
+  assert.deepEqual(detectRights('UDRP: domain name dispute'), ['domain']);
+  assert.deepEqual(detectRights('Weekly round-up'), []);
+  // Ordinary words shouldn't trigger a right.
+  assert.deepEqual(detectRights('A beautifully designed website'), []);
+});
+
+test('normaliseEntry builds an item with the source defaults and detected rights', () => {
+  const item = normaliseEntry(
+    { title: 'Trade mark win', link: 'https://blog.example.com/a/?utm_source=x', published: '2026-12-19T10:30:00Z' },
+    source,
+    FETCHED,
+  );
+  assert.deepEqual(item, {
+    id: itemId('https://blog.example.com/a'),
+    title: 'Trade mark win',
+    url: 'https://blog.example.com/a',
+    source_id: 'example-blog',
+    published_at: '2026-12-19T10:30:00.000Z',
+    fetched_at: FETCHED,
+    right: ['trademark'],
+    forum: 'media',
+    jurisdiction: 'in',
+    type: 'commentary',
+  });
+  assert.equal('summary' in item, false, 'feed text must never become a summary');
+});
+
+test('normaliseEntry falls back to the default right when the headline names none', () => {
+  const item = normaliseEntry({ title: 'Weekly round-up', link: 'https://blog.example.com/r' }, source, FETCHED);
+  assert.deepEqual(item.right, ['other']);
+});
+
+test('normaliseEntry does not guess rights when detect_right is off', () => {
+  const item = normaliseEntry({ title: 'Copyright news', link: 'https://x.example/c' }, { ...source, detect_right: false, right: ['patent'] }, FETCHED);
+  assert.deepEqual(item.right, ['patent']);
+});
+
+test('missing, broken or far-future dates become the fetch time', () => {
+  const noDate = normaliseEntry({ title: 'A', link: 'https://x.example/1' }, source, FETCHED);
+  const broken = normaliseEntry({ title: 'B', link: 'https://x.example/2', published: 'not a date' }, source, FETCHED);
+  const future = normaliseEntry({ title: 'C', link: 'https://x.example/3', published: '2027-06-01T00:00:00Z' }, source, FETCHED);
+  for (const item of [noDate, broken, future]) assert.equal(item.published_at, FETCHED);
+});
+
+test('entries without a headline or a usable link are skipped', () => {
+  assert.equal(normaliseEntry({ title: '', link: 'https://x.example/1' }, source, FETCHED), null);
+  assert.equal(normaliseEntry({ title: 'No link', link: '' }, source, FETCHED), null);
+  assert.equal(normaliseEntry({ title: 'Mail', link: 'mailto:a@b.c' }, source, FETCHED), null);
+});

@@ -1,291 +1,903 @@
 {
-  "_note": "SAMPLE DATA made by scripts/make-sample-data.mjs. The collector (milestone 5) will replace this file.",
-  "generated_at": "2026-12-20T11:30:34.191Z",
+  "generated_at": "2026-12-20T11:43:55.515Z",
   "items": [
     {
-      "id": "bf8b700e5b403398",
-      "title": "Public notice on revised trade mark hearing schedule (sample)",
-      "url": "https://example.org/sample/1",
-      "source_id": "ipindia-notices",
-      "published_at": "2026-12-20T11:06:34.191Z",
-      "fetched_at": "2026-12-20T11:16:34.191Z",
-      "right": [
-        "trademark"
-      ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "notice"
-    },
-    {
-      "id": "5b7a0168e3035349",
-      "title": "Interim injunction against look-alike packaging for an antacid (sample)",
-      "url": "https://example.org/sample/2",
-      "source_id": "delhi-hc",
-      "published_at": "2026-12-20T10:18:34.191Z",
-      "fetched_at": "2026-12-20T10:28:34.191Z",
-      "right": [
-        "trademark"
-      ],
-      "forum": "hc-delhi",
-      "jurisdiction": "in",
-      "type": "judgment",
-      "summary": "Our summary: the court found the trade dress deceptively similar and restrained sales pending trial."
-    },
-    {
-      "id": "76a0d6571cc4982f",
-      "title": "Annual report shows rise in international patent filings from India (sample)",
-      "url": "https://example.org/sample/3",
-      "source_id": "wipo-press",
-      "published_at": "2026-12-20T09:42:34.191Z",
-      "fetched_at": "2026-12-20T09:52:34.191Z",
+      "id": "f51d96f6ff581e77",
+      "title": "Inoperable for Its Intended Purpose: In re Netlist, In re Gordon and Motivation to Combine",
+      "url": "https://patentlyo.com/patent/2026/12/inoperable-for-its-intended-purpose-in-re-netlist-in-re-gordon-and-motivation-to-combine.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-20T00:17:33.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
         "patent"
       ],
-      "forum": "treaty",
-      "jurisdiction": "intl",
+      "forum": "media",
+      "jurisdiction": "us",
       "type": "commentary"
     },
     {
-      "id": "c29c767fb34ecf45",
-      "title": "Office order allocating patent examiners to new technology groups (sample)",
-      "url": "https://example.org/sample/4",
-      "source_id": "ipindia-orders",
-      "published_at": "2026-12-20T08:00:34.191Z",
-      "fetched_at": "2026-12-20T08:10:34.191Z",
+      "id": "28b229e6d8fc29ac",
+      "title": "Appellate JMOL and the Seventh Amendment: IMD v. Cornell Asks the Supreme Court to Revisit Neely",
+      "url": "https://patentlyo.com/patent/2026/12/appellate-jmol-and-the-seventh-amendment-imd-v-cornell-asks-the-supreme-court-to-revisit-neely.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-18T14:54:22.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
         "patent"
       ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "notice"
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
     },
     {
-      "id": "454b33074870439d",
-      "title": "Consultation opens on protecting craft and industrial geographical indications (sample)",
-      "url": "https://example.org/sample/5",
+      "id": "93d458d84a928c0b",
+      "title": "Reminder: 2026 Shamnad Basheer Essay Competition on Intellectual Property Law",
+      "url": "https://spicyip.com/2026/12/reminder-2026-shamnad-basheer-essay-competition-on-intellectual-property-law.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-18T07:54:53.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "328b369f39054dcc",
+      "title": "Delhi High Court Rules Against Rounding Off Patent Claims, Refuses Injunction Against Torrent’s Semaglutide Tablets",
+      "url": "https://spicyip.com/2026/12/delhi-high-court-rules-against-rounding-off-patent-claims-refuses-injunction-against-torrents-semaglutide-tablets.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-18T06:24:30.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "2507435bb63e7923",
+      "title": "Patent dispute over Ray-Ban Meta and Oakley Meta smart glasses - Peanuts music at the centre of a copyright dispute",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/patent-dispute-over-ray-ban-meta-and-oakley-meta-smart-glasses-peanuts-music-centre-copyright-2026-12-18_en",
       "source_id": "eu-ip-helpdesk",
-      "published_at": "2026-12-20T06:30:34.191Z",
-      "fetched_at": "2026-12-20T06:40:34.191Z",
+      "published_at": "2026-12-17T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent",
+        "copyright"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "40835abf22099c91",
+      "title": "Damages Experts Must Explain the Floor of a Bargaining Split: Kove v. AWS",
+      "url": "https://patentlyo.com/patent/2026/12/damages-experts-must-explain-the-floor-of-a-bargaining-split-kove-v-aws.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-17T22:01:37.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "2d9810decbab0e01",
+      "title": "A Fascinating Fount of Indian Archives spanning 1854–2026: OpenIndica",
+      "url": "https://spicyip.com/2026/12/a-fascinating-fount-of-indian-archives-spanning-1854-2026-openindica.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-17T09:36:11.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "2cecf8d2f333d737",
+      "title": "Putting Off Passing Off: Keller Williams and S. 124",
+      "url": "https://spicyip.com/2026/12/putting-off-passing-off-keller-williams-and-s-124.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-17T09:27:28.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "7208fd895358ed63",
+      "title": "FRAND Guidelines in Practice: A Conversation with Judge Oliver Schön",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/frand-guidelines-in-practice-a-conversation-with-judge-oliver-schon",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-17T08:00:00.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "2db2e58bfd878bec",
+      "title": "India and the EU Sign Landmark Free Trade Agreement in Brussels, Opening a New Chapter in Bilateral Relations",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/india-and-eu-sign-landmark-free-trade-agreement-brussels-opening-new-chapter-bilateral-relations-2026-12-17_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-16T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "e92d7735d7d31a12",
+      "title": "2026: The year in review (In the eyes of the Latin America IP SME Helpdesk)",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/2026-year-review-eyes-latin-america-ip-sme-helpdesk-2026-12-17_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-16T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "d451a52c1b521419",
+      "title": "USPTO Tells Judges That Staying the Case Will Help Keep an IPR Alive",
+      "url": "https://patentlyo.com/patent/2026/12/uspto-tells-judges-that-staying-the-case-will-help-keep-an-ipr-alive.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-16T18:59:15.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "7ca5cae55cb214aa",
+      "title": "Section 271(e)(2) and Off-Label Evidence: Supreme Court Wants Teva’s Response in Corcept",
+      "url": "https://patentlyo.com/patent/2026/12/section-271e2-and-off-label-evidence-supreme-court-wants-tevas-response-in-corcept.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-16T14:30:34.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "c6fb5b6907f2eb6f",
+      "title": "The Price of Protection Ahead of Release and the Risk of Overbroad Copyright Injunctions",
+      "url": "https://spicyip.com/2026/12/the-price-of-protection-ahead-of-release-and-the-risk-of-overbroad-copyright-injunctions.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-16T11:50:19.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "ad47ce63a4d857bd",
+      "title": "SpicyIP Tidbit: Drishyam Before Two High Courts: The Boundaries of Copyright and Film Rights",
+      "url": "https://spicyip.com/2026/12/spicyip-tidbit-drishyam-before-two-high-courts-the-boundaries-of-copyright-and-film-rights.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-16T11:19:06.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "12b143834169b6da",
+      "title": "A Century of Guiding Global IP Prosecution",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/a-century-of-guiding-global-ip-prosecution",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-16T09:02:44.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "07a5cb1d7109253c",
+      "title": "Genoa Court Denies Copyright in an AI-Generated “Italian Brainrot” Character: the Burden of Proof Shifts to the Prompter",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/genoa-court-denies-copyright-in-an-ai-generated-italian-brainrot-character-the-burden-of-proof-shifts-to-the-prompter",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-12-16T07:10:00.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "425438f20dbe6ad6",
+      "title": "Level of Ordinary Skill as a Trap for Expert Witnesses: UMass v. Forte",
+      "url": "https://patentlyo.com/patent/2026/12/level-of-ordinary-skill-as-a-trap-for-expert-witnesses-umass-v-forte.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-15T14:47:36.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "b2f774daa30aa523",
+      "title": "SpicyIP Bells & Whistles: IP Events and Opportunities (15.12.2026)",
+      "url": "https://spicyip.com/2026/12/spicyip-bells-whistles-ip-events-and-opportunities-15-12-2026.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-15T11:42:59.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "f6155ca9b955847c",
+      "title": "Make them wait – a delayed injunction in GSK v Pfizer and BioNTech",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/make-them-wait-a-delayed-injunction-in-gsk-v-pfizer-and-biontech",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-15T10:06:55.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "f450dc87aa3f7bee",
+      "title": "Antibody Claims: What Must an Insufficiency Challenge Actually Prove?",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/antibody-claims-what-must-an-insufficiency-challenge-actually-prove",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-15T07:00:00.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "13165ee7c6c7895a",
+      "title": "Who Is a VPPA Consumer? Supreme Court Reads “Goods or Services” Broadly in Salazar v. Paramount",
+      "url": "https://patentlyo.com/patent/2026/12/who-is-a-vppa-consumer-supreme-court-reads-goods-or-services-broadly-in-salazar-v-paramount.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-15T01:04:31.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "58b91b2d32c4f393",
+      "title": "Guest Post: Rethinking the ITC’s Constitutionality Under Section 337",
+      "url": "https://patentlyo.com/patent/2026/12/guest-post-rethinking-the-itcs-constitutionality-under-section-337.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-14T21:33:41.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "f069709d623b8c03",
+      "title": "Sports Piracy in the EU: More Enforcement, or Better Enforcement?",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/sports-piracy-in-the-eu-more-enforcement-or-better-enforcement",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-12-14T12:09:56.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "fee174bbaff7565a",
+      "title": "SpicyIP Weekly Review (December 7-December 13)",
+      "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-7-december-13.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-14T07:15:55.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "912be019c50e27cc",
+      "title": "How Many Patent Attorneys and Patent Agents Are Active at the USPTO? About 18,900 in 2024",
+      "url": "https://patentlyo.com/patent/2026/12/how-many-patent-attorneys-and-patent-agents-are-active-at-the-uspto-about-18700-in-2024.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-12T13:06:40.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "4560b30db2bcba2f",
+      "title": "IP Virtual Interview Program for Patent-Bar-Eligible 1L Law Students",
+      "url": "https://patentlyo.com/patent/2026/12/ip-virtual-interview-program-for-patent-bar-eligible-1l-law-students.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-11T19:25:07.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "bd88fc344c42d122",
+      "title": "Not Revoked Till the Register Says So?",
+      "url": "https://spicyip.com/2026/12/not-revoked-till-the-register-says-so.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-11T14:26:43.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "ce1980b1ce676099",
+      "title": "‘Greater Than’ Similarity: Understanding Misrepresentation in Nao Spirits and Beverages v. Mohan Meakin Limited",
+      "url": "https://spicyip.com/2026/12/greater-than-similarity-understanding-misrepresentation-in-nao-spirits-and-beverages-v-mohan-meakin-limited.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-11T12:00:34.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "5be34032711e6a4c",
+      "title": "Gotye sues Doechii over music sampling in ‘Anxiety’ - EU design dispute: Puma v Xiaomi",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/gotye-sues-doechii-over-music-sampling-anxiety-eu-design-dispute-puma-v-xiaomi-2026-12-11_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-10T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "00115dc6ccc64a8f",
+      "title": "Havells India Limited vs Shenzhen Reolink Technology",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/havells-india-limited-vs-shenzhen-reolink-technology-2026-12-11_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-10T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "f91b7593865f21e3",
+      "title": "Booma Rani v. Registrar of Trade Marks",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/booma-rani-v-registrar-trade-marks-2026-12-11_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-10T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "e2f42bae5a0b756a",
+      "title": "New Draft Manual of Patent Office Practice & Procedure",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/new-draft-manual-patent-office-practice-procedure-2026-12-11_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-10T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "45d697a36cc29e7a",
+      "title": "Saregama Files Copyright Infringement Lawsuit Against A.R. Rahman Over “Jai Jai Ram”",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/saregama-files-copyright-infringement-lawsuit-against-ar-rahman-over-jai-jai-ram-2026-12-11_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-10T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "dce5db9c7835acec",
+      "title": "ChatGPT creator OpenAI loses second trademark opposition in Singapore",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/chatgpt-creator-openai-loses-second-trademark-opposition-singapore-2026-12-11_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-10T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "16be43f1708cb005",
+      "title": "Australia’s AI and copyright reforms: Can you believe what you read?",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/australias-ai-and-copyright-reforms-can-you-believe-what-you-read",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-12-10T12:06:08.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "753064f700438d4d",
+      "title": "This morning's CJEU judgment in Halozyme: an excipient is an excipient even if it may not be an excipient",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/this-mornings-cjeu-judgment-in-halozyme-an-excipient-is-an-excipient-even-if-it-may-not-be-an-excipient",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-10T11:13:48.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "9bb3371e12102319",
+      "title": "IP agents, lawyers make history as first roster of IPOPHL-recognized trademark representatives",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/ip-agents-lawyers-make-history-first-roster-ipophl-recognized-trademark-representatives-2026-12-10_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-09T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "94eb57f75b35a967",
+      "title": "Philippines: House Approves Bill Empowering IPOPHL to Block Piracy Websites",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/philippines-house-approves-bill-empowering-ipophl-block-piracy-websites-2026-12-10_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-09T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "e9faf9dd427715d1",
+      "title": "Article review: Matthieu Dhenne, “One Invention, Many Patents: Procedural Transnationality in the Age of the Unified Patent Court – An EU and U.S. Comparison of Patent Litigation Architecture”",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/article-review-matthieu-dhenne-one-invention-many-patents-procedural-transnationality-in-the-age-of-the-unified-patent-court-an-eu-and-us-comparison-of-patent-litigation-architecture-2",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-09T15:43:30.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "4d46f3c94aa031e4",
+      "title": "Trademark parody in India",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/trademark-parody-india-2026-12-09_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-08T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "4dc6e916436345bc",
+      "title": "Just Published: New Case Study on expressTEC’s Path to RNA-Based Diagnostics",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/just-published-new-case-study-expresstecs-path-rna-based-diagnostics-2026-12-09_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-08T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "409a19c495bc55ab",
+      "title": "India Launches New GI e-Filing Portal to Digitalise Geographical Indication Procedures",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/india-launches-new-gi-e-filing-portal-digitalise-geographical-indication-procedures-2026-12-09_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-08T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
         "gi"
       ],
       "forum": "foreign",
       "jurisdiction": "eu",
-      "type": "consultation",
-      "summary": "Our summary: comments invited from producer groups; deadline in four weeks."
-    },
-    {
-      "id": "6928dc1fa1fad592",
-      "title": "Section 3(d) objection to a crystalline form upheld on appeal (sample)",
-      "url": "https://example.org/sample/6",
-      "source_id": "delhi-hc",
-      "published_at": "2026-12-20T04:00:34.191Z",
-      "fetched_at": "2026-12-20T04:10:34.191Z",
-      "right": [
-        "patent"
-      ],
-      "forum": "hc-delhi",
-      "jurisdiction": "in",
-      "type": "judgment"
-    },
-    {
-      "id": "ac92fa0c4cb30e0e",
-      "title": "New ratifications recorded for a broadcasting treaty (sample)",
-      "url": "https://example.org/sample/7",
-      "source_id": "wipo-lex",
-      "published_at": "2026-12-20T02:30:34.191Z",
-      "fetched_at": "2026-12-20T02:40:34.191Z",
-      "right": [
-        "copyright"
-      ],
-      "forum": "treaty",
-      "jurisdiction": "intl",
-      "type": "law"
-    },
-    {
-      "id": "a59ec97160fd1f44",
-      "title": "Designs journal issue published (sample)",
-      "url": "https://example.org/sample/8",
-      "source_id": "ipindia-notices",
-      "published_at": "2026-12-19T23:30:34.191Z",
-      "fetched_at": "2026-12-19T23:40:34.191Z",
-      "right": [
-        "design"
-      ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "journal"
-    },
-    {
-      "id": "1b193ce3251644f6",
-      "title": "Draft amendment rules on copyright society registration notified for comments (sample)",
-      "url": "https://example.org/sample/9",
-      "source_id": "ipindia-notices",
-      "published_at": "2026-12-19T15:30:34.191Z",
-      "fetched_at": "2026-12-19T15:40:34.191Z",
-      "right": [
-        "copyright"
-      ],
-      "forum": "government",
-      "jurisdiction": "in",
-      "type": "law"
-    },
-    {
-      "id": "8379ee6fe3d98865",
-      "title": "Dynamic injunction extended to mirror sites streaming live cricket (sample)",
-      "url": "https://example.org/sample/10",
-      "source_id": "delhi-hc",
-      "published_at": "2026-12-19T12:30:34.191Z",
-      "fetched_at": "2026-12-19T12:40:34.191Z",
-      "right": [
-        "copyright"
-      ],
-      "forum": "hc-delhi",
-      "jurisdiction": "in",
-      "type": "judgment"
-    },
-    {
-      "id": "0368194d73237970",
-      "title": "EU trade mark fee changes take effect next quarter (sample)",
-      "url": "https://example.org/sample/11",
-      "source_id": "eu-ip-helpdesk",
-      "published_at": "2026-12-19T09:30:34.191Z",
-      "fetched_at": "2026-12-19T09:40:34.191Z",
-      "right": [
-        "trademark"
-      ],
-      "forum": "foreign",
-      "jurisdiction": "eu",
-      "type": "notice"
-    },
-    {
-      "id": "ce904c436943c356",
-      "title": "Report on protection of traditional knowledge in national laws (sample)",
-      "url": "https://example.org/sample/12",
-      "source_id": "wipo-press",
-      "published_at": "2026-12-19T05:30:34.191Z",
-      "fetched_at": "2026-12-19T05:40:34.191Z",
-      "right": [
-        "gi",
-        "other"
-      ],
-      "forum": "treaty",
-      "jurisdiction": "intl",
       "type": "commentary"
     },
     {
-      "id": "e78230847c65b747",
-      "title": "Circular on e-KYC for IP agents and attorneys (sample)",
-      "url": "https://example.org/sample/13",
-      "source_id": "ipindia-orders",
-      "published_at": "2026-12-19T02:30:34.191Z",
-      "fetched_at": "2026-12-19T02:40:34.191Z",
-      "right": [
-        "trademark",
-        "patent",
-        "design"
-      ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "notice"
-    },
-    {
-      "id": "39e49656622289b5",
-      "title": "Plant variety registration remanded to the Registrar for fresh hearing (sample)",
-      "url": "https://example.org/sample/14",
-      "source_id": "delhi-hc",
-      "published_at": "2026-12-18T21:30:34.191Z",
-      "fetched_at": "2026-12-18T21:40:34.191Z",
-      "right": [
-        "plant-varieties"
-      ],
-      "forum": "hc-delhi",
-      "jurisdiction": "in",
-      "type": "judgment"
-    },
-    {
-      "id": "e0c4227440b83709",
-      "title": "Amendments to the patent law on remote hearings published (sample)",
-      "url": "https://example.org/sample/15",
-      "source_id": "wipo-lex",
-      "published_at": "2026-12-18T15:30:34.191Z",
-      "fetched_at": "2026-12-18T15:40:34.191Z",
+      "id": "11a441b2a80ddc39",
+      "title": "Technical Character Before Inventive Step: What Thales Adds to the British Debate",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/technical-character-before-inventive-step-what-thales-adds-to-the-british-debate",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-08T16:00:00.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
       "right": [
         "patent"
       ],
-      "forum": "foreign",
-      "jurisdiction": "jp",
-      "type": "law"
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
     },
     {
-      "id": "816b84d21d21e5fc",
-      "title": "Trade marks journal weekly issue published (sample)",
-      "url": "https://example.org/sample/16",
-      "source_id": "ipindia-notices",
-      "published_at": "2026-12-18T09:30:34.191Z",
-      "fetched_at": "2026-12-18T09:40:34.191Z",
-      "right": [
-        "trademark"
-      ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "journal"
-    },
-    {
-      "id": "92fbadf13eb79185",
-      "title": "Reformed EU design rules: second phase applies (sample)",
-      "url": "https://example.org/sample/17",
+      "id": "1fe0c7057bf153da",
+      "title": "Thailand Brings an Isuzu Parts Distributor Into Its Online IP Pact to Curb Fake Auto Parts",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/thailand-brings-isuzu-parts-distributor-its-online-ip-pact-curb-fake-auto-parts-2026-12-08_en",
       "source_id": "eu-ip-helpdesk",
-      "published_at": "2026-12-18T04:30:34.191Z",
-      "fetched_at": "2026-12-18T04:40:34.191Z",
+      "published_at": "2026-12-07T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
-        "design"
+        "other"
       ],
       "forum": "foreign",
       "jurisdiction": "eu",
-      "type": "law"
+      "type": "commentary"
     },
     {
-      "id": "b10628fa7c6d9c6f",
-      "title": "Former employee restrained from using customer database (sample)",
-      "url": "https://example.org/sample/18",
-      "source_id": "delhi-hc",
-      "published_at": "2026-12-17T23:30:34.191Z",
-      "fetched_at": "2026-12-17T23:40:34.191Z",
+      "id": "3ef11b3b01a571bd",
+      "title": "The Philippines updates TMview data with 150 000 new trade marks",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/philippines-updates-tmview-data-150-000-new-trade-marks-2026-12-08_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-07T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "ac2451249df06dc2",
+      "title": "AI reverse engineering: independent discovery or trade secret misappropriation under Thai law?",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/ai-reverse-engineering-independent-discovery-or-trade-secret-misappropriation-under-thai-law-2026-12-08_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-07T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
         "confidential"
       ],
-      "forum": "hc-delhi",
-      "jurisdiction": "in",
-      "type": "judgment"
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
     },
     {
-      "id": "a6b58917f0914f7f",
-      "title": "Domain name dispute filings reach a new high (sample)",
-      "url": "https://example.org/sample/19",
-      "source_id": "wipo-press",
-      "published_at": "2026-12-17T17:30:34.191Z",
-      "fetched_at": "2026-12-17T17:40:34.191Z",
+      "id": "c871a9069447e06f",
+      "title": "Open Science in Horizon Europe: Nearly 90% of Research Outputs Are Openly Accessible",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/open-science-horizon-europe-nearly-90-research-outputs-are-openly-accessible-2026-12-08_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-07T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
-        "domain"
+        "other"
       ],
-      "forum": "treaty",
-      "jurisdiction": "intl",
-      "type": "notice"
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
     },
     {
-      "id": "517df1a14f2826b9",
-      "title": "GI registry order on tagging of handloom products (sample)",
-      "url": "https://example.org/sample/20",
-      "source_id": "ipindia-orders",
-      "published_at": "2026-12-17T13:30:34.191Z",
-      "fetched_at": "2026-12-17T13:40:34.191Z",
+      "id": "db0c59f7e657ba04",
+      "title": "Vietnam Recalibrates IP Framework in New Criminal Code",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/vietnam-recalibrates-ip-framework-new-criminal-code-2026-12-08_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-07T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
       "right": [
-        "gi"
+        "other"
       ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "notice"
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "a4e0f177d950fd61",
+      "title": "Shein v Temu: when is an online marketplace liable for its sellers’ copyright infringement?",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/shein-v-temu-when-is-an-online-marketplace-liable-for-its-sellers-copyright-infringement",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-12-07T09:53:46.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "d08e81254e2916d2",
+      "title": "Unlocking Women's Innovation Potential: EU Launches New Action Plan for Research, Innovation and Startups",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/unlocking-womens-innovation-potential-eu-launches-new-action-plan-research-innovation-and-startups-2026-12-07_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-06T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "e080fda224cdf252",
+      "title": "Latin American Countries Explore the Implementation of WIPO's Treaty on Genetic Resources and Traditional Knowledge",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/latin-american-countries-explore-implementation-wipos-treaty-genetic-resources-and-traditional-2026-12-07_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-06T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "3365c7fa6f2df8bd",
+      "title": "Brand Visibility in the Age of AI: New Insights into Changing Marketing Priorities",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/brand-visibility-age-ai-new-insights-changing-marketing-priorities-2026-12-07_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-06T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "44a56a42b6eb8b2d",
+      "title": "Investing in Innovation: Strengthening India's Global Competitiveness",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/investing-innovation-strengthening-indias-global-competitiveness-2026-12-07_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-06T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "809b3021c5cb5319",
+      "title": "ASEAN and Japan Strengthen Cooperation on Intellectual Property Rights Enforcement in the Digital Era",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/asean-and-japan-strengthen-cooperation-intellectual-property-rights-enforcement-digital-era-2026-12-06_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-05T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "b7fbdf701c16d991",
+      "title": "European Commission Proposes ERA Act to Advance the Single Market for Knowledge",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/european-commission-proposes-era-act-advance-single-market-knowledge-2026-12-06_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-05T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "9abb899309c5c23f",
+      "title": "Two Infographics Now Available in Bulgarian",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/two-infographics-now-available-bulgarian-2026-12-06_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-05T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "b0c0c0d22125929a",
+      "title": "Chile Explores the Role of Artificial Intelligence in Trademark and Patent Examination",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/chile-explores-role-artificial-intelligence-trademark-and-patent-examination-2026-12-06_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-05T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "patent",
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "93d30ea80c9bef2c",
+      "title": "Mercosur Strengthens Regional Cooperation on Intellectual Property",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/mercosur-strengthens-regional-cooperation-intellectual-property-2026-12-06_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-05T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "4b07ab8dc9c216c4",
+      "title": "Beyond Manufacturing: Intellectual Property Takes Centre Stage in India's Electronics Sector",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/beyond-manufacturing-intellectual-property-takes-centre-stage-indias-electronics-sector-2026-12-06_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-05T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "a6f2af9fefbd2c5a",
+      "title": "Brazil and Uruguay Join Forces to Accelerate Trademark Registration",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/brazil-and-uruguay-join-forces-accelerate-trademark-registration-2026-12-04_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-03T23:00:00.000Z",
+      "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "bc25c93aed49cd23",
+      "title": "Public AI and EU Copyright: Preserving Space for Research",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/public-ai-and-eu-copyright-preserving-space-for-research",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-12-03T09:07:10.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "017dea2c13f1d740",
+      "title": "From Judicial Adaptation to Statutory Frameworks: AI Copyright Regulation in Russia and Kazakhstan",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/from-judicial-adaptation-to-statutory-frameworks-ai-copyright-regulation-in-russia-and-kazakhstan",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-11-30T11:30:00.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "4152f0fc3dff6ad7",
+      "title": "Who Recognises a Pastiche? Making Sense of the “Person Familiar with the Existing Work” (PFEW) after Pelham II",
+      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/who-recognises-a-pastiche-making-sense-of-the-person-familiar-with-the-existing-work-pfew-after-pelham-ii",
+      "source_id": "kluwer-copyright",
+      "published_at": "2026-11-25T09:10:00.000Z",
+      "fetched_at": "2026-12-20T11:43:55.515Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
     }
   ]
 }
