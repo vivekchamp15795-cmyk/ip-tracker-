@@ -1,0 +1,15 @@
+# Installed packages (re-created by `npm install`)
+node_modules/
+
+# Build output (re-created by `npm run build`)
+dist/
+.astro/
+
+# Secrets: never commit these
+.env
+.env.*
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+*.log

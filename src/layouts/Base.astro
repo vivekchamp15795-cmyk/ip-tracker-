@@ -1,0 +1,26 @@
+---
+// The shared page frame: every page is wrapped in this.
+// It sets the language, the browser-tab title and the page description in one place.
+interface Props {
+  title?: string;        // page-specific title, e.g. "Live wire"
+  description?: string;
+}
+
+const SITE_TITLE = 'IP Unpacked: the updates from IP law';
+const { title, description = 'India-first tracker of new intellectual property law developments, updated every 30 minutes.' } = Astro.props;
+
+// Home page uses the full site title; other pages put their own name first.
+const fullTitle = title ? `${title} · IP Unpacked` : SITE_TITLE;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
