@@ -7,9 +7,10 @@ import RightBadge from '../../components/RightBadge.astro';
 import RelatedBlock from '../../components/RelatedBlock.astro';
 import Provenance from '../../components/Provenance.astro';
 import { render } from 'astro:content';
-import { getNotes, relatedToNote, dateText, iso, type Note } from '../../lib/content';
+import { getNotes, getJudgments, relatedToNote, dateText, iso, type Note } from '../../lib/content';
 import { url } from '../../lib/site';
-import type { Right } from '../../lib/taxonomy';
+import { noteLd } from '../../lib/structured-data';
+import { RIGHTS, type Right } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
   return (await getNotes()).map((note) => ({ params: { slug: note.id }, props: { note } }));
@@ -18,8 +19,14 @@ const { note } = Astro.props as { note: Note };
 const d = note.data;
 const { Content } = await render(note);
 const related = await relatedToNote(note);
+const judgment = d.judgment ? (await getJudgments()).find((j) => j.id === d.judgment!.id) : undefined;
 ---
-<Base title={d.title} description={d.summary}>
+<Base
+  title={d.title}
+  description={d.summary}
+  article={{ published: d.date, modified: d.updated_on, tags: d.rights.map((r) => RIGHTS[r as Right]) }}
+  jsonLd={noteLd(note, judgment)}
+>
   <article class="detail" data-pagefind-body data-pagefind-filter="section:Analysis">
     <Breadcrumb crumbs={[{ label: 'Analysis', href: url('analysis/') }]} />
     <div class="layout">

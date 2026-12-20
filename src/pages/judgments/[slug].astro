@@ -10,7 +10,8 @@ import RelatedBlock from '../../components/RelatedBlock.astro';
 import Provenance from '../../components/Provenance.astro';
 import { getJudgments, relatedToJudgment, COURT_NAMES, dateText, iso, type Judgment } from '../../lib/content';
 import { url } from '../../lib/site';
-import type { Right } from '../../lib/taxonomy';
+import { judgmentLd } from '../../lib/structured-data';
+import { RIGHTS, type Right } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
   return (await getJudgments()).map((j) => ({ params: { slug: j.id }, props: { j } }));
@@ -20,7 +21,12 @@ const d = j.data;
 const court = COURT_NAMES[d.court];
 const related = await relatedToJudgment(j);
 ---
-<Base title={d.parties} description={`${court}, ${dateText(d.decided_on)}. ${d.held.slice(0, 150)}`}>
+<Base
+  title={d.parties}
+  description={`${court}, ${dateText(d.decided_on)}. ${d.held}`}
+  article={{ published: d.added_on, modified: d.updated_on, tags: d.rights.map((r) => RIGHTS[r as Right]) }}
+  jsonLd={judgmentLd(j)}
+>
   <article class="detail" data-pagefind-body data-pagefind-filter="section:Judgments">
     <Breadcrumb crumbs={[{ label: 'Judgments', href: url('judgments/') }, { label: court, href: url(`judgments/?forum=${d.court}`) }]} />
 

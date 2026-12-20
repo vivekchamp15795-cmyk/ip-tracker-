@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist && node scripts/check-feeds.mjs",
+    "build": "astro build && node scripts/make-sitemap.mjs && pagefind --site dist && node scripts/check-feeds.mjs",
     "preview": "astro preview",
     "collect": "node scripts/collect.mjs",
     "test": "node --test \"tests/**/*.test.mjs\"",

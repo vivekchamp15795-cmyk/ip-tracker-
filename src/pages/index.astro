@@ -12,6 +12,7 @@ import { getItems, getRecentItems } from '../lib/items';
 import { getJudgmentsToRead, getAnalysis, getTrackingMoved, getDeadlinesThisWeek } from '../lib/editorial';
 import { formatDateIST } from '../lib/time';
 import { SITE_TITLE, url } from '../lib/site';
+import { websiteLd } from '../lib/structured-data';
 
 const allItems = getItems();
 const live = getRecentItems(72);
@@ -43,7 +44,7 @@ const speedRows = [
   },
 ];
 ---
-<Base>
+<Base jsonLd={websiteLd()}>
   <div class="home">
     <header class="intro">
       <h1>{SITE_TITLE}</h1>

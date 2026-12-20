@@ -1,0 +1,5 @@
+# IP Unpacked: every page may be indexed. Pages we don't want listed carry a "noindex" tag instead.
+User-agent: *
+Allow: /
+
+Sitemap: https://vivekchamp15795-cmyk.github.io/ip-tracker-/sitemap.xml
