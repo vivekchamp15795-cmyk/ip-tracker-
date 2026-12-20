@@ -77,3 +77,25 @@ export function daysLeftLabel(days: number): string {
   if (days === 1) return 'Tomorrow';
   return `${days} days left`;
 }
+
+/** Calendar date in India as "YYYY-MM-DD", e.g. for grouping items by day. */
+export function istDayKey(iso: string | number | Date): string {
+  return dayKeyFormat.format(new Date(iso));
+}
+
+const weekdayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: IST, weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+
+/** Day heading for a "YYYY-MM-DD" key: "Today", "Yesterday", or e.g. "Friday 18 Dec 2026". */
+export function dayHeading(dayKey: string, now: number = Date.now()): string {
+  // Noon UTC on that date is the same calendar date in India, so it's a safe point to format.
+  const noon = new Date(`${dayKey}T12:00:00Z`);
+  const diff = istDayNumber(new Date(now)) - istDayNumber(noon);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Yesterday';
+  return weekdayFormat.format(noon).replace(',', '');
+}
+
+/** Full date for a "YYYY-MM-DD" key, e.g. "20 Dec 2026" (shown next to "Today"). */
+export function dayKeyDate(dayKey: string): string {
+  return dateFormat.format(new Date(`${dayKey}T12:00:00Z`));
+}

@@ -1,0 +1,291 @@
+{
+  "_note": "SAMPLE DATA made by scripts/make-sample-data.mjs. The collector (milestone 5) will replace this file.",
+  "generated_at": "2026-12-20T11:30:34.191Z",
+  "items": [
+    {
+      "id": "bf8b700e5b403398",
+      "title": "Public notice on revised trade mark hearing schedule (sample)",
+      "url": "https://example.org/sample/1",
+      "source_id": "ipindia-notices",
+      "published_at": "2026-12-20T11:06:34.191Z",
+      "fetched_at": "2026-12-20T11:16:34.191Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "notice"
+    },
+    {
+      "id": "5b7a0168e3035349",
+      "title": "Interim injunction against look-alike packaging for an antacid (sample)",
+      "url": "https://example.org/sample/2",
+      "source_id": "delhi-hc",
+      "published_at": "2026-12-20T10:18:34.191Z",
+      "fetched_at": "2026-12-20T10:28:34.191Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "type": "judgment",
+      "summary": "Our summary: the court found the trade dress deceptively similar and restrained sales pending trial."
+    },
+    {
+      "id": "76a0d6571cc4982f",
+      "title": "Annual report shows rise in international patent filings from India (sample)",
+      "url": "https://example.org/sample/3",
+      "source_id": "wipo-press",
+      "published_at": "2026-12-20T09:42:34.191Z",
+      "fetched_at": "2026-12-20T09:52:34.191Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "commentary"
+    },
+    {
+      "id": "c29c767fb34ecf45",
+      "title": "Office order allocating patent examiners to new technology groups (sample)",
+      "url": "https://example.org/sample/4",
+      "source_id": "ipindia-orders",
+      "published_at": "2026-12-20T08:00:34.191Z",
+      "fetched_at": "2026-12-20T08:10:34.191Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "notice"
+    },
+    {
+      "id": "454b33074870439d",
+      "title": "Consultation opens on protecting craft and industrial geographical indications (sample)",
+      "url": "https://example.org/sample/5",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-20T06:30:34.191Z",
+      "fetched_at": "2026-12-20T06:40:34.191Z",
+      "right": [
+        "gi"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "consultation",
+      "summary": "Our summary: comments invited from producer groups; deadline in four weeks."
+    },
+    {
+      "id": "6928dc1fa1fad592",
+      "title": "Section 3(d) objection to a crystalline form upheld on appeal (sample)",
+      "url": "https://example.org/sample/6",
+      "source_id": "delhi-hc",
+      "published_at": "2026-12-20T04:00:34.191Z",
+      "fetched_at": "2026-12-20T04:10:34.191Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "type": "judgment"
+    },
+    {
+      "id": "ac92fa0c4cb30e0e",
+      "title": "New ratifications recorded for a broadcasting treaty (sample)",
+      "url": "https://example.org/sample/7",
+      "source_id": "wipo-lex",
+      "published_at": "2026-12-20T02:30:34.191Z",
+      "fetched_at": "2026-12-20T02:40:34.191Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "law"
+    },
+    {
+      "id": "a59ec97160fd1f44",
+      "title": "Designs journal issue published (sample)",
+      "url": "https://example.org/sample/8",
+      "source_id": "ipindia-notices",
+      "published_at": "2026-12-19T23:30:34.191Z",
+      "fetched_at": "2026-12-19T23:40:34.191Z",
+      "right": [
+        "design"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "journal"
+    },
+    {
+      "id": "1b193ce3251644f6",
+      "title": "Draft amendment rules on copyright society registration notified for comments (sample)",
+      "url": "https://example.org/sample/9",
+      "source_id": "ipindia-notices",
+      "published_at": "2026-12-19T15:30:34.191Z",
+      "fetched_at": "2026-12-19T15:40:34.191Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "government",
+      "jurisdiction": "in",
+      "type": "law"
+    },
+    {
+      "id": "8379ee6fe3d98865",
+      "title": "Dynamic injunction extended to mirror sites streaming live cricket (sample)",
+      "url": "https://example.org/sample/10",
+      "source_id": "delhi-hc",
+      "published_at": "2026-12-19T12:30:34.191Z",
+      "fetched_at": "2026-12-19T12:40:34.191Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "type": "judgment"
+    },
+    {
+      "id": "0368194d73237970",
+      "title": "EU trade mark fee changes take effect next quarter (sample)",
+      "url": "https://example.org/sample/11",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-19T09:30:34.191Z",
+      "fetched_at": "2026-12-19T09:40:34.191Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice"
+    },
+    {
+      "id": "ce904c436943c356",
+      "title": "Report on protection of traditional knowledge in national laws (sample)",
+      "url": "https://example.org/sample/12",
+      "source_id": "wipo-press",
+      "published_at": "2026-12-19T05:30:34.191Z",
+      "fetched_at": "2026-12-19T05:40:34.191Z",
+      "right": [
+        "gi",
+        "other"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "commentary"
+    },
+    {
+      "id": "e78230847c65b747",
+      "title": "Circular on e-KYC for IP agents and attorneys (sample)",
+      "url": "https://example.org/sample/13",
+      "source_id": "ipindia-orders",
+      "published_at": "2026-12-19T02:30:34.191Z",
+      "fetched_at": "2026-12-19T02:40:34.191Z",
+      "right": [
+        "trademark",
+        "patent",
+        "design"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "notice"
+    },
+    {
+      "id": "39e49656622289b5",
+      "title": "Plant variety registration remanded to the Registrar for fresh hearing (sample)",
+      "url": "https://example.org/sample/14",
+      "source_id": "delhi-hc",
+      "published_at": "2026-12-18T21:30:34.191Z",
+      "fetched_at": "2026-12-18T21:40:34.191Z",
+      "right": [
+        "plant-varieties"
+      ],
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "type": "judgment"
+    },
+    {
+      "id": "e0c4227440b83709",
+      "title": "Amendments to the patent law on remote hearings published (sample)",
+      "url": "https://example.org/sample/15",
+      "source_id": "wipo-lex",
+      "published_at": "2026-12-18T15:30:34.191Z",
+      "fetched_at": "2026-12-18T15:40:34.191Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "jp",
+      "type": "law"
+    },
+    {
+      "id": "816b84d21d21e5fc",
+      "title": "Trade marks journal weekly issue published (sample)",
+      "url": "https://example.org/sample/16",
+      "source_id": "ipindia-notices",
+      "published_at": "2026-12-18T09:30:34.191Z",
+      "fetched_at": "2026-12-18T09:40:34.191Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "journal"
+    },
+    {
+      "id": "92fbadf13eb79185",
+      "title": "Reformed EU design rules: second phase applies (sample)",
+      "url": "https://example.org/sample/17",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-18T04:30:34.191Z",
+      "fetched_at": "2026-12-18T04:40:34.191Z",
+      "right": [
+        "design"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "law"
+    },
+    {
+      "id": "b10628fa7c6d9c6f",
+      "title": "Former employee restrained from using customer database (sample)",
+      "url": "https://example.org/sample/18",
+      "source_id": "delhi-hc",
+      "published_at": "2026-12-17T23:30:34.191Z",
+      "fetched_at": "2026-12-17T23:40:34.191Z",
+      "right": [
+        "confidential"
+      ],
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "type": "judgment"
+    },
+    {
+      "id": "a6b58917f0914f7f",
+      "title": "Domain name dispute filings reach a new high (sample)",
+      "url": "https://example.org/sample/19",
+      "source_id": "wipo-press",
+      "published_at": "2026-12-17T17:30:34.191Z",
+      "fetched_at": "2026-12-17T17:40:34.191Z",
+      "right": [
+        "domain"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "notice"
+    },
+    {
+      "id": "517df1a14f2826b9",
+      "title": "GI registry order on tagging of handloom products (sample)",
+      "url": "https://example.org/sample/20",
+      "source_id": "ipindia-orders",
+      "published_at": "2026-12-17T13:30:34.191Z",
+      "fetched_at": "2026-12-17T13:40:34.191Z",
+      "right": [
+        "gi"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "notice"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+---
+// The Live wire's filters: four chip groups (Right, Forum, Jurisdiction, Type).
+// Only values that actually appear in the items are offered, so no chip ever leads to nothing.
+// Within a group, chips widen the search (Patent OR Trade mark); across groups they narrow it
+// (Trade mark AND Delhi HC). The work happens in src/scripts/live-filters.ts.
+// On phones the filters fold into a "Filters" panel to save room; on wide screens they stay open.
+import FilterChips from './FilterChips.astro';
+import { RIGHTS, FORUMS, JURISDICTIONS, TYPES, type Right, type Forum, type Jurisdiction, type ItemType } from '../lib/taxonomy';
+import type { Item } from '../lib/types';
+
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+
+// Keep the taxonomy's own order, and only values present in the data.
+const present = <K extends string>(all: Record<K, string>, used: Set<string>) =>
+  (Object.keys(all) as K[]).filter((k) => used.has(k)).map((k) => ({ value: k, label: all[k] }));
+
+const rights = present<Right>(RIGHTS, new Set(items.flatMap((i) => i.right)));
+const forums = present<Forum>(FORUMS, new Set(items.map((i) => i.forum)));
+const jurisdictions = present<Jurisdiction>(JURISDICTIONS, new Set(items.map((i) => i.jurisdiction)));
+const types = present<ItemType>(TYPES, new Set(items.map((i) => i.type)));
+---
+<details class="filter-bar" data-filter-panel open>
+  <summary class="summary">
+    <span>Filters</span>
+    <span class="active-count" data-active-count hidden></span>
+  </summary>
+  <form class="filter-form" data-filter-form aria-label="Filter the live wire">
+    <FilterChips legend="Right" name="right" options={rights} />
+    <FilterChips legend="Forum" name="forum" options={forums} />
+    <FilterChips legend="Jurisdiction" name="jurisdiction" options={jurisdictions} />
+    <FilterChips legend="Type" name="type" options={types} />
+    <button type="reset" class="button" data-clear-filters>Clear all filters</button>
+  </form>
+</details>
+
+<style>
+  /* Filters need JavaScript; without it the full list shows and the panel is hidden. */
+  :global(html:not(.js)) .filter-bar { display: none; }
+
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+  }
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    padding: 0 var(--space-4);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  /* Arrow showing the panel can open/close (phones only; hidden on wide screens below). */
+  .summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .filter-bar[open] > .summary::after { transform: rotate(-135deg); }
+  .active-count {
+    padding: 0 var(--space-2);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--surface);
+    font-size: var(--text-badge);
+    line-height: var(--leading-badge);
+  }
+  .active-count[hidden] { display: none; }
+  .filter-form {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0 var(--space-4) var(--space-4);
+  }
+  .filter-form .button { justify-self: start; }
+
+  /* Wide screens: the panel is always open, so the "Filters" line is just a heading. */
+  @media (min-width: 1024px) {
+    .summary { cursor: default; list-style: none; pointer-events: none; }
+    .summary::-webkit-details-marker { display: none; }
+    .summary::after { display: none; }
+  }
+</style>
