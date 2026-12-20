@@ -20,13 +20,14 @@ interface Props {
   filters?: Group[];        // which filter groups to offer; [] for none
   emptyTitle: string;       // shown when there are no items at all
   emptyMessage: string;
+  indexForSearch?: boolean; // true on the Live wire only, so search doesn't list the same headline three times
 }
-const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage } = Astro.props;
+const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage, indexForSearch = false } = Astro.props;
 const groups = groupByDay(items);
 const showFilters = filters.length > 0 && items.length > 1;
 const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${windowText}`;
 ---
-<div class="item-feed">
+<div class="item-feed" data-pagefind-body={indexForSearch ? '' : undefined} data-pagefind-filter={indexForSearch ? 'section:Live wire' : undefined}>
   <header class="page-head">
     <h1>{heading}</h1>
     <p class="lead">{lead}</p>
@@ -39,7 +40,7 @@ const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${wi
   ) : (
     <div class:list={['layout', { 'has-filters': showFilters }]}>
       {showFilters && (
-        <aside class="sidebar" aria-label="Filters">
+        <aside class="sidebar" aria-label="Filters" data-pagefind-ignore>
           <FilterBar items={items} groups={filters} />
         </aside>
       )}
@@ -67,7 +68,7 @@ const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${wi
           </section>
         ))}
 
-        <div data-filter-empty hidden>
+        <div data-filter-empty hidden data-pagefind-ignore>
           <EmptyState title="Nothing matches these filters" message="No items match every filter you picked. Try removing one.">
             <button type="button" class="button" data-clear-from-empty>Clear filters</button>
           </EmptyState>

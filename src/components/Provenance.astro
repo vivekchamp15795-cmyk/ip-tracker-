@@ -13,7 +13,7 @@ interface Props {
 const { added_on, ai_assisted, reviewed_on, updated_on } = Astro.props;
 const d = (x: Date) => formatDateIST(x.toISOString());
 ---
-<footer class="provenance meta">
+<footer class="provenance meta" data-pagefind-ignore>
   <p>
     Added <time datetime={added_on.toISOString()}>{d(added_on)}</time> by {EDITOR}.{' '}
     {updated_on && <>Updated <time datetime={updated_on.toISOString()}>{d(updated_on)}</time>.{' '}</>}

@@ -1,12 +1,158 @@
 ---
-// Search: placeholder until the real page is built.
+// Search: finds judgments, tracking issues, analysis notes and Live wire headlines.
+// The search index is built by Pagefind after the site is built (npm run build), and runs
+// entirely in the reader's browser: nothing they type is sent anywhere.
 import Base from '../layouts/Base.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import FilterChips from '../components/FilterChips.astro';
+import { url } from '../lib/site';
+
+const sections = [
+  { value: '', label: 'Everything' },
+  { value: 'Judgments', label: 'Judgments' },
+  { value: 'Tracking', label: 'Tracking' },
+  { value: 'Analysis', label: 'Analysis' },
+  { value: 'Live wire', label: 'Live wire' },
+];
 ---
-<Base title="Search">
-  <PagePlaceholder
-    heading="Search"
-    purpose="Search everything on the site: live items, judgments, tracking issues and analysis."
-    due="Milestone 11"
-  />
+<Base title="Search" description="Search judgments, tracking issues, analysis and the Live wire.">
+  <div class="search-page" data-search data-pagefind-src={url('pagefind/pagefind.js')} data-base={url('')}>
+    <header class="page-head">
+      <h1>Search</h1>
+      <p class="lead">Search our judgment summaries, tracking issues, analysis and the last 72 hours of the Live wire.</p>
+    </header>
+
+    <noscript>
+      <p class="notice">Search needs JavaScript, which is switched off in your browser. You can still browse
+        <a href={url('judgments/')}>Judgments</a>, <a href={url('tracking/')}>Tracking</a>,
+        <a href={url('analysis/')}>Analysis</a> and the <a href={url('live/')}>Live wire</a>.</p>
+    </noscript>
+
+    <form class="search-form" role="search" data-search-form>
+      <label for="search-input" class="label">Search the site</label>
+      <div class="box">
+        <input id="search-input" name="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="e.g. trade mark, Section 3(d), Bombay High Court" aria-describedby="search-help" />
+        <button type="submit" class="button button--primary">Search</button>
+      </div>
+      <p id="search-help" class="meta help">Results appear as you type. Search runs in your browser; nothing you type is sent anywhere.</p>
+      <FilterChips legend="Show results from" name="section" type="radio" options={sections} selected={['']} />
+    </form>
+
+    <p class="meta status" data-search-status aria-live="polite"></p>
+    <ol class="results" role="list" data-search-results></ol>
+  </div>
 </Base>
+
+<script>
+  // Talks to Pagefind's index. Results are drawn from our own pages, so the excerpts
+  // (with <mark> around matched words) are safe to insert as HTML.
+  type PFResult = { data: () => Promise<{ url: string; meta: { title?: string }; excerpt: string; filters: Record<string, string[]>; sub_results?: { title: string; url: string; excerpt: string }[] }> };
+  type Pagefind = {
+    options: (o: Record<string, unknown>) => Promise<void>;
+    debouncedSearch: (q: string, o?: Record<string, unknown>, ms?: number) => Promise<{ results: PFResult[] } | null>;
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-search]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-search-form]')!;
+  const input = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+  const statusEl = root.querySelector<HTMLElement>('[data-search-status]')!;
+  const list = root.querySelector<HTMLOListElement>('[data-search-results]')!;
+  const MAX = 20;
+  let pagefind: Pagefind | null = null;
+
+  const section = () => form.querySelector<HTMLInputElement>('input[name="section"]:checked')?.value ?? '';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  async function load(): Promise<Pagefind | null> {
+    if (pagefind) return pagefind;
+    try {
+      pagefind = (await import(/* @vite-ignore */ root.dataset.pagefindSrc!)) as Pagefind;
+      await pagefind.options({ baseUrl: root.dataset.base, excerptLength: 24 });
+      return pagefind;
+    } catch {
+      statusEl.textContent = 'The search index isn\u2019t available. If you are running the site on your computer, run "npm run build" then "npm run preview".';
+      return null;
+    }
+  }
+
+  // Keep the search in the page address, so it can be bookmarked or shared.
+  function syncUrl(q: string, s: string) {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (s) params.set('section', s);
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  }
+
+  async function run() {
+    const q = input.value.trim();
+    const s = section();
+    syncUrl(q, s);
+    if (!q) { list.replaceChildren(); statusEl.textContent = ''; return; }
+    const pf = await load();
+    if (!pf) return;
+    const found = await pf.debouncedSearch(q, s ? { filters: { section: s } } : {}, 250);
+    if (found === null) return; // a newer search replaced this one
+    const data = await Promise.all(found.results.slice(0, MAX).map((r) => r.data()));
+    const n = found.results.length;
+    statusEl.textContent = n === 0
+      ? `No results for \u201c${q}\u201d. Try fewer or different words.`
+      : `${n} ${n === 1 ? 'result' : 'results'} for \u201c${q}\u201d${n > MAX ? `, showing the first ${MAX}` : ''}`;
+    list.innerHTML = data.map((d) => {
+      const label = d.filters.section?.[0] ?? '';
+      const subs = (d.sub_results ?? []).filter((sr) => sr.url !== d.url).slice(0, 3);
+      return `<li class="result">
+        ${label ? `<p class="section">${esc(label)}</p>` : ''}
+        <h2 class="h3 title"><a href="${esc(d.url)}">${esc(d.meta.title ?? d.url)}</a></h2>
+        <p class="excerpt">${d.excerpt}</p>
+        ${subs.length ? `<ul class="subs" role="list">${subs.map((sr) => `<li><a href="${esc(sr.url)}">${esc(sr.title)}</a>: <span>${sr.excerpt}</span></li>`).join('')}</ul>` : ''}
+      </li>`;
+    }).join('');
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  input.addEventListener('input', run);
+  form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'section') run(); });
+
+  // Start from the page address, e.g. /search/?q=trade+mark&section=Judgments
+  const params = new URLSearchParams(location.search);
+  input.value = params.get('q') ?? '';
+  const s = params.get('section');
+  if (s) form.querySelectorAll<HTMLInputElement>('input[name="section"]').forEach((r) => { r.checked = r.value === s; });
+  if (input.value) run();
+  input.focus();
+</script>
+
+<style>
+  .search-page { padding-block: var(--space-6) var(--space-7); max-width: 46rem; }
+  .page-head > * + * { margin-top: var(--space-2); }
+  .page-head { margin-bottom: var(--space-5); }
+  .notice { padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--surface); }
+  :global(html:not(.js)) .search-form { display: none; }
+  .search-form > * + * { margin-top: var(--space-3); }
+  .label { display: block; font-weight: 500; }
+  .box { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+  input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  input[type="search"]::placeholder { color: var(--muted); }
+  .help { color: var(--muted); }
+  .status { margin-top: var(--space-5); color: var(--muted); }
+  .results { padding: 0; list-style: none; margin-top: var(--space-3); }
+  .results :global(.result) { padding-block: var(--space-4); border-top: 1px solid var(--rule); }
+  .results :global(.result > * + *) { margin-top: var(--space-1); }
+  .results :global(.section) { font-size: var(--text-badge); line-height: var(--leading-badge); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; }
+  .results :global(.title a) { color: var(--ink); }
+  .results :global(.title a:hover) { color: var(--accent); }
+  .results :global(mark) { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--ink); padding-inline: 1px; }
+  .results :global(.subs) { padding: 0; list-style: none; font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .results :global(.subs li) { margin-top: var(--space-1); color: var(--muted); }
+</style>

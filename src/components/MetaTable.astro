@@ -9,7 +9,7 @@ const filled = rows.filter((r) => (Array.isArray(r.value) ? r.value.length : r.v
 <dl class="meta-table" aria-label={label}>
   {filled.map((r) => (
     <div class="row">
-      <dt>{r.label}</dt>
+      <dt>{r.label}<span class="visually-hidden">:</span> </dt>
       <dd class:list={{ mono: r.mono }}>
         {Array.isArray(r.value)
           ? <ul role="list">{r.value.map((v) => <li>{v}</li>)}</ul>

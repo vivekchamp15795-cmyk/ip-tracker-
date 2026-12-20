@@ -7,7 +7,7 @@ import Header from '../components/Header.astro';
 import StatusStrip from '../components/StatusStrip.astro';
 import Footer from '../components/Footer.astro';
 import FontFaces from '../components/FontFaces.astro';
-import { SITE_NAME, SITE_TITLE } from '../lib/site';
+import { SITE_NAME, SITE_TITLE, url } from '../lib/site';
 
 interface Props {
   title?: string;        // page-specific title, e.g. "Live wire"
@@ -29,6 +29,8 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_TITLE;
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
+    <!-- Lets browsers and feed readers find the main RSS feed from any page -->
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME}: everything`} href={url('feeds/all.xml')} />
 
     <!-- Runs before the page is drawn:
          1. marks that JavaScript works (so the mobile menu can collapse; without JS the links just show);

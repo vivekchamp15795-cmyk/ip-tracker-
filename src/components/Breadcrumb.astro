@@ -4,7 +4,7 @@ interface Crumb { label: string; href?: string }
 interface Props { crumbs: Crumb[] }
 const { crumbs } = Astro.props;
 ---
-<nav class="breadcrumb" aria-label="Breadcrumb">
+<nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
   <ol role="list">
     {crumbs.map((c, i) => (
       <li>

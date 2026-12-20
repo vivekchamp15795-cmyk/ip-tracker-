@@ -1,12 +1,70 @@
 ---
-// RSS feeds: placeholder until the real page is built.
+// RSS feeds: every feed we publish, grouped by right, forum and jurisdiction,
+// with a short note on what RSS is and how to use it.
 import Base from '../layouts/Base.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import { allFeed, rightFeeds, forumFeeds, jurisdictionFeeds, feedCounts, absolute, MAX_FEED_ITEMS, type FeedDef } from '../lib/feeds';
+import { url } from '../lib/site';
+
+const groups = [
+  { id: 'right', heading: 'By right', feeds: rightFeeds },
+  { id: 'forum', heading: 'By forum', feeds: forumFeeds },
+  { id: 'jurisdiction', heading: 'By jurisdiction', feeds: jurisdictionFeeds },
+];
+const counts = await feedCounts([allFeed, ...rightFeeds, ...forumFeeds, ...jurisdictionFeeds]);
+const label = (f: FeedDef) => f.title.split(': ').slice(1).join(': ');
+const countText = (f: FeedDef) => {
+  const n = counts.get(f.path) ?? 0;
+  return n === 0 ? 'empty for now' : `${n}${n === MAX_FEED_ITEMS ? '+' : ''} ${n === 1 ? 'entry' : 'entries'}`;
+};
 ---
-<Base title="RSS feeds">
-  <PagePlaceholder
-    heading="RSS feeds"
-    purpose="RSS feeds for each right, forum and jurisdiction, so you can follow updates in a feed reader."
-    due="Milestone 11"
-  />
+<Base title="RSS feeds" description="Follow IP Unpacked in a feed reader: one feed for everything, and one per right, forum and jurisdiction.">
+  <div class="feeds">
+    <header class="page-head prose">
+      <h1>RSS feeds</h1>
+      <p class="lead">Follow new IP law developments in a feed reader, such as Feedly, Inoreader or NetNewsWire. Copy a feed's address and add it to your reader.</p>
+      <p>Feeds are refreshed every 30 minutes. Each entry is a headline linking to the original source, or to our own judgment summary, analysis note or tracking issue. Each feed holds up to the latest {MAX_FEED_ITEMS} entries from the last 30 days.</p>
+    </header>
+
+    <section class="card main-feed" aria-labelledby="all-heading">
+      <h2 id="all-heading" class="h3">Everything</h2>
+      <p>{allFeed.description} <span class="meta">({countText(allFeed)})</span></p>
+      <p class="address"><a href={url(allFeed.path)} class="mono">{absolute(allFeed.path)}</a></p>
+    </section>
+
+    {groups.map((g) => (
+      <section class="group" aria-labelledby={`g-${g.id}`}>
+        <h2 id={`g-${g.id}`} class="h3">{g.heading}</h2>
+        <ul role="list" class="feed-list">
+          {g.feeds.map((f) => (
+            <li>
+              <a href={url(f.path)}>{label(f)}<span class="visually-hidden"> RSS feed</span></a>
+              <span class="meta">{countText(f)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="meta foot">Feed addresses follow one pattern, e.g. <span class="mono">{absolute('feeds/right/patent.xml')}</span>. Empty feeds are kept so that a subscription keeps working when new items arrive.</p>
+  </div>
 </Base>
+
+<style>
+  .feeds { padding-block: var(--space-6) var(--space-7); max-width: 52rem; }
+  .page-head { margin-bottom: var(--space-6); }
+  .main-feed > * + * { margin-top: var(--space-2); }
+  .address { overflow-wrap: anywhere; font-size: var(--text-meta); }
+  .group { margin-top: var(--space-6); }
+  .feed-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+    margin-top: var(--space-2);
+  }
+  .feed-list li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); border-bottom: 1px solid var(--rule); }
+  .feed-list a { display: inline-block; padding-block: 12px; font-weight: 500; }
+  .feed-list .meta { color: var(--muted); white-space: nowrap; }
+  .foot { margin-top: var(--space-6); color: var(--muted); overflow-wrap: anywhere; }
+</style>

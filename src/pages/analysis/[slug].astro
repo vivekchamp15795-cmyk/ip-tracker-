@@ -20,7 +20,7 @@ const { Content } = await render(note);
 const related = await relatedToNote(note);
 ---
 <Base title={d.title} description={d.summary}>
-  <article class="detail">
+  <article class="detail" data-pagefind-body data-pagefind-filter="section:Analysis">
     <Breadcrumb crumbs={[{ label: 'Analysis', href: url('analysis/') }]} />
     <div class="layout">
       <div class="main">
@@ -33,7 +33,7 @@ const related = await relatedToNote(note);
         <div class="prose body"><Content /></div>
         <Provenance added_on={d.added_on} ai_assisted={d.ai_assisted} reviewed_on={d.reviewed_on} updated_on={d.updated_on} />
       </div>
-      <aside class="side" aria-label="Related">
+      <aside class="side" aria-label="Related" data-pagefind-ignore>
         <RelatedBlock groups={related} />
       </aside>
     </div>

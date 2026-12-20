@@ -21,7 +21,7 @@ const court = COURT_NAMES[d.court];
 const related = await relatedToJudgment(j);
 ---
 <Base title={d.parties} description={`${court}, ${dateText(d.decided_on)}. ${d.held.slice(0, 150)}`}>
-  <article class="detail">
+  <article class="detail" data-pagefind-body data-pagefind-filter="section:Judgments">
     <Breadcrumb crumbs={[{ label: 'Judgments', href: url('judgments/') }, { label: court, href: url(`judgments/?forum=${d.court}`) }]} />
 
     <div class="layout">
@@ -63,7 +63,7 @@ const related = await relatedToJudgment(j);
         <Provenance added_on={d.added_on} ai_assisted={d.ai_assisted} reviewed_on={d.reviewed_on} updated_on={d.updated_on} />
       </div>
 
-      <aside class="side" aria-label="Related">
+      <aside class="side" aria-label="Related" data-pagefind-ignore>
         <RelatedBlock groups={related} />
       </aside>
     </div>

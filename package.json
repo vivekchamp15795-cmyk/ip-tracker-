@@ -6,11 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist && node scripts/check-feeds.mjs",
     "preview": "astro preview",
     "collect": "node scripts/collect.mjs",
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "sample-data": "node scripts/make-sample-data.mjs"
+    "sample-data": "node scripts/make-sample-data.mjs",
+    "check-feeds": "node scripts/check-feeds.mjs"
   },
   "engines": {
     "node": ">=22.23.4"
@@ -19,5 +20,8 @@
     "astro": "7.5.2",
     "cheerio": "1.2.0",
     "rss-parser": "3.13.0"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
   }
 }
