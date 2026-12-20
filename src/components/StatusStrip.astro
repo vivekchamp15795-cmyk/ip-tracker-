@@ -1,0 +1,84 @@
+---
+// The "Last checked" strip shown under the header on every page.
+// It reads data/status.json when the site is built. Because a built page can sit online for a while,
+// a tiny script also re-checks the age in the reader's browser: if the last check is more than
+// 2 hours old *now*, the strip turns orange even if it was fresh when the page was built.
+import { getStatusSummary } from '../lib/status';
+import { formatIST, isStale, STALE_AFTER_MS } from '../lib/time';
+import { url } from '../lib/site';
+
+const { checkedAt, ok, failing } = getStatusSummary();
+const staleAtBuild = isStale(checkedAt);
+---
+<div
+  class:list={['status-strip', { 'is-stale': staleAtBuild }]}
+  data-status-strip
+  data-checked-at={checkedAt ?? ''}
+  data-stale-after={STALE_AFTER_MS}
+>
+  <div class="container inner">
+    <p class="line">
+      <span class="warn-label" data-stale-label hidden={!staleAtBuild}>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M12 10v5M12 18v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        Data may be out of date.
+      </span>
+      <span>Last checked {checkedAt ? <time datetime={checkedAt}>{formatIST(checkedAt)}</time> : 'not yet'}</span>
+      <span aria-hidden="true">·</span>
+      <span>{ok} {ok === 1 ? 'source' : 'sources'} OK</span>
+      <span aria-hidden="true">·</span>
+      {failing > 0
+        ? <a href={url('sources/')} class="failing">{failing} failing</a>
+        : <span>0 failing</span>}
+    </p>
+  </div>
+</div>
+
+<style>
+  .status-strip {
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+  }
+  .inner { padding-block: var(--space-2); }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+  .line time { color: var(--ink); }
+  .failing { color: var(--alert); font-weight: 500; }
+
+  /* Stale: orange band, plus a written warning so colour isn't the only signal. */
+  .status-strip.is-stale {
+    background: color-mix(in srgb, var(--alert) 12%, var(--surface));
+    border-bottom-color: var(--alert);
+    color: var(--ink);
+  }
+  .warn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--alert);
+    font-weight: 500;
+  }
+  .warn-label[hidden] { display: none; }
+</style>
+
+<script>
+  // Re-check freshness against the reader's clock (see note at the top of this file).
+  const strip = document.querySelector<HTMLElement>('[data-status-strip]');
+  if (strip) {
+    const checked = new Date(strip.dataset.checkedAt ?? '').getTime();
+    const limit = Number(strip.dataset.staleAfter);
+    const stale = Number.isNaN(checked) || Date.now() - checked > limit;
+    strip.classList.toggle('is-stale', stale);
+    const label = strip.querySelector<HTMLElement>('[data-stale-label]');
+    if (label) label.hidden = !stale;
+  }
+</script>

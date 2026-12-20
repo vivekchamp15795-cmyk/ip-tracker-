@@ -1,11 +1,13 @@
 ---
 // The shared page frame: every page is wrapped in this.
-// It sets the language, title, description, fonts, colours, header and footer in one place.
+// Order on the page: skip link · header · status strip · main content · footer.
 import '../styles/global.css';
 import SkipLink from '../components/SkipLink.astro';
 import Header from '../components/Header.astro';
+import StatusStrip from '../components/StatusStrip.astro';
 import Footer from '../components/Footer.astro';
 import FontFaces from '../components/FontFaces.astro';
+import { SITE_NAME, SITE_TITLE } from '../lib/site';
 
 interface Props {
   title?: string;        // page-specific title, e.g. "Live wire"
@@ -13,12 +15,10 @@ interface Props {
   noindex?: boolean;     // true for internal pages search engines shouldn't list (e.g. /styleguide/)
 }
 
-const SITE_TITLE = 'IP Unpacked: the updates from IP law';
 const { title, noindex = false, description = 'India-first tracker of new intellectual property law developments, updated every 30 minutes.' } = Astro.props;
 
 // Home page uses the full site title; other pages put their own name first.
-const fullTitle = title ? `${title} · IP Unpacked` : SITE_TITLE;
-
+const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_TITLE;
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -30,8 +30,11 @@ const fullTitle = title ? `${title} · IP Unpacked` : SITE_TITLE;
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <!-- Apply a saved theme choice before the page is drawn, so dark-mode readers never see a white flash. -->
+    <!-- Runs before the page is drawn:
+         1. marks that JavaScript works (so the mobile menu can collapse; without JS the links just show);
+         2. applies a saved theme choice, so dark-mode readers never see a white flash. -->
     <script is:inline>
+      document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
@@ -43,6 +46,7 @@ const fullTitle = title ? `${title} · IP Unpacked` : SITE_TITLE;
   <body>
     <SkipLink />
     <Header />
+    <StatusStrip />
     <main id="main" class="container">
       <slot />
     </main>

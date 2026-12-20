@@ -1,0 +1,11 @@
+---
+// Shown for any address that doesn't exist (GitHub Pages serves 404.html automatically).
+import Base from '../layouts/Base.astro';
+import PagePlaceholder from '../components/PagePlaceholder.astro';
+import { url } from '../lib/site';
+---
+<Base title="Page not found" noindex>
+  <PagePlaceholder building={false} heading="Page not found" purpose="We couldn't find that page. It may have moved, or the address may be mistyped.">
+    <p><a href={url()}>Go to the home page</a> or <a href={url('search/')}>search the site</a>.</p>
+  </PagePlaceholder>
+</Base>

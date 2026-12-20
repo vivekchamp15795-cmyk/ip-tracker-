@@ -35,8 +35,8 @@
   .icon--sun { display: none; }
   .theme-toggle[aria-pressed="true"] .icon--sun { display: block; }
   .theme-toggle[aria-pressed="true"] .icon--moon { display: none; }
-  /* On narrow screens keep just the icon; the label stays for screen readers. */
-  @media (max-width: 639px) {
+  /* Below 1280px keep just the icon to save room in the header; the label stays for screen readers. */
+  @media (max-width: 1279px) {
     .label {
       position: absolute; width: 1px; height: 1px; overflow: hidden;
       clip: rect(0 0 0 0); white-space: nowrap;

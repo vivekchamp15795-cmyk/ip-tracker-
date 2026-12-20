@@ -1,0 +1,12 @@
+{
+  "_note": "SAMPLE DATA. The collector (milestone 5) will overwrite this file on every run.",
+  "checked_at": "2026-12-20T09:00:00.000Z",
+  "sources": [
+    { "id": "wipo-press", "name": "WIPO press releases", "status": "ok", "checked_at": "2026-12-20T09:00:00.000Z", "last_item_at": "2026-12-19T11:20:00.000Z", "error": null },
+    { "id": "wipo-lex", "name": "WIPO Lex news", "status": "ok", "checked_at": "2026-12-20T09:00:00.000Z", "last_item_at": "2026-12-18T07:45:00.000Z", "error": null },
+    { "id": "ipindia-notices", "name": "IP India public notices", "status": "ok", "checked_at": "2026-12-20T09:00:00.000Z", "last_item_at": "2026-12-19T05:30:00.000Z", "error": null },
+    { "id": "ipindia-orders", "name": "IP India office orders and circulars", "status": "ok", "checked_at": "2026-12-20T09:00:00.000Z", "last_item_at": "2026-12-17T10:00:00.000Z", "error": null },
+    { "id": "eu-ip-helpdesk", "name": "EU IP Helpdesk news", "status": "ok", "checked_at": "2026-12-20T09:00:00.000Z", "last_item_at": "2026-12-19T14:10:00.000Z", "error": null },
+    { "id": "delhi-hc", "name": "Delhi High Court judgments", "status": "error", "checked_at": "2026-12-20T09:00:00.000Z", "last_item_at": "2026-12-16T12:00:00.000Z", "error": "Timed out after 20 seconds" }
+  ]
+}

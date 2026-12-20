@@ -1,13 +1,30 @@
 ---
 // Site footer. The "not legal advice" line appears on every page (a must-have in CLAUDE.md).
+import { SITE_NAME, CORRECTIONS_EMAIL, footerNav, url } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="container">
-    <p class="meta">
-      IP Unpacked is for information only. It is not legal advice and does not create an advocate–client relationship.
+  <div class="container inner">
+    <p class="disclaimer">
+      {SITE_NAME} is for information only. It is not legal advice and does not create an advocate–client relationship.{' '}
+      <a href={url('disclaimer/')}>Read the full disclaimer</a>.
     </p>
-    <p class="meta">© {year} IP Unpacked. Fonts: IBM Plex, SIL Open Font Licence.</p>
+
+    <nav aria-label="Footer">
+      <ul class="links" role="list">
+        {footerNav.map((item) => (
+          <li><a href={url(item.path)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="meta">
+      Spotted a mistake? Corrections:{' '}
+      {CORRECTIONS_EMAIL
+        ? <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>
+        : <span class="placeholder">email address to be added</span>}
+    </p>
+    <p class="meta">© {year} {SITE_NAME}. Fonts: IBM Plex, SIL Open Font Licence.</p>
   </div>
 </footer>
 
@@ -17,5 +34,22 @@ const year = new Date().getFullYear();
     padding-block: var(--space-6);
     border-top: 1px solid var(--rule);
   }
-  .site-footer p + p { margin-top: var(--space-2); }
+  .inner > * + * { margin-top: var(--space-3); }
+  .disclaimer { font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    padding: 0;
+    margin-left: calc(-1 * var(--space-2));
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-2);
+    font-weight: 500;
+  }
+  .placeholder { font-style: italic; }
 </style>

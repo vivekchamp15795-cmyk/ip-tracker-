@@ -1,0 +1,27 @@
+---
+// Stand-in content for pages that aren't built yet: the page's real heading,
+// one line on what it will hold, and when it's due. Replaced page by page in later milestones.
+interface Props {
+  heading: string;   // becomes the page's one H1
+  purpose: string;   // what this page will show
+  due?: string;      // e.g. "Milestone 4"
+  building?: boolean; // false hides the "being built" note (e.g. on the 404 page)
+}
+const { heading, purpose, due, building = true } = Astro.props;
+---
+<div class="placeholder prose">
+  <h1>{heading}</h1>
+  <p class="lead">{purpose}</p>
+  {building && <p class="meta note">This page is being built.{due && ` Coming in ${due.toLowerCase()} of the build plan.`}</p>}
+  <slot />
+</div>
+
+<style>
+  .placeholder { padding-block: var(--space-7); max-width: 46rem; }
+  .note {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius-card);
+  }
+</style>
