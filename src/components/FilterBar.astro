@@ -8,10 +8,14 @@ import FilterChips from './FilterChips.astro';
 import { RIGHTS, FORUMS, JURISDICTIONS, TYPES, type Right, type Forum, type Jurisdiction, type ItemType } from '../lib/taxonomy';
 import type { Item } from '../lib/types';
 
+type Group = 'right' | 'forum' | 'jurisdiction' | 'type';
 interface Props {
   items: Item[];
+  groups?: Group[]; // which chip groups to show (default: all four)
 }
-const { items } = Astro.props;
+const { items, groups = ['right', 'forum', 'jurisdiction', 'type'] } = Astro.props;
+// A group with only one choice can't narrow anything, so it's left out.
+const show = (g: Group, options: unknown[]) => groups.includes(g) && options.length > 1;
 
 // Keep the taxonomy's own order, and only values present in the data.
 const present = <K extends string>(all: Record<K, string>, used: Set<string>) =>
@@ -28,10 +32,10 @@ const types = present<ItemType>(TYPES, new Set(items.map((i) => i.type)));
     <span class="active-count" data-active-count hidden></span>
   </summary>
   <form class="filter-form" data-filter-form aria-label="Filter the live wire">
-    <FilterChips legend="Right" name="right" options={rights} />
-    <FilterChips legend="Forum" name="forum" options={forums} />
-    <FilterChips legend="Jurisdiction" name="jurisdiction" options={jurisdictions} />
-    <FilterChips legend="Type" name="type" options={types} />
+    {show('right', rights) && <FilterChips legend="Right" name="right" options={rights} />}
+    {show('forum', forums) && <FilterChips legend="Forum" name="forum" options={forums} />}
+    {show('jurisdiction', jurisdictions) && <FilterChips legend="Jurisdiction" name="jurisdiction" options={jurisdictions} />}
+    {show('type', types) && <FilterChips legend="Type" name="type" options={types} />}
     <button type="reset" class="button" data-clear-filters>Clear all filters</button>
   </form>
 </details>

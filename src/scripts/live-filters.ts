@@ -1,4 +1,4 @@
-// Live wire filtering, run in the reader's browser.
+// Feed filtering (Live wire, Notices, Law changes, Global), run in the reader's browser.
 // - Reads filters from the page address, e.g. /live/?right=trademark,patent&forum=hc-delhi,
 //   so a filtered view can be bookmarked and shared.
 // - Every chip change shows/hides rows, updates the count, and rewrites the address.
@@ -72,7 +72,7 @@ function update({ syncUrl = true } = {}) {
   if (countEl) {
     countEl.textContent = active
       ? `Showing ${shown} of ${rows.length} items`
-      : `${rows.length} items in the last 72 hours`;
+      : `${rows.length} ${rows.length === 1 ? 'item' : 'items'} ${countEl.dataset.countLabel ?? ''}`.trim();
   }
   if (emptyEl) emptyEl.hidden = shown > 0;
   if (activeEl) {

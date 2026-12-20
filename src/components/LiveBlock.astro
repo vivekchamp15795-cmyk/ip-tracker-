@@ -1,0 +1,88 @@
+---
+// Home page "Live" block: the latest 15 items, with All / India / Global chips.
+// The page holds the latest 15 of each view; a small script shows the right 15 when a chip is picked.
+// Without JavaScript the chips are hidden and the latest 15 overall are shown.
+import WireItem from './WireItem.astro';
+import FilterChips from './FilterChips.astro';
+import { sourceName, isIndia } from '../lib/items';
+import { url } from '../lib/site';
+import type { Item } from '../lib/types';
+
+interface Props {
+  items: Item[]; // all items, newest first
+}
+const { items } = Astro.props;
+const LIMIT = 15;
+
+// Position of each item within each view (All, India, Global); only items in someone's top 15 are sent.
+let inCount = 0;
+let globalCount = 0;
+const ranked = items.map((item, allRank) => {
+  const india = isIndia(item);
+  const viewRank = india ? inCount++ : globalCount++;
+  return { item, india, allRank, viewRank };
+}).filter((r) => r.allRank < LIMIT || r.viewRank < LIMIT);
+---
+<section class="live-block" aria-labelledby="live-block-heading" data-live-block data-limit={LIMIT}>
+  <div class="block-head">
+    <h2 id="live-block-heading">Live</h2>
+    <a class="all" href={url('live/')}>Live wire →</a>
+  </div>
+
+  <div class="chips">
+    <FilterChips
+      legend="Show"
+      name="where"
+      type="radio"
+      hideLegend
+      options={[{ value: 'all', label: 'All' }, { value: 'in', label: 'India' }, { value: 'global', label: 'Global' }]}
+      selected={['all']}
+    />
+  </div>
+
+  <ul class="rows" role="list">
+    {ranked.map((r) => (
+      <li data-india={String(r.india)} data-rank-all={r.allRank} data-rank-view={r.viewRank} hidden={r.allRank >= LIMIT}>
+        <WireItem item={r.item} sourceName={sourceName(r.item.source_id)} />
+      </li>
+    ))}
+  </ul>
+  <p class="empty meta" data-live-empty hidden>Nothing collected for this view yet.</p>
+</section>
+
+<style>
+  .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .all { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 500; font-size: var(--text-meta); }
+  .chips { margin-top: var(--space-2); }
+  :global(html:not(.js)) .chips { display: none; }
+  .rows { padding: 0; list-style: none; margin-top: var(--space-2); border-top: 2px solid var(--ink); }
+  .rows > li[hidden] { display: none; }
+  .empty { padding-block: var(--space-4); }
+  .empty[hidden] { display: none; }
+</style>
+
+<script>
+  // Shows the latest 15 items for the chosen view: all, India only, or everything outside India.
+  const block = document.querySelector<HTMLElement>('[data-live-block]');
+  if (block) {
+    const limit = Number(block.dataset.limit);
+    const rows = [...block.querySelectorAll<HTMLElement>('li[data-rank-all]')];
+    const empty = block.querySelector<HTMLElement>('[data-live-empty]');
+    const show = (view: string) => {
+      let shown = 0;
+      for (const row of rows) {
+        const india = row.dataset.india === 'true';
+        const visible =
+          view === 'all' ? Number(row.dataset.rankAll) < limit
+          : (view === 'in') === india && Number(row.dataset.rankView) < limit;
+        row.hidden = !visible;
+        if (visible) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+    };
+    block.addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      if (input.name === 'where') show(input.value);
+    });
+  }
+</script>

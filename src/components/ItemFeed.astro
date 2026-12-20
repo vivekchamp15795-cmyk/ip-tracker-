@@ -1,0 +1,124 @@
+---
+// A full feed page body: heading, intro, item count, filters (optional) and the items grouped by day.
+// Used by Live wire, Notices, Law changes and Global, which differ only in which items they show.
+// - With JavaScript: filters work instantly and are kept in the page address (see src/scripts/live-filters.ts).
+// - Without JavaScript: every item is listed and the filter panel is hidden.
+import WireItem from './WireItem.astro';
+import FilterBar from './FilterBar.astro';
+import EmptyState from './EmptyState.astro';
+import { groupByDay, sourceName } from '../lib/items';
+import { dayHeading, dayKeyDate } from '../lib/time';
+import type { Item } from '../lib/types';
+
+type Group = 'right' | 'forum' | 'jurisdiction' | 'type';
+
+interface Props {
+  heading: string;          // the page's H1
+  lead: string;             // one sentence on what the page holds
+  items: Item[];            // already chosen and sorted newest first
+  windowText: string;       // e.g. "in the last 72 hours", used in the count line
+  filters?: Group[];        // which filter groups to offer; [] for none
+  emptyTitle: string;       // shown when there are no items at all
+  emptyMessage: string;
+}
+const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage } = Astro.props;
+const groups = groupByDay(items);
+const showFilters = filters.length > 0 && items.length > 1;
+const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${windowText}`;
+---
+<div class="item-feed">
+  <header class="page-head">
+    <h1>{heading}</h1>
+    <p class="lead">{lead}</p>
+    <p class="meta" data-result-count data-count-label={windowText} aria-live="polite">{countText}</p>
+    <slot name="head" />
+  </header>
+
+  {items.length === 0 ? (
+    <EmptyState title={emptyTitle} message={emptyMessage} />
+  ) : (
+    <div class:list={['layout', { 'has-filters': showFilters }]}>
+      {showFilters && (
+        <aside class="sidebar" aria-label="Filters">
+          <FilterBar items={items} groups={filters} />
+        </aside>
+      )}
+
+      <div class="feed">
+        {groups.map((g) => (
+          <section class="day" data-day-group aria-labelledby={`day-${g.day}`}>
+            <h2 class="day-heading" id={`day-${g.day}`}>
+              <span data-day-label={g.day}>{dayHeading(g.day)}</span>
+              <span class="day-date" data-day-date={g.day} hidden={!['Today', 'Yesterday'].includes(dayHeading(g.day))}>{dayKeyDate(g.day)}</span>
+            </h2>
+            <ul class="rows" role="list">
+              {g.items.map((item) => (
+                <li
+                  data-live-row
+                  data-right={item.right.join(' ')}
+                  data-forum={item.forum}
+                  data-jurisdiction={item.jurisdiction}
+                  data-type={item.type}
+                >
+                  <WireItem item={item} sourceName={sourceName(item.source_id)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <div data-filter-empty hidden>
+          <EmptyState title="Nothing matches these filters" message="No items match every filter you picked. Try removing one.">
+            <button type="button" class="button" data-clear-from-empty>Clear filters</button>
+          </EmptyState>
+        </div>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  import '../scripts/live-filters';
+</script>
+
+<style>
+  .item-feed { padding-block: var(--space-6) var(--space-7); }
+  .page-head > * + * { margin-top: var(--space-2); }
+  .page-head { margin-bottom: var(--space-6); max-width: 46rem; }
+
+  /* Phones and tablets: filters above the list. Desktop: 8-column list + 4-column sidebar on the right. */
+  .layout { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+    .feed { grid-column: 1 / span 8; grid-row: 1; }
+    /* Stays in view while the list scrolls; scrolls on its own if taller than the screen. */
+    .sidebar {
+      grid-column: 9 / span 4; grid-row: 1;
+      position: sticky; top: var(--space-4);
+      max-height: calc(100vh - 2 * var(--space-4));
+      overflow-y: auto;
+      padding: 3px; /* room for focus outlines inside the scroll area */
+    }
+  }
+
+  .day + .day { margin-top: var(--space-6); }
+  .day[hidden] { display: none; }
+  .day-heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--ink);
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+  }
+  .day-date {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .day-date[hidden] { display: none; }
+  .rows { padding: 0; list-style: none; }
+  .rows > li[hidden] { display: none; }
+</style>

@@ -1,12 +1,18 @@
 ---
-// Global: placeholder until the real page is built.
+// Global: everything outside India: WIPO, EU, UK, US and other offices, courts and commentary.
 import Base from '../layouts/Base.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import ItemFeed from '../components/ItemFeed.astro';
+import { getGlobalItems } from '../lib/items';
+
+const items = getGlobalItems();
 ---
-<Base title="Global">
-  <PagePlaceholder
+<Base title="Global" description="IP law news from WIPO, the EU, UK, US and elsewhere, from the last 30 days.">
+  <ItemFeed
     heading="Global"
-    purpose="News from WIPO, EUIPO, EPO, USPTO, UKIPO, the CJEU and other foreign offices and courts."
-    due="Milestone 10"
+    lead="News from WIPO, the EU, UK, US and other offices, courts and commentators outside India."
+    items={items}
+    windowText="in the last 30 days"
+    emptyTitle="Nothing from outside India in the last 30 days"
+    emptyMessage="No items from foreign sources have been collected recently. The Sources page shows whether they are being checked."
   />
 </Base>

@@ -43,3 +43,25 @@ export function groupByDay(items: Item[]): DayGroup[] {
   }
   return groups;
 }
+
+// ---- Which items each section page shows (all from the last 30 days kept in items.json) ----
+
+/** Indian IP Office and government notices, circulars and journal issues. */
+export function getNoticeItems(): Item[] {
+  return getItems().filter(
+    (i) => i.jurisdiction === 'in' && (i.forum === 'ip-office' || i.type === 'notice' || i.type === 'journal'),
+  );
+}
+
+/** Acts, rules, amendments and consultations, anywhere. */
+export function getLawItems(): Item[] {
+  return getItems().filter((i) => i.type === 'law' || i.type === 'consultation');
+}
+
+/** Everything outside India. */
+export function getGlobalItems(): Item[] {
+  return getItems().filter((i) => i.jurisdiction !== 'in');
+}
+
+/** India vs everywhere else, for the home page chips. */
+export const isIndia = (i: Item) => i.jurisdiction === 'in';

@@ -1,12 +1,19 @@
 ---
-// IP Office notices: placeholder until the real page is built.
+// IP Office notices: public notices, office orders, circulars and journal issues from India.
 import Base from '../layouts/Base.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import ItemFeed from '../components/ItemFeed.astro';
+import { getNoticeItems } from '../lib/items';
+
+const items = getNoticeItems();
 ---
-<Base title="IP Office notices">
-  <PagePlaceholder
+<Base title="IP Office notices" description="Public notices, office orders, circulars and journal issues from IP India, from the last 30 days.">
+  <ItemFeed
     heading="IP Office notices"
-    purpose="Public notices, office orders and circulars from the Office of the Controller General of Patents, Designs and Trade Marks."
-    due="Milestone 6"
+    lead="Public notices, office orders, circulars and journal issues from the Office of the Controller General of Patents, Designs and Trade Marks (IP India). Each links to IP India's own page."
+    items={items}
+    windowText="in the last 30 days"
+    filters={['right', 'type']}
+    emptyTitle="No notices in the last 30 days"
+    emptyMessage="Nothing has been collected from IP India recently. The Sources page shows whether its pages are being checked."
   />
 </Base>

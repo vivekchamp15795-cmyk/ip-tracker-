@@ -1,14 +1,134 @@
 ---
-// Home page. For now a placeholder; the full "four speeds" home arrives in milestone 10.
+// Home page: today at four speeds.
+// Main column: speed index, Live block, Judgments to read.
+// Sidebar: Deadlines this week, Tracking moved this week, Subscribe.
+// (The status strip with "Last checked" is part of every page, from Base.astro.)
 import Base from '../layouts/Base.astro';
+import SpeedIndex from '../components/SpeedIndex.astro';
+import LiveBlock from '../components/LiveBlock.astro';
+import JudgmentCard from '../components/JudgmentCard.astro';
+import DeadlineRow from '../components/DeadlineRow.astro';
+import { getItems, getRecentItems } from '../lib/items';
+import { getJudgmentsToRead, getAnalysis, getTrackingMoved, getDeadlinesThisWeek } from '../lib/editorial';
+import { formatDateIST } from '../lib/time';
+import { SITE_TITLE, url } from '../lib/site';
+
+const allItems = getItems();
+const live = getRecentItems(72);
+const judgments = getJudgmentsToRead();
+const analysis = getAnalysis();
+const tracking = getTrackingMoved();
+const deadlines = getDeadlinesThisWeek();
+
+const speedRows = [
+  {
+    speed: '1 min', label: 'Live', path: 'live/', count: live.length,
+    newest: live[0] && { title: live[0].title, href: live[0].url, external: true },
+    emptyText: 'Nothing new in the last 72 hours.',
+  },
+  {
+    speed: '10 min', label: 'Judgments to read', path: 'judgments/', count: judgments.length,
+    newest: judgments[0] && { title: judgments[0].title, href: judgments[0].href },
+    emptyText: 'Judgment summaries start soon.',
+  },
+  {
+    speed: '20 min', label: 'Analysis', path: 'analysis/', count: analysis.length,
+    newest: analysis[0] && { title: analysis[0].title, href: analysis[0].href },
+    emptyText: 'Case notes start soon.',
+  },
+  {
+    speed: 'Months', label: 'Tracking', path: 'tracking/', count: tracking.length,
+    newest: tracking[0] && { title: tracking[0].title, href: tracking[0].href },
+    emptyText: 'Tracked issues start soon.',
+  },
+];
 ---
 <Base>
-  <div class="prose intro">
-    <h1>IP Unpacked: the updates from IP law</h1>
-    <p class="lead">India-first tracker of intellectual property law developments. Coming soon.</p>
+  <div class="home">
+    <header class="intro">
+      <h1>{SITE_TITLE}</h1>
+      <p class="lead">New intellectual property law developments, India first, checked every 30 minutes. Read at the speed you have: one minute, ten, twenty, or follow an issue for months.</p>
+    </header>
+
+    <div class="layout">
+      <div class="main">
+        <section aria-labelledby="speeds-heading">
+          <h2 id="speeds-heading" class="visually-hidden">Four speeds</h2>
+          <SpeedIndex rows={speedRows} />
+        </section>
+
+        <LiveBlock items={allItems} />
+
+        <section aria-labelledby="judgments-heading">
+          <div class="block-head">
+            <h2 id="judgments-heading">Judgments to read</h2>
+            <a class="all" href={url('judgments/')}>All judgments →</a>
+          </div>
+          {judgments.length ? (
+            <div class="cards">
+              {judgments.slice(0, 5).map((j) => <JudgmentCard {...j} />)}
+            </div>
+          ) : (
+            <p class="quiet">The week's significant Indian IP judgments, each with a short holding in our own words and a link to the official copy, will appear here.</p>
+          )}
+        </section>
+      </div>
+
+      <aside class="side" aria-label="This week">
+        <section class="card side-block" aria-labelledby="deadlines-heading">
+          <h2 id="deadlines-heading" class="h3">Deadlines this week</h2>
+          {deadlines.length ? (
+            <ul class="plain" role="list">
+              {deadlines.map((d) => <li><DeadlineRow {...d} /></li>)}
+            </ul>
+          ) : (
+            <p class="quiet">No deadlines we follow fall in the next 7 days.</p>
+          )}
+        </section>
+
+        <section class="card side-block" aria-labelledby="tracking-heading">
+          <h2 id="tracking-heading" class="h3">Tracking: moved this week</h2>
+          {tracking.length ? (
+            <ul class="plain links" role="list">
+              {tracking.map((t) => (
+                <li><a href={t.href}>{t.title}</a> <span class="meta"><time datetime={t.date}>{formatDateIST(t.date)}</time></span></li>
+              ))}
+            </ul>
+          ) : (
+            <p class="quiet">None of the issues we follow moved this week.</p>
+          )}
+        </section>
+
+        <section class="card side-block" aria-labelledby="subscribe-heading">
+          <h2 id="subscribe-heading" class="h3">Subscribe</h2>
+          <p class="quiet">Follow updates in a feed reader. A daily email digest is planned.</p>
+          <p><a class="button" href={url('feeds/')}>RSS feeds</a></p>
+        </section>
+      </aside>
+    </div>
   </div>
 </Base>
 
 <style>
-  .intro { padding-block: var(--space-7); }
+  .home { padding-block: var(--space-6) var(--space-7); }
+  .intro { max-width: 46rem; margin-bottom: var(--space-6); }
+  .intro > * + * { margin-top: var(--space-2); }
+
+  .layout { display: grid; gap: var(--space-7); }
+  /* :global because the Live block is its own component, which scoped styles would not reach */
+  .main > :global(* + *) { margin-top: var(--space-7); }
+  .side > * + * { margin-top: var(--space-4); }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+    .main { grid-column: 1 / span 8; }
+    .side { grid-column: 9 / span 4; }
+  }
+
+  .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+  .all { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 500; font-size: var(--text-meta); }
+  .cards { display: grid; gap: var(--space-4); }
+  .side-block > * + * { margin-top: var(--space-3); }
+  .quiet { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .plain { padding: 0; list-style: none; }
+  .links li + li { margin-top: var(--space-2); }
 </style>

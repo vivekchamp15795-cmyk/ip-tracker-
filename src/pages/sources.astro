@@ -1,12 +1,132 @@
 ---
-// Sources: placeholder until the real page is built.
+// Sources: every source we check, how we collect from it, when it was last checked,
+// its newest item and whether it's working. Built from sources/sources.json + data/status.json.
+// This is the site's trust signal: readers can see exactly where each line comes from.
 import Base from '../layouts/Base.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import { getSourceRows, type Health } from '../lib/sources';
+import { getStatus } from '../lib/status';
+import { FORUMS, JURISDICTIONS, TYPES } from '../lib/taxonomy';
+import { formatIST, formatDateIST } from '../lib/time';
+import { url } from '../lib/site';
+
+const rows = getSourceRows();
+const count = (h: Health) => rows.filter((r) => r.health === h).length;
+const checkedAt = getStatus().checked_at;
+
+const HEALTH_LABEL: Record<Health, string> = {
+  ok: 'Working',
+  failing: 'Failing',
+  off: 'Switched off',
+  unchecked: 'Not checked yet',
+};
+const METHOD_LABEL: Record<string, string> = {
+  rss: 'RSS feed',
+  page: 'Page check',
+};
 ---
-<Base title="Sources">
-  <PagePlaceholder
-    heading="Sources"
-    purpose="Every source we check, how we collect from it, when it was last checked, and whether it is working."
-    due="Milestone 7"
-  />
+<Base title="Sources" description="Every source IP Unpacked checks, how it is collected, when it was last checked and whether it is working.">
+  <div class="sources">
+    <header class="page-head prose">
+      <h1>Sources</h1>
+      <p class="lead">Every source we check, how we collect from it, and whether it's working. Every headline on this site comes from one of these.</p>
+      <p class="meta">
+        {rows.length} sources · {count('ok')} working · {count('failing')} failing{count('off') > 0 && ` · ${count('off')} switched off`}
+        {checkedAt && <> · last run <time datetime={checkedAt}>{formatIST(checkedAt)}</time></>}
+      </p>
+    </header>
+
+    <div class="table-wrap">
+      <table class="source-table">
+        <caption class="visually-hidden">Sources, how each is collected, when it was last checked, its newest item and its status</caption>
+        <thead>
+          <tr>
+            <th scope="col">Source</th>
+            <th scope="col">Covers</th>
+            <th scope="col">How we collect</th>
+            <th scope="col">Last checked</th>
+            <th scope="col">Newest item</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ source, status, health }) => (
+            <tr class={`is-${health}`}>
+              <th scope="row">
+                <a href={source.homepage ?? source.url}>{source.name}</a>
+              </th>
+              <td>
+                {FORUMS[source.forum] ?? source.forum} · {JURISDICTIONS[source.jurisdiction] ?? source.jurisdiction}
+                <span class="sub">{TYPES[source.type] ?? source.type}</span>
+              </td>
+              <td>{METHOD_LABEL[source.method] ?? source.method}</td>
+              <td>{status?.checked_at ? <time datetime={status.checked_at}>{formatIST(status.checked_at)}</time> : '—'}</td>
+              <td>{status?.last_item_at ? <time datetime={status.last_item_at}>{formatDateIST(status.last_item_at)}</time> : '—'}</td>
+              <td>
+                <span class={`health health--${health}`}>{HEALTH_LABEL[health]}</span>
+                {health === 'failing' && status?.error && <span class="sub problem">{status.error}</span>}
+                {health === 'off' && source.note && <span class="sub">{source.note.replace(/^Off:\s*/, '')}</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <section class="method prose" aria-labelledby="how">
+      <h2 id="how">How collection works</h2>
+      <p>Every 30 minutes a small program visits each source once. It first reads the site's robots.txt (where a website says what automated tools may fetch) and skips the source if it isn't allowed. It then reads the RSS feed, or for sites without a feed, the listing page.</p>
+      <p>From each entry we keep only the headline, the link and the date. We never copy article text. Judgments and notices link to the official court or IP India copy. A source that can't be reached is marked as failing here; the rest of the site keeps working.</p>
+      <p class="meta">Our collector identifies itself as <code>IPUnpackedBot/1.0</code>. Site owners can read more on the <a href={url('about/')}>About page</a>.</p>
+    </section>
+  </div>
 </Base>
+
+<style>
+  .sources { padding-block: var(--space-6) var(--space-7); }
+  .page-head { margin-bottom: var(--space-6); max-width: 46rem; }
+
+  /* Wide table scrolls sideways on phones instead of squashing. */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+  .source-table { width: 100%; min-width: 52rem; font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .source-table th, .source-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  .source-table thead th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .source-table tbody tr:last-child > * { border-bottom: 0; }
+  .source-table th[scope="row"] { font-size: var(--text-body); line-height: var(--leading-body); font-weight: 500; }
+  .source-table time { white-space: nowrap; }
+  .sub { display: block; margin-top: 2px; color: var(--muted); max-width: 22rem; }
+  .problem { color: var(--alert); }
+
+  /* Status: word + shape, not colour alone */
+  .health {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .health::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .health--ok { color: var(--accent); }
+  .health--failing { color: var(--alert); }
+  .health--failing::before { border-radius: 1px; transform: rotate(45deg); }
+  .health--off, .health--unchecked { color: var(--muted); }
+  .health--off::before, .health--unchecked::before { background: transparent; border: 2px solid currentColor; }
+  .is-off th a { color: var(--muted); }
+
+  .method { margin-top: var(--space-7); max-width: 46rem; }
+</style>
