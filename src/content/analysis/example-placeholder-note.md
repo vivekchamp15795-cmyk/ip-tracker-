@@ -8,6 +8,7 @@ summary: "[PLACEHOLDER] One line, in your words, saying what changed and for who
 judgment: hc-delhi-2026-example-placeholder
 tracking: example-placeholder-issue
 added_on: 2026-12-20
+draft: true # example: kept off the live site. Delete this file once you have real entries.
 ai_assisted: true
 reviewed_on: 2026-12-20
 ---

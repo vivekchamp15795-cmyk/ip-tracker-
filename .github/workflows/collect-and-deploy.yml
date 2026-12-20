@@ -1,0 +1,91 @@
+# Every 30 minutes: collect new items, test, build the site and publish it on GitHub Pages.
+# Also runs when you push to main, and on demand (Actions tab > "Collect, build and deploy" > Run workflow).
+#
+# Order matters: if the tests, the collector or the build fail, nothing is saved or published,
+# and the live site keeps showing the last good version.
+name: Collect, build and deploy
+
+on:
+  schedule:
+    # Minutes 7 and 37 of every hour. Off the hour because GitHub is busiest at :00 and
+    # delays scheduled runs then. GitHub may still start a run a few minutes late.
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nothing gets more access than it needs; the jobs below ask for what they use.
+permissions:
+  contents: read
+
+# One run at a time, so two runs never save data over each other. A queued run waits its turn.
+concurrency:
+  group: collect-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Collect, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to save the collected data back to the repository
+    steps:
+      # Actions are pinned to an exact release (the long code), with the version in the comment.
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js (version in .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install packages (exact versions from package-lock.json)
+        run: npm ci
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Collect new items from every source
+        run: npm run collect
+
+      - name: Build the site, search index and feeds (and check the feeds)
+        run: npm run build
+
+      # Save the collected items so the next run knows what it has already seen.
+      # Only when the list of items changed, so the history isn't one commit every 30 minutes.
+      # If saving fails (e.g. you pushed at the same moment), the site is still published;
+      # the next run collects the same items again.
+      - name: Save collected data
+        continue-on-error: true
+        run: |
+          if node scripts/data-changed.mjs; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/items.json data/status.json
+            git commit -m "Update collected data ($(TZ=Asia/Kolkata date '+%d %b %Y, %H:%M IST'))"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - name: Package the site for GitHub Pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write    # to publish the site
+      id-token: write # to prove to GitHub Pages that this workflow is allowed to publish
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

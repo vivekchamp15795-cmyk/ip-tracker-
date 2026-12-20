@@ -23,5 +23,6 @@ why_it_matters: >-
 status: decided
 tracking: example-placeholder-issue
 added_on: 2026-12-20
+draft: true # example: kept off the live site. Delete this file once you have real entries.
 ai_assisted: false
 ---

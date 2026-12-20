@@ -16,6 +16,7 @@ entries:
     url: "https://example.org/placeholder-consultation"
     deadline: 2026-12-24
 added_on: 2026-12-20
+draft: true # example: kept off the live site. Delete this file once you have real entries.
 ai_assisted: false
 ---
 [PLACEHOLDER] **The story so far.** A short paragraph in your own words: what the issue is,
