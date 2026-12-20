@@ -7,7 +7,7 @@ import RightBadge from './RightBadge.astro';
 import ForumBadge from './ForumBadge.astro';
 import TypeBadge from './TypeBadge.astro';
 import type { Item } from '../lib/types';
-import { formatIST, isNew } from '../lib/time';
+import { formatIST, formatDateIST, isNew } from '../lib/time';
 
 interface Props {
   item: Item;
@@ -29,7 +29,8 @@ const fresh = forceNew ?? isNew(item.published_at);
     <span class="new" data-new-marker hidden={!fresh}>
       <span class="dot" aria-hidden="true"></span><span class="visually-hidden">New: </span>
     </span>
-    <time datetime={item.published_at}>{formatIST(item.published_at)}</time>
+    {/* Some sources give only a date; showing a time for those would be made up. */}
+    <time datetime={item.published_at}>{item.date_only ? formatDateIST(item.published_at) : formatIST(item.published_at)}</time>
   </p>
   <div class="body">
     <p class="title">

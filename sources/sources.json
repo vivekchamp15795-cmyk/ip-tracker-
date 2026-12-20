@@ -1,6 +1,29 @@
 {
-  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped').",
+  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY').",
   "sources": [
+    {
+      "id": "ipindia-news",
+      "name": "IP India public notices and news",
+      "homepage": "https://ipindia.gov.in/dynamic/news-updates",
+      "url": "https://ipindia.gov.in/dynamic/news-updates",
+      "method": "page",
+      "page": {
+        "row": "table.table tbody tr",
+        "title": "td:nth-child(3) a",
+        "link": "td:nth-child(3) a",
+        "date": "td:nth-child(4)",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Selectors checked against the live page on 20 Dec 2026: a table with columns S.No. · Category · Title · Date · File · View. Links go to IP India's own notice page (news-details), which links the official PDF."
+    },
     {
       "id": "wipo-press",
       "name": "WIPO press releases",

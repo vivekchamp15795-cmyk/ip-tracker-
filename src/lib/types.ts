@@ -13,4 +13,5 @@ export interface Item {
   jurisdiction: Jurisdiction;
   type: ItemType;
   summary?: string;        // our own words, 200 characters at most
+  date_only?: boolean;     // the source gave a date but no time: show the date alone
 }

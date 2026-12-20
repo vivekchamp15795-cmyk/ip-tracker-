@@ -4,6 +4,7 @@
 // and build the status record for every source. A failing source is recorded, never fatal.
 import { checkRobots } from './robots.mjs';
 import { parseFeed } from './rss.mjs';
+import { parsePage } from './page.mjs';
 import { normaliseEntry } from './normalise.mjs';
 import { dedupe } from './dedupe.mjs';
 import { BOT_TOKEN } from './fetch.mjs';
@@ -16,14 +17,16 @@ async function collectSource(source, getText, fetchedAt) {
     if (source.enabled === false) {
       return { items: [], skipped: 'Turned off in sources.json' + (source.note ? `: ${source.note}` : '') };
     }
-    if (source.method !== 'rss') {
+    if (source.method !== 'rss' && source.method !== 'page') {
       return { items: [], skipped: `Method "${source.method}" isn't supported yet` };
     }
     const robots = await checkRobots(source.url, BOT_TOKEN, getText);
     if (!robots.allowed) return { items: [], error: robots.reason };
 
-    const xml = await getText(source.url);
-    const entries = await parseFeed(xml);
+    const text = await getText(source.url);
+    // A feed is read as RSS/Atom; a listing page with the CSS selectors from sources.json.
+    // Both give the same simple entries: { title, link, published }.
+    const entries = source.method === 'rss' ? await parseFeed(text) : parsePage(text, source.page, source.url);
     const items = entries.map((e) => normaliseEntry(e, source, fetchedAt)).filter(Boolean);
     return { items, entryCount: entries.length };
   } catch (err) {

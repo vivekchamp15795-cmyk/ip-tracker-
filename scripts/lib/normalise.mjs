@@ -85,8 +85,13 @@ export function normaliseEntry(entry, source, fetchedAt) {
   // Use the feed's date; if it's missing, broken or more than an hour in the future, use the time we found it.
   const fetchedMs = new Date(fetchedAt).getTime();
   const publishedMs = entry.published ? new Date(entry.published).getTime() : NaN;
-  const published_at =
+  let published_at =
     Number.isNaN(publishedMs) || publishedMs > fetchedMs + HOUR ? fetchedAt : new Date(publishedMs).toISOString();
+
+  // Pages that give only a date (no time): if it's today's date in India, use the moment we first
+  // saw it, so today's notices sort sensibly and get the "new" dot. The site shows only the date.
+  const dateOnly = Boolean(entry.dateOnly) && published_at !== fetchedAt;
+  if (dateOnly && istDay(published_at) === istDay(fetchedAt)) published_at = fetchedAt;
 
   const detected = source.detect_right ? detectRights(title) : [];
 
@@ -101,5 +106,9 @@ export function normaliseEntry(entry, source, fetchedAt) {
     forum: source.forum,
     jurisdiction: source.jurisdiction,
     type: source.type,
+    ...(dateOnly ? { date_only: true } : {}),
   };
 }
+
+const istDayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+const istDay = (iso) => istDayFormat.format(new Date(iso));
