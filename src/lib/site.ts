@@ -4,11 +4,11 @@ export const SITE_NAME = 'IP Unpacked';
 export const SITE_TITLE = 'IP Unpacked: the updates from IP law';
 
 // Corrections email. Leave empty until you have one; the footer then shows a placeholder.
-export const CORRECTIONS_EMAIL = '';
+export const CORRECTIONS_EMAIL = 'svivek0909@gmail.com';
 
 // Who writes the judgment summaries, tracking issues and analysis, shown in each page's provenance line.
 // Replace with your name if you want it shown, e.g. 'Your Name'.
-export const EDITOR = 'the editor';
+export const EDITOR = 'Vivek Singh';
 
 /** Turns a site path like "live/" into a full link that includes the /ip-tracker-/ prefix. */
 export function url(path = ''): string {
@@ -52,4 +52,4 @@ export function clip(text: string, max = 155): string {
 }
 
 /** The picture shown when a page is shared on WhatsApp, LinkedIn, X and so on (1200 × 630). */
-export const SHARE_IMAGE = { path: 'og/default.png', width: 1200, height: 630, alt: 'IP Unpacked: the updates from IP law. India first, checked every 30 minutes.' };
+export const SHARE_IMAGE = { path: 'og/default.png', width: 1200, height: 630, alt: 'IP Unpacked: Indian IP law, as it happens. Judgments, IP Office notices and rule changes, checked every 30 minutes.' };
