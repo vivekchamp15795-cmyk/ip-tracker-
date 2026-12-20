@@ -1,0 +1,41 @@
+---
+// The provenance line at the foot of every hand-written page: when it was added, by whom,
+// whether an AI tool helped draft it (and when a person checked it), and that it isn't legal advice.
+import { EDITOR, url } from '../lib/site';
+import { formatDateIST } from '../lib/time';
+
+interface Props {
+  added_on: Date;
+  ai_assisted: boolean;
+  reviewed_on?: Date;
+  updated_on?: Date;
+}
+const { added_on, ai_assisted, reviewed_on, updated_on } = Astro.props;
+const d = (x: Date) => formatDateIST(x.toISOString());
+---
+<footer class="provenance meta">
+  <p>
+    Added <time datetime={added_on.toISOString()}>{d(added_on)}</time> by {EDITOR}.{' '}
+    {updated_on && <>Updated <time datetime={updated_on.toISOString()}>{d(updated_on)}</time>.{' '}</>}
+    {ai_assisted && reviewed_on && (
+      <span class="ai"><span class="ai-label">AI-assisted</span> Drafted with help from an AI tool, then checked and edited by {EDITOR} on <time datetime={reviewed_on.toISOString()}>{d(reviewed_on)}</time>.</span>
+    )}
+  </p>
+  <p>This is our own summary for information, not legal advice. Rely on the official copy. <a href={url('disclaimer/')}>Disclaimer</a></p>
+</footer>
+
+<style>
+  .provenance { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--rule); color: var(--muted); }
+  .provenance > * + * { margin-top: var(--space-2); }
+  .ai-label {
+    display: inline-block;
+    margin-right: var(--space-1);
+    padding: 0 var(--space-2);
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    font-size: var(--text-badge);
+    line-height: var(--leading-badge);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+</style>

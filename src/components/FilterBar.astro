@@ -9,11 +9,14 @@ import { RIGHTS, FORUMS, JURISDICTIONS, TYPES, type Right, type Forum, type Juri
 import type { Item } from '../lib/types';
 
 type Group = 'right' | 'forum' | 'jurisdiction' | 'type';
+// Anything with the four tags can be filtered: feed items, or judgments shaped the same way.
+type Tagged = Pick<Item, 'right' | 'forum' | 'jurisdiction' | 'type'>;
 interface Props {
-  items: Item[];
+  items: Tagged[];
+  label?: string;   // accessible name of the filter form
   groups?: Group[]; // which chip groups to show (default: all four)
 }
-const { items, groups = ['right', 'forum', 'jurisdiction', 'type'] } = Astro.props;
+const { items, label = 'Filter the list', groups = ['right', 'forum', 'jurisdiction', 'type'] } = Astro.props;
 // A group with only one choice can't narrow anything, so it's left out.
 const show = (g: Group, options: unknown[]) => groups.includes(g) && options.length > 1;
 
@@ -31,7 +34,7 @@ const types = present<ItemType>(TYPES, new Set(items.map((i) => i.type)));
     <span>Filters</span>
     <span class="active-count" data-active-count hidden></span>
   </summary>
-  <form class="filter-form" data-filter-form aria-label="Filter the live wire">
+  <form class="filter-form" data-filter-form aria-label={label}>
     {show('right', rights) && <FilterChips legend="Right" name="right" options={rights} />}
     {show('forum', forums) && <FilterChips legend="Forum" name="forum" options={forums} />}
     {show('jurisdiction', jurisdictions) && <FilterChips legend="Jurisdiction" name="jurisdiction" options={jurisdictions} />}

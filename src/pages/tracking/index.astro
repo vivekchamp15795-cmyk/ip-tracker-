@@ -1,12 +1,62 @@
 ---
-// Tracking: placeholder until the real page is built.
+// Tracking: long-running issues, grouped by where they stand (moving, open, settled),
+// each showing the question, when it last moved and the latest entry.
 import Base from '../../layouts/Base.astro';
-import PagePlaceholder from '../../components/PagePlaceholder.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getIssues, issueHref, lastMoved, entriesNewestFirst, dateText, iso } from '../../lib/content';
+
+const issues = await getIssues();
+const groups = [
+  { status: 'moving' as const, heading: 'Moving', intro: 'Something happened recently.' },
+  { status: 'open' as const, heading: 'Open', intro: 'Waiting for the next step.' },
+  { status: 'settled' as const, heading: 'Settled', intro: 'Closed, kept for the record.' },
+].map((g) => ({ ...g, items: issues.filter((i) => i.data.status === g.status) })).filter((g) => g.items.length);
 ---
-<Base title="Tracking">
-  <PagePlaceholder
-    heading="Tracking"
-    purpose="Open issues followed over months, each with a dated timeline of what has happened so far."
-    due="Milestone 9"
-  />
+<Base title="Tracking" description="Long-running IP law issues, followed over months with dated entries.">
+  <div class="tracking">
+    <header class="page-head">
+      <h1>Tracking</h1>
+      <p class="lead">Open questions in IP law, followed over months: each with the story so far, a dated timeline and what would settle it.</p>
+      <p class="meta">{issues.length} {issues.length === 1 ? 'issue' : 'issues'}</p>
+    </header>
+
+    {issues.length === 0 ? (
+      <EmptyState title="No issues tracked yet" message="Long-running issues will appear here once they are added." />
+    ) : groups.map((g) => (
+      <section class="group" aria-labelledby={`g-${g.status}`}>
+        <h2 id={`g-${g.status}`} class="group-heading">{g.heading} <span class="meta">{g.intro}</span></h2>
+        <ul role="list" class="cards">
+          {g.items.map((issue) => {
+            const latest = entriesNewestFirst(issue)[0];
+            return (
+              <li class="card issue">
+                <p><StatusPill status={issue.data.status} /></p>
+                <h3><a href={issueHref(issue.id)}>{issue.data.question}</a></h3>
+                <p class="meta">
+                  Last moved <time datetime={iso(lastMoved(issue))}>{dateText(lastMoved(issue))}</time>
+                  {' '}· followed since <time datetime={iso(issue.data.followed_since)}>{dateText(issue.data.followed_since)}</time>
+                </p>
+                <p class="latest"><span class="visually-hidden">Latest: </span>{latest.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
 </Base>
+
+<style>
+  .tracking { padding-block: var(--space-6) var(--space-7); max-width: 52rem; }
+  .page-head { margin-bottom: var(--space-6); }
+  .page-head > * + * { margin-top: var(--space-2); }
+  .group + .group { margin-top: var(--space-7); }
+  .group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); font-size: var(--text-h3); line-height: var(--leading-h3); }
+  .group-heading .meta { font-family: var(--font-sans); font-weight: 400; color: var(--muted); }
+  .cards { display: grid; gap: var(--space-4); padding: 0; list-style: none; margin-top: var(--space-4); }
+  .issue > * + * { margin-top: var(--space-2); }
+  .issue h3 a { color: var(--ink); text-decoration: none; }
+  .issue h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .issue .meta { color: var(--muted); }
+</style>

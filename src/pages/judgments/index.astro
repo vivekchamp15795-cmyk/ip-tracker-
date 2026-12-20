@@ -1,12 +1,95 @@
 ---
-// Judgments: placeholder until the real page is built.
+// Judgments: every judgment summary, newest decision first, grouped by month,
+// with Right and Court filters (kept in the page address, like the Live wire).
 import Base from '../../layouts/Base.astro';
-import PagePlaceholder from '../../components/PagePlaceholder.astro';
+import JudgmentCard from '../../components/JudgmentCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getJudgments, judgmentHref, iso } from '../../lib/content';
+import type { Right, Forum } from '../../lib/taxonomy';
+
+const judgments = await getJudgments();
+
+// Group by month of decision, e.g. "December 2026".
+const monthOf = (d: Date) => d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const months: { label: string; items: typeof judgments }[] = [];
+for (const j of judgments) {
+  const label = monthOf(j.data.decided_on);
+  if (months.at(-1)?.label !== label) months.push({ label, items: [] });
+  months.at(-1)!.items.push(j);
+}
+// The filter bar works on the same four tags as feed items.
+const facets = judgments.map((j) => ({ right: j.data.rights as Right[], forum: j.data.court as Forum, jurisdiction: 'in' as const, type: 'judgment' as const }));
+const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judgments'}`;
 ---
-<Base title="Judgments">
-  <PagePlaceholder
-    heading="Judgments to read"
-    purpose="Significant Indian IP judgments, each with court, bench, date, statute, a short holding in our own words, and a link to the official copy."
-    due="Milestone 8"
-  />
+<Base title="Judgments" description="Significant IP judgments, each with court, bench, date, statute, a short holding in our own words and a link to the official copy.">
+  <div class="judgments">
+    <header class="page-head">
+      <h1>Judgments to read</h1>
+      <p class="lead">Significant IP judgments, each with the court, bench, date and statute, what was held in our own words, and a link to the official copy.</p>
+      <p class="meta" data-result-count data-count-noun="judgment" aria-live="polite">{count}</p>
+    </header>
+
+    {judgments.length === 0 ? (
+      <EmptyState title="No judgment summaries yet" message="Summaries of significant judgments will appear here as they are written." />
+    ) : (
+      <div class:list={['layout', { 'has-filters': judgments.length > 1 }]}>
+        {judgments.length > 1 && (
+          <aside class="sidebar" aria-label="Filters">
+            <FilterBar items={facets} groups={['right', 'forum']} label="Filter judgments" />
+          </aside>
+        )}
+        <div class="list">
+          {months.map((m, i) => (
+            <section class="month" data-day-group aria-labelledby={`month-${i}`}>
+              <h2 class="month-heading" id={`month-${i}`}>{m.label}</h2>
+              <ul role="list" class="cards">
+                {m.items.map((j) => (
+                  <li data-live-row data-right={j.data.rights.join(' ')} data-forum={j.data.court} data-jurisdiction="in" data-type="judgment">
+                    <JudgmentCard
+                      title={j.data.parties}
+                      href={judgmentHref(j.id)}
+                      forum={j.data.court}
+                      rights={j.data.rights as Right[]}
+                      decided={iso(j.data.decided_on)}
+                      holding={j.data.held}
+                      bench={j.data.bench}
+                      caseNumber={j.data.case_no}
+                      status={j.data.status}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <div data-filter-empty hidden>
+            <EmptyState title="No judgments match these filters" message="Try removing one of the filters.">
+              <button type="button" class="button" data-clear-from-empty>Clear filters</button>
+            </EmptyState>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
 </Base>
+
+<script>
+  import '../../scripts/live-filters';
+</script>
+
+<style>
+  .judgments { padding-block: var(--space-6) var(--space-7); }
+  .page-head { margin-bottom: var(--space-6); max-width: 46rem; }
+  .page-head > * + * { margin-top: var(--space-2); }
+  .layout { display: grid; gap: var(--space-5); }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+    .list { grid-column: 1 / span 8; grid-row: 1; }
+    .sidebar { grid-column: 9 / span 4; grid-row: 1; position: sticky; top: var(--space-4); padding: 3px; }
+  }
+  .month + .month { margin-top: var(--space-6); }
+  .month[hidden] { display: none; }
+  .month-heading { padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); font-size: var(--text-h3); line-height: var(--leading-h3); }
+  .cards { display: grid; gap: var(--space-4); padding: 0; list-style: none; margin-top: var(--space-4); }
+  .cards > li[hidden] { display: none; }
+</style>

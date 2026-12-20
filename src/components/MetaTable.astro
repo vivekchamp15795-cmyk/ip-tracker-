@@ -1,0 +1,31 @@
+---
+// Key facts as label / value pairs: court, bench, date, case number and so on.
+// Case numbers and citations are shown in the monospace font so they're easy to copy exactly.
+interface Row { label: string; value?: string | string[]; mono?: boolean; datetime?: string }
+interface Props { rows: Row[]; label?: string }
+const { rows, label = 'Details' } = Astro.props;
+const filled = rows.filter((r) => (Array.isArray(r.value) ? r.value.length : r.value));
+---
+<dl class="meta-table" aria-label={label}>
+  {filled.map((r) => (
+    <div class="row">
+      <dt>{r.label}</dt>
+      <dd class:list={{ mono: r.mono }}>
+        {Array.isArray(r.value)
+          ? <ul role="list">{r.value.map((v) => <li>{v}</li>)}</ul>
+          : r.datetime ? <time datetime={r.datetime}>{r.value}</time> : r.value}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .meta-table { border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--surface); }
+  .row { display: grid; gap: var(--space-1) var(--space-4); padding: var(--space-3) var(--space-4); }
+  .row + .row { border-top: 1px solid var(--rule); }
+  @media (min-width: 640px) { .row { grid-template-columns: 10rem 1fr; } }
+  dt { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-body); }
+  dd { margin: 0; }
+  dd.mono { font-family: var(--font-mono); font-size: 15px; }
+  ul { padding: 0; list-style: none; }
+</style>

@@ -1,0 +1,23 @@
+---
+// "Where am I": e.g. Judgments › Delhi High Court. The last step is the current page's section.
+interface Crumb { label: string; href?: string }
+interface Props { crumbs: Crumb[] }
+const { crumbs } = Astro.props;
+---
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol role="list">
+    {crumbs.map((c, i) => (
+      <li>
+        {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  ol { display: flex; flex-wrap: wrap; padding: 0; list-style: none; font-size: var(--text-meta); line-height: var(--leading-meta); color: var(--muted); }
+  li + li::before { content: '›'; padding-inline: var(--space-2); color: var(--muted); }
+  a { display: inline-block; padding-block: 12px; color: var(--muted); }
+  a:hover { color: var(--accent); }
+  span { display: inline-block; padding-block: 12px; }
+</style>

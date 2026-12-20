@@ -6,6 +6,10 @@ export const SITE_TITLE = 'IP Unpacked: the updates from IP law';
 // Corrections email. Leave empty until you have one; the footer then shows a placeholder.
 export const CORRECTIONS_EMAIL = '';
 
+// Who writes the judgment summaries, tracking issues and analysis, shown in each page's provenance line.
+// Replace with your name if you want it shown, e.g. 'Your Name'.
+export const EDITOR = 'the editor';
+
 /** Turns a site path like "live/" into a full link that includes the /ip-tracker-/ prefix. */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');

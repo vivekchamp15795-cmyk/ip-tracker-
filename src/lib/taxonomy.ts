@@ -83,5 +83,9 @@ export const STATUSES = {
   appealed: 'Appealed',
   'in-force': 'In force',
   'consultation-open': 'Consultation open',
+  // For tracking issues
+  open: 'Open',
+  moving: 'Moving',
+  settled: 'Settled',
 } as const;
 export type Status = keyof typeof STATUSES;

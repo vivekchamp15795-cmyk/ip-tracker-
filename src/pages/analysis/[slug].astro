@@ -1,0 +1,59 @@
+---
+// One analysis note: title, date and rights, then the four sections
+// (Facts · Held · Why it matters · What would change it), related items and provenance.
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RightBadge from '../../components/RightBadge.astro';
+import RelatedBlock from '../../components/RelatedBlock.astro';
+import Provenance from '../../components/Provenance.astro';
+import { render } from 'astro:content';
+import { getNotes, relatedToNote, dateText, iso, type Note } from '../../lib/content';
+import { url } from '../../lib/site';
+import type { Right } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+const { note } = Astro.props as { note: Note };
+const d = note.data;
+const { Content } = await render(note);
+const related = await relatedToNote(note);
+---
+<Base title={d.title} description={d.summary}>
+  <article class="detail">
+    <Breadcrumb crumbs={[{ label: 'Analysis', href: url('analysis/') }]} />
+    <div class="layout">
+      <div class="main">
+        <header class="head">
+          <p class="tags">{d.rights.map((r) => <RightBadge right={r as Right} />)}</p>
+          <h1>{d.title}</h1>
+          <p class="lead">{d.summary}</p>
+          <p class="meta"><time datetime={iso(d.date)}>{dateText(d.date)}</time></p>
+        </header>
+        <div class="prose body"><Content /></div>
+        <Provenance added_on={d.added_on} ai_assisted={d.ai_assisted} reviewed_on={d.reviewed_on} updated_on={d.updated_on} />
+      </div>
+      <aside class="side" aria-label="Related">
+        <RelatedBlock groups={related} />
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .detail { padding-block: var(--space-4) var(--space-7); }
+  .layout { display: grid; gap: var(--space-6); margin-top: var(--space-4); }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .main { grid-column: 1 / span 8; }
+    .side { grid-column: 9 / span 4; }
+  }
+  .main { max-width: 46rem; }
+  /* :global so the spacing also reaches components (metadata table, provenance line) */
+  .main > :global(* + *) { margin-top: var(--space-6); }
+  .head > * + * { margin-top: var(--space-3); }
+  .head .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .body :global(h2) { margin-top: var(--space-6); }
+  .body :global(h2:first-child) { margin-top: 0; }
+</style>

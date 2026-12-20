@@ -1,0 +1,80 @@
+---
+// One tracking issue: the question, status and "followed since", the story so far,
+// a dated timeline (newest first), what would settle it, related items and provenance.
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import RightBadge from '../../components/RightBadge.astro';
+import Timeline from '../../components/Timeline.astro';
+import RelatedBlock from '../../components/RelatedBlock.astro';
+import Provenance from '../../components/Provenance.astro';
+import { render } from 'astro:content';
+import { getIssues, relatedToIssue, lastMoved, dateText, iso, type Issue } from '../../lib/content';
+import { url } from '../../lib/site';
+import type { Right } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  return (await getIssues()).map((issue) => ({ params: { slug: issue.id }, props: { issue } }));
+}
+const { issue } = Astro.props as { issue: Issue };
+const d = issue.data;
+const { Content } = await render(issue);
+const related = await relatedToIssue(issue);
+---
+<Base title={d.question} description={`Followed since ${dateText(d.followed_since)}. ${d.settles_when}`}>
+  <article class="detail">
+    <Breadcrumb crumbs={[{ label: 'Tracking', href: url('tracking/') }]} />
+    <div class="layout">
+      <div class="main">
+        <header class="head">
+          <p class="tags">
+            <StatusPill status={d.status} />
+            {d.rights.map((r) => <RightBadge right={r as Right} />)}
+          </p>
+          <h1>{d.question}</h1>
+          <p class="meta">
+            Followed since <time datetime={iso(d.followed_since)}>{dateText(d.followed_since)}</time>
+            {' '}· last moved <time datetime={iso(lastMoved(issue))}>{dateText(lastMoved(issue))}</time>
+          </p>
+        </header>
+
+        <section aria-labelledby="story">
+          <h2 id="story">The story so far</h2>
+          <div class="prose"><Content /></div>
+        </section>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">Timeline</h2>
+          <Timeline entries={d.entries} />
+        </section>
+
+        <section aria-labelledby="settle">
+          <h2 id="settle">What would settle this</h2>
+          <p>{d.settles_when}</p>
+        </section>
+
+        <Provenance added_on={d.added_on} ai_assisted={d.ai_assisted} reviewed_on={d.reviewed_on} updated_on={d.updated_on} />
+      </div>
+      <aside class="side" aria-label="Related">
+        <RelatedBlock groups={related} />
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .detail { padding-block: var(--space-4) var(--space-7); }
+  .layout { display: grid; gap: var(--space-6); margin-top: var(--space-4); }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .main { grid-column: 1 / span 8; }
+    .side { grid-column: 9 / span 4; }
+  }
+  .main { max-width: 46rem; }
+  /* :global so the spacing also reaches components (metadata table, provenance line) */
+  .main > :global(* + *) { margin-top: var(--space-6); }
+  .head > * + * { margin-top: var(--space-3); }
+  .head .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  section > h2 + * { margin-top: var(--space-3); }
+</style>

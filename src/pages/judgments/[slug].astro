@@ -1,0 +1,88 @@
+---
+// One judgment: breadcrumb, party names, key facts, what was held, why it matters,
+// a link to the official copy, related items and the provenance line.
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MetaTable from '../../components/MetaTable.astro';
+import RightBadge from '../../components/RightBadge.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import RelatedBlock from '../../components/RelatedBlock.astro';
+import Provenance from '../../components/Provenance.astro';
+import { getJudgments, relatedToJudgment, COURT_NAMES, dateText, iso, type Judgment } from '../../lib/content';
+import { url } from '../../lib/site';
+import type { Right } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  return (await getJudgments()).map((j) => ({ params: { slug: j.id }, props: { j } }));
+}
+const { j } = Astro.props as { j: Judgment };
+const d = j.data;
+const court = COURT_NAMES[d.court];
+const related = await relatedToJudgment(j);
+---
+<Base title={d.parties} description={`${court}, ${dateText(d.decided_on)}. ${d.held.slice(0, 150)}`}>
+  <article class="detail">
+    <Breadcrumb crumbs={[{ label: 'Judgments', href: url('judgments/') }, { label: court, href: url(`judgments/?forum=${d.court}`) }]} />
+
+    <div class="layout">
+      <div class="main">
+        <header class="head">
+          <p class="tags">
+            {d.rights.map((r) => <RightBadge right={r as Right} />)}
+            {d.status && <StatusPill status={d.status} />}
+          </p>
+          <h1>{d.parties}</h1>
+        </header>
+
+        <MetaTable
+          label="Case details"
+          rows={[
+            { label: 'Court', value: court },
+            { label: 'Bench', value: d.bench },
+            { label: 'Decided', value: dateText(d.decided_on), datetime: iso(d.decided_on) },
+            { label: 'Case number', value: d.case_no, mono: true },
+            { label: 'Neutral citation', value: d.citation, mono: true },
+            { label: 'Statutes', value: d.statutes },
+            { label: 'Outcome', value: d.outcome },
+          ]}
+        />
+
+        <section aria-labelledby="held">
+          <h2 id="held">Held</h2>
+          <p>{d.held}</p>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why it matters</h2>
+          <p>{d.why_it_matters}</p>
+        </section>
+
+        <p><a class="button button--primary" href={d.official_url}>Read the judgment<span class="visually-hidden"> (official copy)</span> ↗</a></p>
+        <p class="meta source-note">Opens the official copy on the court or IP Office website.</p>
+
+        <Provenance added_on={d.added_on} ai_assisted={d.ai_assisted} reviewed_on={d.reviewed_on} updated_on={d.updated_on} />
+      </div>
+
+      <aside class="side" aria-label="Related">
+        <RelatedBlock groups={related} />
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .detail { padding-block: var(--space-4) var(--space-7); }
+  .layout { display: grid; gap: var(--space-6); margin-top: var(--space-4); }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .main { grid-column: 1 / span 8; }
+    .side { grid-column: 9 / span 4; }
+  }
+  .main { max-width: 46rem; }
+  /* :global so the spacing also reaches components (metadata table, provenance line) */
+  .main > :global(* + *) { margin-top: var(--space-6); }
+  .head > * + * { margin-top: var(--space-3); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  section > * + * { margin-top: var(--space-2); }
+  .main > .source-note { margin-top: var(--space-2); color: var(--muted); }
+</style>

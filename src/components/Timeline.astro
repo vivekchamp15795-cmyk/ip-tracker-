@@ -1,0 +1,38 @@
+---
+// A tracking issue's dated entries, newest first, each linking to its source.
+// Entries with a deadline show it in orange so it stands out.
+import { formatDateIST } from '../lib/time';
+
+interface Entry { date: Date; text: string; url: string; deadline?: Date }
+interface Props { entries: Entry[] }
+const entries = [...Astro.props.entries].sort((a, b) => +b.date - +a.date);
+const d = (x: Date) => formatDateIST(x.toISOString());
+---
+<ol class="timeline" role="list">
+  {entries.map((e) => (
+    <li>
+      <time class="mono when" datetime={e.date.toISOString()}>{d(e.date)}</time>
+      <div class="what">
+        <p>{e.text}</p>
+        {e.deadline && <p class="deadline">Deadline: <time datetime={e.deadline.toISOString()}>{d(e.deadline)}</time></p>}
+        <p class="source"><a href={e.url}>Source<span class="visually-hidden">: {e.text}</span><span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline { padding: 0; list-style: none; border-left: 2px solid var(--rule); margin-left: var(--space-2); }
+  li { position: relative; display: grid; gap: var(--space-1) var(--space-4); padding: 0 0 var(--space-5) var(--space-5); }
+  li::before {
+    content: ''; position: absolute; left: -7px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--accent);
+  }
+  li:first-child::before { background: var(--accent); }
+  @media (min-width: 640px) { li { grid-template-columns: 9rem 1fr; } }
+  .when { font-size: var(--text-meta); line-height: var(--leading-body); color: var(--muted); }
+  .what > * + * { margin-top: var(--space-1); }
+  .deadline { color: var(--alert); font-weight: 500; font-size: var(--text-meta); }
+  .source { font-size: var(--text-meta); }
+</style>

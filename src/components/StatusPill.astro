@@ -65,4 +65,27 @@ const { status } = Astro.props;
     border-radius: 50%;
     background: currentColor;
   }
+  /* Tracking: open = grey outline; moving = teal outline with a dot; settled = teal tint with a tick */
+  .status-pill--open {
+    background: var(--surface);
+    border-color: var(--muted);
+    color: var(--muted);
+  }
+  .status-pill--moving {
+    background: var(--surface);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .status-pill--moving::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .status-pill--settled {
+    background: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
+    color: var(--accent);
+  }
+  .status-pill--settled::before { content: '✓'; }
 </style>

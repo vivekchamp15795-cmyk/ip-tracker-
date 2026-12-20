@@ -15,10 +15,10 @@ import { SITE_TITLE, url } from '../lib/site';
 
 const allItems = getItems();
 const live = getRecentItems(72);
-const judgments = getJudgmentsToRead();
-const analysis = getAnalysis();
-const tracking = getTrackingMoved();
-const deadlines = getDeadlinesThisWeek();
+const judgments = await getJudgmentsToRead();
+const analysis = await getAnalysis();
+const tracking = await getTrackingMoved();
+const deadlines = await getDeadlinesThisWeek();
 
 const speedRows = [
   {

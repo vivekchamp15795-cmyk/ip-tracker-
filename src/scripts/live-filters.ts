@@ -70,9 +70,12 @@ function update({ syncUrl = true } = {}) {
   }
   const active = GROUPS.reduce((n, g) => n + sel[g].size, 0);
   if (countEl) {
+    // The noun can be changed per page, e.g. data-count-noun="judgment" on the Judgments page.
+    const noun = countEl.dataset.countNoun ?? 'item';
+    const plural = (n: number) => (n === 1 ? noun : `${noun}s`);
     countEl.textContent = active
-      ? `Showing ${shown} of ${rows.length} items`
-      : `${rows.length} ${rows.length === 1 ? 'item' : 'items'} ${countEl.dataset.countLabel ?? ''}`.trim();
+      ? `Showing ${shown} of ${rows.length} ${plural(rows.length)}`
+      : `${rows.length} ${plural(rows.length)} ${countEl.dataset.countLabel ?? ''}`.trim();
   }
   if (emptyEl) emptyEl.hidden = shown > 0;
   if (activeEl) {

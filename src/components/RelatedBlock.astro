@@ -1,0 +1,30 @@
+---
+// "Related": links to other judgments, tracking issues and notes connected to this page.
+// Groups with nothing in them are left out; if every group is empty the block isn't shown.
+import type { RelatedGroup } from '../lib/content';
+interface Props { groups: RelatedGroup[] }
+const groups = Astro.props.groups.filter((g) => g.links.length);
+---
+{groups.length > 0 && (
+  <section class="related card" aria-labelledby="related-heading">
+    <h2 id="related-heading" class="h3">Related</h2>
+    {groups.map((g) => (
+      <div class="group">
+        <h3 class="group-heading">{g.heading}</h3>
+        <ul role="list">
+          {g.links.map((l) => (
+            <li><a href={l.href}>{l.title}</a>{l.meta && <span class="meta">{l.meta}</span>}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .related > * + * { margin-top: var(--space-4); }
+  .group-heading { font-family: var(--font-sans); font-weight: 500; font-size: var(--text-meta); line-height: var(--leading-meta); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  ul { padding: 0; list-style: none; margin-top: var(--space-2); }
+  li + li { margin-top: var(--space-3); }
+  li .meta { display: block; color: var(--muted); }
+</style>
