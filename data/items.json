@@ -1,6 +1,34 @@
 {
-  "generated_at": "2026-12-20T22:19:57.061Z",
+  "generated_at": "2026-12-21T07:26:03.512Z",
   "items": [
+    {
+      "id": "f78699e478f9f34c",
+      "title": "After BSH, What Must Still Be Decided Country by Country?",
+      "url": "https://legalblogs.wolterskluwer.com/patent-blog/after-bsh-what-must-still-be-decided-country-by-country",
+      "source_id": "kluwer-patent",
+      "published_at": "2026-12-21T07:00:00.000Z",
+      "fetched_at": "2026-12-21T07:26:03.512Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "3262f58621f9bac4",
+      "title": "SpicyIP Weekly Review (December 14-December 20)",
+      "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-21T06:54:32.000Z",
+      "fetched_at": "2026-12-21T07:26:03.512Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
     {
       "id": "5d65d5fe2bf64bcf",
       "title": "DOJ Sees No Article II Distinction Between APJs and Immigration Judges (And that all are fireable at will)",
