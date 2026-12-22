@@ -1,104 +1,137 @@
 {
-  "checked_at": "2026-12-22T14:54:41.583Z",
+  "checked_at": "2026-12-22T15:46:58.822Z",
   "sources": [
     {
       "id": "ipindia-news",
       "name": "IP India public notices and news",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
-      "last_item_at": "2026-12-22T12:19:25.959Z",
-      "items_in_feed": 14,
+      "checked_at": "2026-12-22T15:46:58.822Z",
+      "last_item_at": "2026-12-22T15:46:58.822Z",
+      "items_in_feed": 15,
+      "new_items": 1,
+      "items_kept": 15,
+      "error": null,
+      "failing_since": null
+    },
+    {
+      "id": "copyright-office",
+      "name": "Copyright Office notices",
+      "status": "error",
+      "checked_at": "2026-12-22T15:46:58.822Z",
+      "last_item_at": null,
+      "items_in_feed": 0,
       "new_items": 0,
-      "items_kept": 14,
-      "error": null
+      "items_kept": 0,
+      "error": "Could not read robots.txt (The website's security certificate could not be verified), so we did not fetch the feed",
+      "failing_since": "2026-12-22T15:46:58.822Z"
+    },
+    {
+      "id": "dhc-notifications",
+      "name": "Delhi High Court notifications and practice directions (IP only)",
+      "status": "ok",
+      "checked_at": "2026-12-22T15:46:58.822Z",
+      "last_item_at": null,
+      "items_in_feed": 10,
+      "new_items": 0,
+      "items_kept": 0,
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "wipo-press",
       "name": "WIPO press releases",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": null,
       "items_in_feed": 10,
       "new_items": 0,
       "items_kept": 0,
-      "error": null
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "wipo-lex",
       "name": "WIPO Lex news",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": null,
       "items_in_feed": 10,
       "new_items": 0,
       "items_kept": 0,
-      "error": null
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "eu-ip-helpdesk",
       "name": "EU IP Helpdesk news",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": "2026-12-17T23:00:00.000Z",
       "items_in_feed": 30,
       "new_items": 0,
       "items_kept": 30,
-      "error": null
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "spicyip",
       "name": "SpicyIP",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": "2026-12-22T14:06:35.000Z",
       "items_in_feed": 10,
-      "new_items": 1,
+      "new_items": 0,
       "items_kept": 12,
-      "error": null
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "ipkat",
       "name": "The IPKat",
       "status": "skipped",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": null,
       "items_in_feed": 0,
       "new_items": 0,
       "items_kept": 0,
-      "error": "Turned off in sources.json: Off: the IPKat's robots.txt says 'Disallow: /feeds/' for all bots (checked 20 Dec 2026). Turn back on only if that changes."
+      "error": "Turned off in sources.json: Off: the IPKat's robots.txt says 'Disallow: /feeds/' for all bots (checked 20 Dec 2026). Turn back on only if that changes.",
+      "failing_since": null
     },
     {
       "id": "patently-o",
       "name": "Patently-O",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": "2026-12-22T14:00:00.000Z",
       "items_in_feed": 10,
-      "new_items": 1,
+      "new_items": 0,
       "items_kept": 13,
-      "error": null
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "kluwer-patent",
       "name": "Kluwer Patent Blog",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": "2026-12-21T07:00:00.000Z",
       "items_in_feed": 7,
       "new_items": 0,
       "items_kept": 8,
-      "error": null
+      "error": null,
+      "failing_since": null
     },
     {
       "id": "kluwer-copyright",
       "name": "Kluwer Copyright Blog",
       "status": "ok",
-      "checked_at": "2026-12-22T14:54:41.583Z",
+      "checked_at": "2026-12-22T15:46:58.822Z",
       "last_item_at": "2026-12-16T07:10:00.000Z",
       "items_in_feed": 7,
       "new_items": 0,
       "items_kept": 7,
-      "error": null
+      "error": null,
+      "failing_since": null
     }
   ]
 }

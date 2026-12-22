@@ -1,6 +1,21 @@
 {
-  "generated_at": "2026-12-22T14:54:41.583Z",
+  "generated_at": "2026-12-22T15:46:58.822Z",
   "items": [
+    {
+      "id": "2cbe1dc8fa0d808e",
+      "title": "Public notes : Special Opportunity under Form TM-M",
+      "url": "https://ipindia.gov.in/dynamic/news-details/176",
+      "source_id": "ipindia-news",
+      "published_at": "2026-12-22T15:46:58.822Z",
+      "fetched_at": "2026-12-22T15:46:58.822Z",
+      "right": [
+        "other"
+      ],
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "type": "notice",
+      "date_only": true
+    },
     {
       "id": "06eb3199570a037f",
       "title": "SpicyIP Bells & Whistles: IP Events and Opportunities (22.12.2026)",
