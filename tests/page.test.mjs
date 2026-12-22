@@ -61,3 +61,12 @@ test('parseDate reads DD-MM-YYYY with -, / or . as midnight in India', () => {
   assert.equal(parseDate('', 'DD-MM-YYYY'), null);
 });
 
+
+test('strip_leading_date removes a date written in front of the headline, and the date is still read', () => {
+  const html = `<ul class="body"><li><a href="/Documents/n1.pdf">06-07-2026: Public notice on royalties</a></li>
+    <li><a href="/Documents/n2.pdf">19.06.2026 Hearing drive</a></li></ul>`;
+  const entries = parsePage(html, { row: 'ul.body > li', title: 'a', date: 'a', date_format: 'DD-MM-YYYY', strip_leading_date: true }, 'https://copyright.example.gov/');
+  assert.deepEqual(entries.map((e) => e.title), ['Public notice on royalties', 'Hearing drive']);
+  assert.equal(entries[0].published, '2026-07-05T18:30:00.000Z');
+  assert.equal(entries[0].link, 'https://copyright.example.gov/Documents/n1.pdf');
+});

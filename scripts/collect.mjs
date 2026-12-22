@@ -29,9 +29,11 @@ async function main() {
   const existingItems = isSample ? [] : existing.items ?? [];
   if (isSample) console.log('Replacing the sample items with real ones.\n');
 
+  const previousStatus = await readJson(STATUS_FILE, null);
   const { items, status } = await runCollection({
     sources: registry.sources,
     existingItems,
+    previousStatus,
     getText: (url) => fetchText(url),
   });
 

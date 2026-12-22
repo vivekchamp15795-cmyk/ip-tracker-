@@ -85,6 +85,7 @@ const speedRows = [
           ) : (
             <p class="quiet">No deadlines we follow fall in the next 7 days.</p>
           )}
+          <p class="more-link"><a class="tap" href={url('calendar/')}>All deadlines<span aria-hidden="true"> →</span></a></p>
         </section>
 
         <section class="card side-block" aria-labelledby="tracking-heading">
@@ -130,6 +131,7 @@ const speedRows = [
   .cards { display: grid; gap: var(--space-4); }
   .side-block > * + * { margin-top: var(--space-3); }
   .quiet { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .more-link { margin-top: var(--space-3); font-size: var(--text-meta); }
   .plain { padding: 0; list-style: none; }
   .links li + li { margin-top: var(--space-2); }
 </style>

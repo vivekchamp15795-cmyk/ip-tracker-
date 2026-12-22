@@ -22,9 +22,10 @@ const provenance = {
   updated_on: z.coerce.date().optional(),      // the last time you changed it, if after added_on
   draft: z.boolean().default(false),           // true = shown while you work locally, left out of the live site
 };
-const aiNeedsReview = (d: { ai_assisted: boolean; reviewed_on?: Date }) => !d.ai_assisted || !!d.reviewed_on;
+// AI-assisted text may sit as a draft before you check it, but can't go live until reviewed_on is set.
+const aiNeedsReview = (d: { ai_assisted: boolean; reviewed_on?: Date; draft: boolean }) => !d.ai_assisted || !!d.reviewed_on || d.draft;
 const aiNeedsReviewMessage = {
-  message: 'ai_assisted is true, so add reviewed_on: the date you checked the text yourself',
+  message: 'ai_assisted is true, so add reviewed_on (the date you checked the text yourself) before removing draft: true',
   path: ['reviewed_on'],
 };
 

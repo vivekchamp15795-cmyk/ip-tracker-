@@ -32,8 +32,9 @@ When you're happy, commit and push. The site rebuilds within 30 minutes.
 
 - `added_on`: the day you publish it.
 - `ai_assisted`: `true` if an AI tool drafted any of the text, otherwise `false`. If `true`, you
-  must also give `reviewed_on`, the day you checked it yourself. The page then shows an
-  "AI-assisted" label.
+  must also give `reviewed_on`, the day you checked it yourself, before it can go live. The page
+  then shows an "AI-assisted" label. An AI-assisted draft without `reviewed_on` is allowed while
+  `draft: true`; your local preview marks it "AI-assisted · not reviewed".
 - `updated_on` (optional): the day of your last change.
 - `draft` (optional): `true` keeps it off the live site while you work on it.
 

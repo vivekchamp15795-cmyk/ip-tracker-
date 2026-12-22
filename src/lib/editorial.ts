@@ -48,3 +48,18 @@ export async function getDeadlinesThisWeek(now = Date.now()): Promise<Deadline[]
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
+
+export interface DeadlineEntry extends Deadline { issue: string; source: string; days: number }
+
+/** Every deadline in the tracking issues, soonest first, with the days left counted in IST. */
+export async function getAllDeadlines(now = Date.now()): Promise<DeadlineEntry[]> {
+  const out: DeadlineEntry[] = [];
+  for (const issue of await getIssues()) {
+    for (const e of issue.data.entries) {
+      if (!e.deadline) continue;
+      const date = iso(e.deadline);
+      out.push({ date, label: e.text, href: issueHref(issue.id), issue: issue.data.question, source: e.url, days: daysUntilIST(date, now) });
+    }
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}

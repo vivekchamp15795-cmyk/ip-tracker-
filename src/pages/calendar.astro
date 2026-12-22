@@ -1,12 +1,55 @@
 ---
-// Deadlines: placeholder until the real page is built.
-// Planned for a later phase (nice-to-have in the blueprint).
+// Deadlines: every date readers must act by, taken from the `deadline` field of tracking entries
+// (src/content/tracking). Upcoming ones are grouped by month; ones closed in the last 30 days follow.
+// The page is rebuilt every 30 minutes, and the "days left" count is re-checked in the browser.
 import Base from '../layouts/Base.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import DeadlineRow from '../components/DeadlineRow.astro';
+import { getAllDeadlines } from '../lib/editorial';
+import { url } from '../lib/site';
+
+const all = await getAllDeadlines();
+const upcoming = all.filter((d) => d.days >= 0);
+const closed = all.filter((d) => d.days < 0 && d.days >= -30).reverse();
+
+const monthOf = (iso: string) =>
+  new Date(`${iso.slice(0, 10)}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', month: 'long', year: 'numeric' });
+const months = new Map<string, typeof upcoming>();
+for (const d of upcoming) months.set(monthOf(d.date), [...(months.get(monthOf(d.date)) ?? []), d]);
 ---
 <Base title="Deadlines" description="Upcoming IP law deadlines: consultation closing dates, comment periods and dates when rules come into force.">
-  <PagePlaceholder
-    heading="Deadlines"
-    purpose="Consultation closing dates, compliance deadlines and hearing dates we follow."
-  />
+  <div class="page">
+    <h1>Deadlines</h1>
+    <p class="lead">Consultation closing dates, comment periods and dates when rules come into force, from the issues we <a href={url('tracking/')}>track</a>. Always confirm a date on the official notice before relying on it.</p>
+    <p class="subscribe"><a class="tap" href={url('calendar.ics')}>Add these deadlines to your calendar</a> <span class="meta">(updates itself; works with Google, Outlook and Apple calendars)</span></p>
+
+    {upcoming.length === 0 && <p class="empty">No upcoming deadlines right now. New ones appear here as soon as they are added to a tracking issue.</p>}
+
+    {[...months].map(([month, rows]) => (
+      <section aria-labelledby={`m-${month.replace(/\s/g, '-')}`}>
+        <h2 id={`m-${month.replace(/\s/g, '-')}`}>{month}</h2>
+        <ul class="rows">
+          {rows.map((d) => <li><DeadlineRow date={d.date} label={d.label} href={d.href} /><p class="issue meta">Issue: {d.issue}</p></li>)}
+        </ul>
+      </section>
+    ))}
+
+    {closed.length > 0 && (
+      <section aria-labelledby="closed">
+        <h2 id="closed">Closed in the last 30 days</h2>
+        <ul class="rows">
+          {closed.map((d) => <li><DeadlineRow date={d.date} label={d.label} href={d.href} /></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
 </Base>
+
+<style>
+  .page { padding-block: var(--space-6) var(--space-7); max-width: 52rem; }
+  .page > * + * { margin-top: var(--space-5); }
+  .rows { list-style: none; padding: 0; margin-top: var(--space-3); }
+  .rows > li + li { margin-top: var(--space-3); }
+  .issue { margin-top: var(--space-1); }
+  .meta { color: var(--muted); font-size: var(--text-meta); }
+  .empty { color: var(--muted); }
+</style>

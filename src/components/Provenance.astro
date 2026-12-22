@@ -20,6 +20,10 @@ const d = (x: Date) => formatDateIST(x.toISOString());
     {ai_assisted && reviewed_on && (
       <span class="ai"><span class="ai-label">AI-assisted</span> Drafted with help from an AI tool, then checked and edited by {EDITOR} on <time datetime={reviewed_on.toISOString()}>{d(reviewed_on)}</time>.</span>
     )}
+    {ai_assisted && !reviewed_on && (
+      // Only drafts can reach this (the content rules block publishing it), so only you see it, locally.
+      <span class="ai unreviewed"><span class="ai-label">AI-assisted · not reviewed</span> Draft written with an AI tool. Check it against the official copy, then set reviewed_on.</span>
+    )}
   </p>
   <p>This is our own summary for information, not legal advice. Rely on the official copy. <a href={url('disclaimer/')}>Disclaimer</a></p>
 </footer>
@@ -27,6 +31,8 @@ const d = (x: Date) => formatDateIST(x.toISOString());
 <style>
   .provenance { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--rule); color: var(--muted); }
   .provenance > * + * { margin-top: var(--space-2); }
+  .unreviewed { color: var(--alert); }
+  .unreviewed .ai-label { border-color: var(--alert); }
   .ai-label {
     display: inline-block;
     margin-right: var(--space-1);

@@ -5,6 +5,8 @@
 //   "link":  selector inside the row for the link       (its href is used; defaults to "title")
 //   "date":  selector inside the row for the date        (optional; its text is used)
 //   "date_format": "DD-MM-YYYY" (also accepts / and . separators), or leave out to let JavaScript guess
+//   "strip_leading_date": true removes a date written in front of the headline ("06-07-2026: Notice…"),
+//                         for pages that put the date inside the headline link
 // Like rss.mjs, nothing else from the page is kept.
 import * as cheerio from 'cheerio';
 
@@ -28,7 +30,8 @@ export function parsePage(html, config, pageUrl) {
   const entries = [];
   rows.each((_, row) => {
     const $row = $(row);
-    const title = $row.find(config.title).first().text();
+    let title = $row.find(config.title).first().text();
+    if (config.strip_leading_date) title = title.replace(/^\s*\d{1,2}[-/.]\d{1,2}[-/.]\d{4}\s*:?\s*/, '');
     const href = $row.find(config.link ?? config.title).first().attr('href');
     if (!title.trim() || !href) return; // e.g. a header or "no records" row
     let link;

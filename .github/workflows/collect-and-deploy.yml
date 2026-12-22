@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write # to save the collected data back to the repository
+      issues: write   # to open an issue (which GitHub emails to you) when a source fails for a day
     steps:
       # Actions are pinned to an exact release (the long code), with the version in the comment.
       - name: Get the code
@@ -73,6 +74,28 @@ jobs:
             echo "New items were saved to data/." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "No new items: nothing saved to data/." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # If a source has failed for 24 hours, open one issue titled "Collector: sources failing"
+      # (GitHub emails new issues to the repository owner). Later runs update it, and the
+      # first run where everything works closes it. Never stops the site from being published.
+      - name: Open, update or close the "sources failing" issue
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/health-alert.mjs "$RUNNER_TEMP/alert.md"
+          open=$(gh issue list --state open --label collector-alert --json number --jq '.[0].number // empty')
+          if [ -s "$RUNNER_TEMP/alert.md" ]; then
+            if [ -z "$open" ]; then
+              gh label create collector-alert --color C2410C --description "Opened and closed by the collector" 2>/dev/null || true
+              gh issue create --title "Collector: sources failing" --label collector-alert --body-file "$RUNNER_TEMP/alert.md"
+            else
+              gh issue edit "$open" --body-file "$RUNNER_TEMP/alert.md"
+            fi
+            echo "⚠️ Some sources have failed for 24 hours: see the open \"Collector: sources failing\" issue." >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Every source is working again ($(TZ=Asia/Kolkata date '+%d %b %Y, %H:%M IST')). Closed automatically."
           fi
 
       - name: Package the site for GitHub Pages

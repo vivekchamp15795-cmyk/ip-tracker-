@@ -40,9 +40,10 @@ async function collectSource(source, getText, fetchedAt) {
  * @param existingItems  items from the last run (data/items.json)
  * @param getText        async (url) => text; throws on failure
  * @param now            time of this run (ms), for tests
+ * @param previousStatus status from the last run (data/status.json), to carry "failing since" forward
  * @returns { items, status, results }
  */
-export async function runCollection({ sources, existingItems = [], getText, now = Date.now() }) {
+export async function runCollection({ sources, existingItems = [], getText, now = Date.now(), previousStatus = null }) {
   const fetchedAt = new Date(now).toISOString();
   const cutoff = now - KEEP_DAYS * 86_400_000;
 
@@ -60,10 +61,13 @@ export async function runCollection({ sources, existingItems = [], getText, now 
     .filter((i) => new Date(i.published_at).getTime() >= cutoff)
     .sort((a, b) => b.published_at.localeCompare(a.published_at));
 
+  const before = new Map((previousStatus?.sources ?? []).map((s) => [s.id, s]));
   const status = {
     checked_at: fetchedAt,
     sources: sources.map((source, idx) => {
       const r = results[idx];
+      // When a source first failed, kept across runs, so a long failure can be reported (scripts/health-alert.mjs).
+      const failing_since = r.error ? (before.get(source.id)?.failing_since ?? fetchedAt) : null;
       const mine = items.filter((i) => i.source_id === source.id);
       return {
         id: source.id,
@@ -75,6 +79,7 @@ export async function runCollection({ sources, existingItems = [], getText, now 
         new_items: mine.filter((i) => !oldIds.has(i.id)).length,
         items_kept: mine.length,
         error: r.error ?? r.skipped ?? null,
+        failing_since,
       };
     }),
   };

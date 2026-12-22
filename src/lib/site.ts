@@ -33,6 +33,7 @@ export const mainNav: NavLink[] = [
 ];
 
 export const footerNav: NavLink[] = [
+  { label: 'Deadlines', path: 'calendar/' },
   { label: 'Sources', path: 'sources/' },
   { label: 'About', path: 'about/' },
   { label: 'Disclaimer', path: 'disclaimer/' },

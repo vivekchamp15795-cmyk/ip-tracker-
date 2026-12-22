@@ -1,18 +1,27 @@
 // Used by the GitHub Actions workflow after each collection run.
 // Exits with code 0 ("yes, save it") if the list of items differs from the last saved copy,
-// and 1 if only timestamps changed. This keeps the repository from getting a new commit
-// every 30 minutes when nothing new was found.
+// or a source started or stopped failing; and 1 if only timestamps changed. This keeps the
+// repository from getting a new commit every 30 minutes when nothing new was found, while
+// still remembering when a failure began (for the "sources failing" alert).
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 
-const FILE = 'data/items.json';
-const now = JSON.parse(await readFile(FILE, 'utf8')).items;
-let saved = [];
-try {
-  saved = JSON.parse(execFileSync('git', ['show', `HEAD:${FILE}`], { encoding: 'utf8' })).items;
-} catch {
-  // No saved copy yet: anything we have is new.
-}
-const changed = JSON.stringify(now) !== JSON.stringify(saved);
-console.log(changed ? `Items changed (${saved.length} → ${now.length}): saving.` : 'No new items: nothing to save.');
-process.exit(changed ? 0 : 1);
+const savedJson = (file) => {
+  try {
+    return JSON.parse(execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8' }));
+  } catch {
+    return null; // no saved copy yet
+  }
+};
+const failures = (status) =>
+  JSON.stringify((status?.sources ?? []).filter((s) => s.failing_since).map((s) => [s.id, s.failing_since]));
+
+const items = JSON.parse(await readFile('data/items.json', 'utf8')).items;
+const savedItems = savedJson('data/items.json')?.items ?? [];
+const itemsChanged = JSON.stringify(items) !== JSON.stringify(savedItems);
+const failuresChanged = failures(JSON.parse(await readFile('data/status.json', 'utf8'))) !== failures(savedJson('data/status.json'));
+
+if (itemsChanged) console.log(`Items changed (${savedItems.length} → ${items.length}): saving.`);
+else if (failuresChanged) console.log('A source started or stopped failing: saving.');
+else console.log('No new items: nothing to save.');
+process.exit(itemsChanged || failuresChanged ? 0 : 1);

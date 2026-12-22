@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canonicalUrl, itemId, cleanTitle, detectRights, normaliseEntry } from '../scripts/lib/normalise.mjs';
+import { canonicalUrl, itemId, cleanTitle, detectRights, isAboutIP, normaliseEntry } from '../scripts/lib/normalise.mjs';
 
 const source = {
   id: 'example-blog', url: 'https://blog.example.com/feed', type: 'commentary',
@@ -86,4 +86,21 @@ test('entries without a headline or a usable link are skipped', () => {
   assert.equal(normaliseEntry({ title: '', link: 'https://x.example/1' }, source, FETCHED), null);
   assert.equal(normaliseEntry({ title: 'No link', link: '' }, source, FETCHED), null);
   assert.equal(normaliseEntry({ title: 'Mail', link: 'mailto:a@b.c' }, source, FETCHED), null);
+});
+
+test('only_ip sources keep IP headlines and drop the rest', () => {
+  const court = { ...source, only_ip: true, forum: 'hc-delhi' };
+  const entry = (title) => ({ title, link: 'https://court.example/' + encodeURIComponent(title), published: FETCHED });
+  assert.equal(normaliseEntry(entry('Notification {Re: Enhancement of attestation fees of Oath Commissioners}'), court, FETCHED), null);
+  assert.ok(normaliseEntry(entry('Notification {Re: Delhi High Court Intellectual Property Rights Division Rules, 2022}'), court, FETCHED));
+  assert.ok(normaliseEntry(entry('Practice Directions {Re: listing of trade mark rectification petitions}'), court, FETCHED));
+  // Without only_ip, nothing is dropped.
+  assert.ok(normaliseEntry(entry('Notification {Re: Enhancement of attestation fees}'), source, FETCHED));
+});
+
+test('isAboutIP recognises IP in general as well as named rights', () => {
+  assert.equal(isAboutIP('Constitution of the IP Division'), true);
+  assert.equal(isAboutIP('Appointment of IPR Chair Professors'), true);
+  assert.equal(isAboutIP('Patents (Amendment) Rules'), true);
+  assert.equal(isAboutIP('Adjournment in execution petitions'), false);
 });

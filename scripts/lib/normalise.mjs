@@ -59,6 +59,14 @@ const RIGHT_PATTERNS = [
   ['domain', /\bdomain names?\b|\bUDRP\b|\bcybersquat/i],
 ];
 
+// Words that show a headline is about IP in general, without naming one right.
+const GENERAL_IP = /\bintellectual property\b|\bIPRs?\b|\bIP (Division|Office|Appellate)\b|\bIPD\b/i;
+
+/** True if a headline is about IP: it names a right or IP in general. Used for "only_ip" sources. */
+export function isAboutIP(title) {
+  return detectRights(title).length > 0 || GENERAL_IP.test(title);
+}
+
 /** Rights mentioned in a headline, in a fixed order. Empty if none. */
 export function detectRights(title) {
   return RIGHT_PATTERNS.filter(([, re]) => re.test(title)).map(([right]) => right);
@@ -73,6 +81,8 @@ const HOUR = 3_600_000;
 export function normaliseEntry(entry, source, fetchedAt) {
   const title = cleanTitle(entry.title);
   if (!title || !entry.link) return null;
+  // Sources that publish on every subject (e.g. a High Court's notices) keep only the IP ones.
+  if (source.only_ip && !isAboutIP(title)) return null;
 
   let url;
   try {

@@ -1,5 +1,5 @@
 {
-  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY').",
+  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline.",
   "sources": [
     {
       "id": "ipindia-news",
@@ -23,6 +23,54 @@
       "jurisdiction": "in",
       "verify": true,
       "note": "Selectors checked against the live page on 20 Dec 2026: a table with columns S.No. · Category · Title · Date · File · View. Links go to IP India's own notice page (news-details), which links the official PDF."
+    },
+    {
+      "id": "copyright-office",
+      "name": "Copyright Office notices",
+      "homepage": "https://copyright.gov.in/",
+      "url": "https://copyright.gov.in/",
+      "method": "page",
+      "page": {
+        "row": "ul.body > li",
+        "title": "a",
+        "link": "a",
+        "date": "a",
+        "date_format": "DD-MM-YYYY",
+        "strip_leading_date": true
+      },
+      "type": "notice",
+      "right": [
+        "copyright"
+      ],
+      "detect_right": false,
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 22 Dec 2026: the home page's \"What's new\" list (ul.body > li), each link starting with its date, e.g. \"06-07-2026: Public notice …\". robots.txt: none (allowed)."
+    },
+    {
+      "id": "dhc-notifications",
+      "name": "Delhi High Court notifications and practice directions (IP only)",
+      "homepage": "https://delhihighcourt.nic.in/web/notifications-practice-directions",
+      "url": "https://delhihighcourt.nic.in/web/notifications-practice-directions",
+      "method": "page",
+      "page": {
+        "row": "table.customdatatable tbody tr",
+        "title": "td:nth-child(2)",
+        "link": "td:nth-child(3) a",
+        "date": "td:nth-child(2)",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "law",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ip": true,
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 22 Dec 2026: a table (Sr. No. · Title · Download); the date is inside the title (\"dated 15.10.2026\"). The court's notices cover every subject, so only_ip keeps just the IP ones (e.g. IP Division rules). robots.txt: none (allowed)."
     },
     {
       "id": "wipo-press",
