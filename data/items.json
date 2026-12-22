@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:55:23.934Z",
+  "generated_at": "2026-12-22T19:53:41.628Z",
   "items": [
     {
       "id": "a29dac87ccd3ddb0",
@@ -72,6 +72,34 @@
       "jurisdiction": "in",
       "type": "notice",
       "date_only": true
+    },
+    {
+      "id": "3f98e340e3e88252",
+      "title": "WIPO Helps Dominican SMEs Turn Intellectual Property into Business Growth",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/wipo-helps-dominican-smes-turn-intellectual-property-business-growth-2026-12-22_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-21T23:00:00.000Z",
+      "fetched_at": "2026-12-22T19:53:41.628Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "478535cadd513faa",
+      "title": "Financing India's Deep-Tech Ambitions: Bridging the Gap Between Research and Commercialisation",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/financing-indias-deep-tech-ambitions-bridging-gap-between-research-and-commercialisation-2026-12-22_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-21T23:00:00.000Z",
+      "fetched_at": "2026-12-22T19:53:41.628Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
     },
     {
       "id": "5ac1881ebc5cab5f",
@@ -147,6 +175,20 @@
       "type": "commentary"
     },
     {
+      "id": "73c3f947371a2fde",
+      "title": "IP Disputes in India: Revisiting the Rules on Jurisdiction",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/ip-disputes-india-revisiting-rules-jurisdiction-2026-12-21_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-20T23:00:00.000Z",
+      "fetched_at": "2026-12-22T19:53:41.628Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
       "id": "5d65d5fe2bf64bcf",
       "title": "DOJ Sees No Article II Distinction Between APJs and Immigration Judges (And that all are fireable at will)",
       "url": "https://patentlyo.com/patent/2026/12/doj-sees-no-article-ii-distinction-between-apjs-and-immigration-judges-and-that-all-are-fireable-at-will.html",
@@ -172,6 +214,34 @@
       ],
       "forum": "media",
       "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "283c2cf31d5a9341",
+      "title": "Brazil Introduces AI-Powered Trademark Filing System Amid Initial Technical Issues",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/brazil-introduces-ai-powered-trademark-filing-system-amid-initial-technical-issues-2026-12-20_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-19T23:00:00.000Z",
+      "fetched_at": "2026-12-22T19:53:41.628Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "b3706ee6505eab47",
+      "title": "Delhi Court Clarifies the Limits of Trademark Protection for Geographical Names",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/delhi-court-clarifies-limits-trademark-protection-geographical-names-2026-12-20_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-19T23:00:00.000Z",
+      "fetched_at": "2026-12-22T19:53:41.628Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
       "type": "commentary"
     },
     {
