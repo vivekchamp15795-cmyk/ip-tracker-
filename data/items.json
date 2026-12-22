@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-22T15:46:58.822Z",
+  "generated_at": "2026-12-22T18:55:23.934Z",
   "items": [
+    {
+      "id": "a29dac87ccd3ddb0",
+      "title": "Range of Motion Challenges Judicial Gatekeeping in Design Patent Litigation",
+      "url": "https://patentlyo.com/patent/2026/12/range-of-motion-challenges-judicial-gatekeeping-in-design-patent-litigation.html",
+      "source_id": "patently-o",
+      "published_at": "2026-12-22T18:11:10.000Z",
+      "fetched_at": "2026-12-22T18:55:23.934Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "us",
+      "type": "commentary"
+    },
     {
       "id": "2cbe1dc8fa0d808e",
       "title": "Public notes : Special Opportunity under Form TM-M",
@@ -158,6 +172,20 @@
       ],
       "forum": "media",
       "jurisdiction": "us",
+      "type": "commentary"
+    },
+    {
+      "id": "61e1b4d01cd1d987",
+      "title": "Chile: New Nice Classification to Take Effect on 2 January 2027",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/chile-new-nice-classification-take-effect-2-january-2027-2026-12-19_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-18T23:00:00.000Z",
+      "fetched_at": "2026-12-22T18:55:23.934Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
       "type": "commentary"
     },
     {
