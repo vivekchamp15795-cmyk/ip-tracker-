@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:18:25.265Z",
+  "generated_at": "2026-12-23T13:39:52.818Z",
   "items": [
     {
       "id": "c6d5ca78b371a8a9",
@@ -26,6 +26,20 @@
         "patent"
       ],
       "forum": "media",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "d91808a72a7cbfd6",
+      "title": "Safeguarding European Know-How: Commission Proposes Amendments to the Trade Secrets Directive",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/safeguarding-european-know-how-commission-proposes-amendments-trade-secrets-directive-2026-12-23_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-22T23:00:00.000Z",
+      "fetched_at": "2026-12-23T13:39:52.818Z",
+      "right": [
+        "confidential"
+      ],
+      "forum": "foreign",
       "jurisdiction": "eu",
       "type": "commentary"
     },
