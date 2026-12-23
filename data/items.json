@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-23T10:27:15.947Z",
+  "generated_at": "2026-12-23T12:18:25.265Z",
   "items": [
+    {
+      "id": "c6d5ca78b371a8a9",
+      "title": "Can Saregama v. Super Cassettes Correct Copyright’s Musical Missteps?",
+      "url": "https://spicyip.com/2026/12/can-saregama-v-super-cassettes-correct-copyrights-musical-missteps.html",
+      "source_id": "spicyip",
+      "published_at": "2026-12-23T11:32:14.000Z",
+      "fetched_at": "2026-12-23T12:18:25.265Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
     {
       "id": "64bfaad93ed5c8ce",
       "title": "Are you gearing up for Barcelona's Mobile World Congress 2027?",
@@ -324,6 +338,20 @@
       "right": [
         "patent",
         "copyright"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "bd457c6023514f52",
+      "title": "Three Years of the Unitary Patent: What the Latest Figures Reveal",
+      "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/three-years-unitary-patent-what-latest-figures-reveal-2026-12-18_en",
+      "source_id": "eu-ip-helpdesk",
+      "published_at": "2026-12-17T23:00:00.000Z",
+      "fetched_at": "2026-12-23T12:18:25.265Z",
+      "right": [
+        "patent"
       ],
       "forum": "foreign",
       "jurisdiction": "eu",
