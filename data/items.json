@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:39:46.900Z",
+  "generated_at": "2026-12-24T18:51:48.278Z",
   "items": [
     {
       "id": "32f8b37689ad4dde",
@@ -1390,21 +1390,6 @@
       "forum": "media",
       "jurisdiction": "eu",
       "type": "commentary"
-    },
-    {
-      "id": "b30540c6ecb2dafd",
-      "title": "Invitation of quotations for providing examination centre facilities for conducting TAE 2027 and PAE 2027 examinations on 09.01.2027 and 10.01.2027, respectively in Guwahati, Assam.",
-      "url": "https://ipindia.gov.in/dynamic/news-details/161",
-      "source_id": "ipindia-news",
-      "published_at": "2026-11-24T18:30:00.000Z",
-      "fetched_at": "2026-12-20T11:47:52.222Z",
-      "right": [
-        "other"
-      ],
-      "forum": "ip-office",
-      "jurisdiction": "in",
-      "type": "notice",
-      "date_only": true
     }
   ]
 }
