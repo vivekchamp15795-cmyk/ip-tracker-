@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:29:56.912Z",
+  "generated_at": "2026-12-25T09:22:37.282Z",
   "items": [
     {
       "id": "32f8b37689ad4dde",
@@ -1376,20 +1376,6 @@
       "jurisdiction": "in",
       "type": "notice",
       "date_only": true
-    },
-    {
-      "id": "4152f0fc3dff6ad7",
-      "title": "Who Recognises a Pastiche? Making Sense of the “Person Familiar with the Existing Work” (PFEW) after Pelham II",
-      "url": "https://legalblogs.wolterskluwer.com/copyright-blog/who-recognises-a-pastiche-making-sense-of-the-person-familiar-with-the-existing-work-pfew-after-pelham-ii",
-      "source_id": "kluwer-copyright",
-      "published_at": "2026-11-25T09:10:00.000Z",
-      "fetched_at": "2026-12-20T11:43:55.515Z",
-      "right": [
-        "copyright"
-      ],
-      "forum": "media",
-      "jurisdiction": "eu",
-      "type": "commentary"
     }
   ]
 }
