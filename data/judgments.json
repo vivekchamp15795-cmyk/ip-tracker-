@@ -1841,9 +1841,6 @@
       "listed": "2026-12-26",
       "waiting": [
         {
-          "key": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261226T080544Z.tar.gz"
-        },
-        {
           "key": "metadata/tar/year=2026/court=33_10/bench=hc_cis_mas/part-20261226T085753Z.tar.gz"
         },
         {
@@ -1852,11 +1849,11 @@
       ],
       "read": {
         "year=2026/court=19_16/bench=calcutta_original_side": "metadata/tar/year=2026/court=19_16/bench=calcutta_original_side/part-20261225T091052Z.tar.gz",
-        "year=2026/court=27_1/bench=newos": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261225T084951Z.tar.gz",
+        "year=2026/court=27_1/bench=newos": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261226T080544Z.tar.gz",
         "year=2026/court=33_10/bench=hc_cis_mas": "metadata/tar/year=2026/court=33_10/bench=hc_cis_mas/part-20261225T104942Z.tar.gz",
         "year=2026/court=7_26/bench=dhcdb": "metadata/tar/year=2026/court=7_26/bench=dhcdb/part-20261225T092905Z.tar.gz"
       },
-      "count": 44857,
+      "count": 3068,
       "skip": [
         "DLHC010246282026_1_2026-12-17.pdf",
         "DLHC010793542025_1_2026-12-11.pdf",
@@ -1874,7 +1871,8 @@
         "DLHC010135252022_1_2026-11-17.pdf",
         "DLHC010302852022_1_2026-11-17.pdf",
         "WBCHCO0013442023_1_2026-11-17.pdf"
-      ]
+      ],
+      "check": []
     }
   }
 }
