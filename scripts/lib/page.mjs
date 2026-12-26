@@ -12,6 +12,7 @@
 //   "title_remove": a pattern (regular expression); text matching it is cut out of the headline
 //   "title_next_if": a pattern; when the headline is only a section label matching it ("Press release"),
 //                    the text right after the row is the real headline. Skipped if it's a long paragraph.
+//   "title_prefix": words put before a headline that means little alone ("Monthly Policy Review: ")
 //   Other date formats: "YYYY-MM-DD" (also / and .), and "words" ("10 Dec 2026", "December 24, 2026")
 // Like rss.mjs, nothing else from the page is kept.
 import * as cheerio from 'cheerio';
@@ -45,6 +46,7 @@ export function parsePage(html, config, pageUrl) {
       title = $row.next().text().replace(/\s+/g, ' ').trim();
       if (title.length > 160) return;
     }
+    if (config.title_prefix) title = config.title_prefix + title.trim();
     const href = pick($row, config.link ?? config.title).attr(config.link_attr ?? 'href');
     if (!title.trim() || !href) return; // e.g. a header or "no records" row
     let link;

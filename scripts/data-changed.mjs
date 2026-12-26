@@ -20,8 +20,10 @@ const items = JSON.parse(await readFile('data/items.json', 'utf8')).items;
 const savedItems = savedJson('data/items.json')?.items ?? [];
 const itemsChanged = JSON.stringify(items) !== JSON.stringify(savedItems);
 const failuresChanged = failures(JSON.parse(await readFile('data/status.json', 'utf8'))) !== failures(savedJson('data/status.json'));
+const seenChanged = JSON.stringify(JSON.parse(await readFile('data/seen.json', 'utf8'))) !== JSON.stringify(savedJson('data/seen.json'));
 
 if (itemsChanged) console.log(`Items changed (${savedItems.length} → ${items.length}): saving.`);
 else if (failuresChanged) console.log('A source started or stopped failing: saving.');
+else if (seenChanged) console.log('New links on a list without dates: saving.');
 else console.log('No new items: nothing to save.');
-process.exit(itemsChanged || failuresChanged ? 0 : 1);
+process.exit(itemsChanged || failuresChanged || seenChanged ? 0 : 1);

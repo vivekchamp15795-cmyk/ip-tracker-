@@ -9,7 +9,8 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 ## Stack
 - Astro (static output), TypeScript, plain CSS with custom properties. No CSS framework.
 - Collector: Node.js scripts in /scripts using rss-parser (feeds) and cheerio (HTML pages).
-- Data: JSON in /data (items.json = last 30 days; status.json = per-source health).
+- Data: JSON in /data (items.json = last 30 days; status.json = per-source health;
+  seen.json = links already seen on lists that give no dates).
 - Hand-written content: Astro content collections in src/content (judgments, tracking, analysis).
 - Search: Pagefind, run after the build.
 - Automation: GitHub Actions cron every 30 minutes -> collect -> build -> deploy to GitHub Pages.
@@ -19,7 +20,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /sources/sources.json        source registry (id, name, url, type, method, right, forum, jurisdiction)
 /scripts/collect.mjs         entry point for collection
 /scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs
-/data/                       items.json, status.json (written by scripts only)
+/data/                       items.json, status.json, seen.json (written by scripts only)
 /src/styles/tokens.css       design tokens (below); global.css imports it
 /src/components/             one .astro file per component
 /src/layouts/                Base.astro

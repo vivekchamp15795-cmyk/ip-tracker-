@@ -14,5 +14,6 @@ export interface Item {
   type: ItemType;
   summary?: string;        // our own words, 200 characters at most
   lang?: string;           // language of the headline when it isn't English, e.g. "pt"
+  first_seen?: boolean;    // the source gives no date: published_at is when we first saw it
   date_only?: boolean;     // the source gave a date but no time: show the date alone
 }

@@ -42,7 +42,7 @@ const fresh = forceNew ?? isNew(item.published_at);
       {item.right.map((r) => <RightBadge right={r} />)}
       <ForumBadge forum={item.forum} />
       <TypeBadge type={item.type} />
-      <span class="source">{sourceName}</span>
+      <span class="source">{sourceName}{item.first_seen && ' · time shown is when we first saw it'}</span>
     </p>
   </div>
 </article>

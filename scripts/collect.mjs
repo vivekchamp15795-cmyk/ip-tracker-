@@ -9,6 +9,7 @@ import { fetchText } from './lib/fetch.mjs';
 const SOURCES_FILE = 'sources/sources.json';
 const ITEMS_FILE = 'data/items.json';
 const STATUS_FILE = 'data/status.json';
+const SEEN_FILE = 'data/seen.json'; // links already seen on lists that give no dates
 
 async function readJson(path, fallback) {
   try {
@@ -30,16 +31,19 @@ async function main() {
   if (isSample) console.log('Replacing the sample items with real ones.\n');
 
   const previousStatus = await readJson(STATUS_FILE, null);
-  const { items, status } = await runCollection({
+  const previousSeen = await readJson(SEEN_FILE, {});
+  const { items, status, seen } = await runCollection({
     sources: registry.sources,
     existingItems,
     previousStatus,
+    previousSeen,
     getText: (url) => fetchText(url),
   });
 
   await mkdir('data', { recursive: true });
   await writeFile(ITEMS_FILE, JSON.stringify({ generated_at: status.checked_at, items }, null, 2) + '\n');
   await writeFile(STATUS_FILE, JSON.stringify(status, null, 2) + '\n');
+  await writeFile(SEEN_FILE, JSON.stringify(seen, null, 1) + '\n');
 
   printSummary(status, items.length);
 }

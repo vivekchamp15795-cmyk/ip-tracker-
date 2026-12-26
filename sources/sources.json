@@ -1,5 +1,5 @@
 {
-  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline. 'require_date': true leaves out entries with no readable date instead of dating them today. 'exclude': a pattern for headlines to skip (e.g. festive greetings). 'lang': language of the headlines if not English. 'feed_day_offset': for feeds that give only a day, their hours ahead of UTC.",
+  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline. 'require_date': true leaves out entries with no readable date instead of dating them today. 'exclude': a pattern for headlines to skip (e.g. festive greetings). 'lang': language of the headlines if not English. 'feed_day_offset': for feeds that give only a day, their hours ahead of UTC. 'include': a pattern (headline or link) that an only_ip source keeps as well. 'first_seen': for lists without dates; new links are dated by when we first saw them, and labelled so.",
   "sources": [
     {
       "id": "ipindia-news",
@@ -771,6 +771,192 @@
       "jurisdiction": "eu",
       "verify": true,
       "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+    },
+    {
+      "id": "wipo-pct",
+      "name": "WIPO PCT news and newsletter",
+      "homepage": "https://www.wipo.int/en/web/pct-system/news",
+      "url": "https://www.wipo.int/en/web/pct-system/news",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "li:has(> p.small)",
+        "title": "a[data-lfr-editable-id=\"element-text-news-title\"]",
+        "date": "p.small",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "patent"
+      ],
+      "require_date": true,
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "note": "Checked 26 Dec 2026: WIPO news page with dates; robots.txt allows it. (The newsletter archive itself is not allowed by robots.txt.)"
+    },
+    {
+      "id": "wipo-madrid",
+      "name": "WIPO Madrid System news",
+      "homepage": "https://www.wipo.int/en/web/madrid-system/news",
+      "url": "https://www.wipo.int/en/web/madrid-system/news",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "li:has(> p.small)",
+        "title": "a[data-lfr-editable-id=\"element-text-news-title\"]",
+        "date": "p.small",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "trademark"
+      ],
+      "require_date": true,
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "note": "Checked 26 Dec 2026: WIPO news page with dates; robots.txt allows it. (The newsletter archive itself is not allowed by robots.txt.)"
+    },
+    {
+      "id": "wipo-hague",
+      "name": "WIPO Hague System news",
+      "homepage": "https://www.wipo.int/en/web/hague-system/news",
+      "url": "https://www.wipo.int/en/web/hague-system/news",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "li:has(> p.small)",
+        "title": "a[data-lfr-editable-id=\"element-text-news-title\"]",
+        "date": "p.small",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "design"
+      ],
+      "require_date": true,
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "note": "Checked 26 Dec 2026: WIPO news page with dates; robots.txt allows it. (The newsletter archive itself is not allowed by robots.txt.)"
+    },
+    {
+      "id": "wipo-lisbon",
+      "name": "WIPO Lisbon System news",
+      "homepage": "https://www.wipo.int/en/web/lisbon-system/news",
+      "url": "https://www.wipo.int/en/web/lisbon-system/news",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "li:has(> p.small)",
+        "title": "a[data-lfr-editable-id=\"element-text-news-title\"]",
+        "date": "p.small",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "gi"
+      ],
+      "require_date": true,
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "note": "Checked 26 Dec 2026: WIPO news page with dates; robots.txt allows it. (The newsletter archive itself is not allowed by robots.txt.)"
+    },
+    {
+      "id": "prs-bills",
+      "name": "PRS India: bills in Parliament (IP-related)",
+      "homepage": "https://prsindia.org/billtrack",
+      "url": "https://prsindia.org/billtrack",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "h3.cate:has(> a[href^=\"/billtrack/\"])",
+        "title": "a"
+      },
+      "type": "law",
+      "right": [
+        "other"
+      ],
+      "only_ip": true,
+      "include": "jan vishwas|tribunals reforms|commercial courts|biological diversity|cinematograph|digital personal data|information technology \\(|information technology rules|drugs and cosmetics|competition \\(",
+      "exclude": "maritime|institutes? of information technology",
+      "first_seen": true,
+      "forum": "government",
+      "jurisdiction": "in",
+      "note": "Checked 26 Dec 2026: the list gives no publication dates, so new entries are dated by when we first see them. robots.txt allows it."
+    },
+    {
+      "id": "prs-consultations",
+      "name": "PRS India: drafts open for comment (IP-related)",
+      "homepage": "https://prsindia.org/announcements",
+      "url": "https://prsindia.org/announcements",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "tr[data-key]",
+        "title": "td:nth-child(1) a"
+      },
+      "type": "consultation",
+      "right": [
+        "other"
+      ],
+      "only_ip": true,
+      "include": "jan vishwas|tribunals reforms|commercial courts|biological diversity|cinematograph|digital personal data|information technology \\(|information technology rules|drugs and cosmetics|competition \\(",
+      "first_seen": true,
+      "forum": "government",
+      "jurisdiction": "in",
+      "note": "Checked 26 Dec 2026: the list gives no publication dates, so new entries are dated by when we first see them. robots.txt allows it."
+    },
+    {
+      "id": "prs-monthly",
+      "name": "PRS India: Monthly Policy Review",
+      "homepage": "https://prsindia.org/policy/monthly-policy-review",
+      "url": "https://prsindia.org/policy/monthly-policy-review",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": "h3:has(> a[href^=\"/policy/monthly-policy-review/\"])",
+        "title": "a",
+        "title_prefix": "Monthly Policy Review: "
+      },
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "first_seen": true,
+      "forum": "government",
+      "jurisdiction": "in",
+      "note": "Checked 26 Dec 2026: the list gives no publication dates, so new entries are dated by when we first see them. robots.txt allows it."
+    },
+    {
+      "id": "eu-press",
+      "name": "EU press releases (EUIPO and other IP items)",
+      "homepage": "https://european-union.europa.eu/news-and-events/press-releases_en",
+      "url": "https://european-union.europa.eu/news-and-events/press-releases_en",
+      "method": "page",
+      "detect_right": true,
+      "verify": true,
+      "page": {
+        "row": ".ecl-card__content-block",
+        "title": ".ecl-content-block__title a",
+        "date": ".ecl-content-block__primary-meta-item",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "only_ip": true,
+      "include": "euipo",
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "note": "Checked 26 Dec 2026: EUIPO's own site refuses automated visitors, so we read the EU's joint press release page and keep EUIPO and other IP items. robots.txt allows it."
     }
   ]
 }

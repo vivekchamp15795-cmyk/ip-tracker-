@@ -82,7 +82,9 @@ export function normaliseEntry(entry, source, fetchedAt) {
   const title = cleanTitle(entry.title);
   if (!title || !entry.link) return null;
   // Sources that publish on every subject (e.g. a High Court's notices) keep only the IP ones.
-  if (source.only_ip && !isAboutIP(title)) return null;
+  // "include" is a pattern for others worth keeping, checked against the headline and the link.
+  const included = Boolean(source.include) && new RegExp(source.include, 'iu').test(`${title} ${entry.link}`);
+  if (source.only_ip && !included && !isAboutIP(title)) return null;
 
   // Seasonal greetings and the like, listed per source as a pattern in "exclude".
   if (source.exclude && new RegExp(source.exclude, 'iu').test(title)) return null;
@@ -134,6 +136,7 @@ export function normaliseEntry(entry, source, fetchedAt) {
     jurisdiction: source.jurisdiction,
     type: source.type,
     ...(dateOnly ? { date_only: true } : {}),
+    ...(source.first_seen ? { first_seen: true } : {}),
     ...(source.lang ? { lang: source.lang } : {}),
   };
 }

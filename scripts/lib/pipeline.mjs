@@ -6,13 +6,14 @@ import { checkRobots } from './robots.mjs';
 import { parseFeed } from './rss.mjs';
 import { parsePage } from './page.mjs';
 import { normaliseEntry } from './normalise.mjs';
+import { pickFirstSeen } from './first-seen.mjs';
 import { dedupe } from './dedupe.mjs';
 import { BOT_TOKEN } from './fetch.mjs';
 
 export const KEEP_DAYS = 30;
 
 /** Collects one source. Always resolves (never throws): { items, error, skipped }. */
-async function collectSource(source, getText, fetchedAt) {
+async function collectSource(source, getText, fetchedAt, seenIds) {
   try {
     if (source.enabled === false) {
       return { items: [], skipped: 'Turned off in sources.json' + (source.note ? `: ${source.note}` : '') };
@@ -27,6 +28,11 @@ async function collectSource(source, getText, fetchedAt) {
     // A feed is read as RSS/Atom; a listing page with the CSS selectors from sources.json.
     // Both give the same simple entries: { title, link, published }.
     const entries = source.method === 'rss' ? await parseFeed(text) : parsePage(text, source.page, source.url);
+    if (source.first_seen) {
+      const { fresh, seen } = pickFirstSeen(entries, seenIds, source.url);
+      const items = fresh.map((e) => normaliseEntry({ ...e, published: null }, source, fetchedAt)).filter(Boolean);
+      return { items, entryCount: entries.length, seen };
+    }
     const items = entries.map((e) => normaliseEntry(e, source, fetchedAt)).filter(Boolean);
     return { items, entryCount: entries.length };
   } catch (err) {
@@ -41,14 +47,15 @@ async function collectSource(source, getText, fetchedAt) {
  * @param getText        async (url) => text; throws on failure
  * @param now            time of this run (ms), for tests
  * @param previousStatus status from the last run (data/status.json), to carry "failing since" forward
- * @returns { items, status, results }
+ * @param previousSeen   links already seen on undated lists (data/seen.json): { source id: [ids] }
+ * @returns { items, status, seen, results }
  */
-export async function runCollection({ sources, existingItems = [], getText, now = Date.now(), previousStatus = null }) {
+export async function runCollection({ sources, existingItems = [], getText, now = Date.now(), previousStatus = null, previousSeen = {} }) {
   const fetchedAt = new Date(now).toISOString();
   const cutoff = now - KEEP_DAYS * 86_400_000;
 
   // Sources run side by side; each one makes its own requests (robots.txt, then the feed).
-  const results = await Promise.all(sources.map((s) => collectSource(s, getText, fetchedAt)));
+  const results = await Promise.all(sources.map((s) => collectSource(s, getText, fetchedAt, previousSeen[s.id])));
 
   // Old items first so dedupe keeps them (and their original fetched_at).
   // Items from sources no longer in the registry are dropped.
@@ -84,5 +91,12 @@ export async function runCollection({ sources, existingItems = [], getText, now 
     }),
   };
 
-  return { items, status, results };
+  // A source that failed this time keeps its old memory.
+  const seen = {};
+  sources.forEach((s, idx) => {
+    const ids = results[idx].seen ?? previousSeen[s.id];
+    if (s.first_seen && ids) seen[s.id] = ids;
+  });
+
+  return { items, status, seen, results };
 }
