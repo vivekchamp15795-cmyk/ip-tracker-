@@ -1,4 +1,4 @@
-// Rules for the three kinds of hand-written content in src/content/.
+// Rules for the two kinds of hand-written content in src/content/.
 // Each Markdown file's frontmatter (the block between the --- lines at the top) is checked
 // against these rules when the site builds. If a required field is missing or wrong,
 // the build stops and names the file and the field, so a mistake never reaches the live site.
@@ -76,19 +76,4 @@ const tracking = defineCollection({
     .refine(aiNeedsReview, aiNeedsReviewMessage),
 });
 
-const analysis = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/analysis' }),
-  schema: z
-    .object({
-      title: z.string().min(5),
-      date: z.coerce.date(),
-      rights,
-      summary: z.string().min(20).max(200, 'Keep the summary to one line (200 characters at most)'),
-      judgment: reference('judgments').optional(),     // the judgment this note is about, if any
-      tracking: reference('tracking').optional(),
-      ...provenance,
-    })
-    .refine(aiNeedsReview, aiNeedsReviewMessage),
-});
-
-export const collections = { judgments, tracking, analysis };
+export const collections = { judgments, tracking };

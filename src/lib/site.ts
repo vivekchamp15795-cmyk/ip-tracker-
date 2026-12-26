@@ -6,7 +6,7 @@ export const SITE_TITLE = 'IP Unpacked: the updates from IP law';
 // Corrections email. Leave empty until you have one; the footer then shows a placeholder.
 export const CORRECTIONS_EMAIL = 'svivek0909@gmail.com';
 
-// Who writes the judgment summaries, tracking issues and analysis, shown in each page's provenance line.
+// Who writes the judgment summaries and tracking issues, shown in each page's provenance line.
 // Replace with your name if you want it shown, e.g. 'Your Name'.
 export const EDITOR = 'Vivek Singh';
 
@@ -29,7 +29,6 @@ export const mainNav: NavLink[] = [
   { label: 'Law changes', path: 'legislation/' },
   { label: 'Global', path: 'global/' },
   { label: 'Tracking', path: 'tracking/' },
-  { label: 'Analysis', path: 'analysis/' },
 ];
 
 export const footerNav: NavLink[] = [

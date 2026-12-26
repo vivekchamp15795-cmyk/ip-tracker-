@@ -2,8 +2,9 @@
 
 ## Goal
 A fast, static website that collects new intellectual property law developments
-(India first, then global) every 30 minutes and shows them at four speeds:
-Live (1 min), Judgments to read (10 min), Analysis (20 min), Tracking (months).
+(India first, then global) every 30 minutes and shows them at three speeds:
+Live (1 min), Judgments to read (10 min), Tracking (months).
+(The Analysis section was removed: owner's decision, 26 Dec 2026.)
 Owner: an Indian lawyer and a beginner coder. Explain what you change in plain words.
 
 ## Stack
@@ -11,7 +12,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 - Collector: Node.js scripts in /scripts using rss-parser (feeds) and cheerio (HTML pages).
 - Data: JSON in /data (items.json = last 30 days; status.json = per-source health;
   seen.json = links already seen on lists that give no dates).
-- Hand-written content: Astro content collections in src/content (judgments, tracking, analysis).
+- Hand-written content: Astro content collections in src/content (judgments, tracking).
 - Search: Pagefind, run after the build.
 - Automation: GitHub Actions cron every 30 minutes -> collect -> build -> deploy to GitHub Pages.
 - Package manager: npm. Node: current LTS.
@@ -26,7 +27,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /src/components/             one .astro file per component
 /src/layouts/                Base.astro
 /src/pages/                  routes
-/src/content/                judgments/, tracking/, analysis/ (Markdown + frontmatter); case-summaries.json (short approved summaries)
+/src/content/                judgments/, tracking/ (Markdown + frontmatter); case-summaries.json (short approved summaries)
 /public/fonts/               self-hosted woff2 files and their licences
 /.github/workflows/          collect-and-deploy.yml
 /tests/                      node:test unit tests for scripts

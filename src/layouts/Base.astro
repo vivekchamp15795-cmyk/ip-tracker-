@@ -13,7 +13,7 @@ interface Props {
   title?: string;        // page-specific title, e.g. "Live wire"
   description?: string;  // one or two sentences for search results and link previews
   noindex?: boolean;     // true for internal pages search engines shouldn't list (e.g. /styleguide/, 404)
-  /** "article" for a judgment summary or analysis note; dates appear in link previews. */
+  /** "article" for a judgment summary; dates appear in link previews. */
   article?: { published: Date; modified?: Date; tags?: string[] };
   /** Structured data (JSON-LD) describing the page for search engines. */
   jsonLd?: Record<string, unknown>;

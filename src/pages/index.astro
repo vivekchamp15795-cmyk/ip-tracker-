@@ -1,7 +1,7 @@
 ---
-// Home page: today at four speeds.
+// Home page: today at three speeds.
 // Top: the newest item from India and the next three (LeadStory).
-// Main column: Live block, Judgments to read. Sidebar: the four speeds, Tracking moved this week, Subscribe.
+// Main column: Live block, Judgments to read. Sidebar: the three speeds, Tracking moved this week, Subscribe.
 // (The status strip with "Last checked" is part of every page, from Base.astro.)
 import Base from '../layouts/Base.astro';
 import SpeedIndex from '../components/SpeedIndex.astro';
@@ -10,7 +10,7 @@ import LiveBlock from '../components/LiveBlock.astro';
 import RecentJudgment from '../components/RecentJudgment.astro';
 import { getItems, getRecentItems, isIndia } from '../lib/items';
 import { getRecentJudgments } from '../lib/found';
-import { getAnalysis, getTrackingMoved } from '../lib/editorial';
+import { getTrackingMoved } from '../lib/editorial';
 import { formatDateIST } from '../lib/time';
 import { SITE_TITLE, url } from '../lib/site';
 import { websiteLd } from '../lib/structured-data';
@@ -21,7 +21,6 @@ const top = allItems.filter(isIndia).slice(0, 4);
 const rest = allItems.filter((i) => !top.includes(i));
 const live = getRecentItems(72);
 const judgments = await getRecentJudgments();
-const analysis = await getAnalysis();
 const tracking = await getTrackingMoved();
 
 const speedRows = [
@@ -33,11 +32,6 @@ const speedRows = [
     speed: '10 min', label: 'Judgments to read', path: 'judgments/', count: judgments.length,
     newest: judgments[0] && { title: judgments[0].parties, href: judgments[0].summary?.href ?? judgments[0].links[0].url },
     emptyText: 'New judgments will appear here.',
-  },
-  {
-    speed: '20 min', label: 'Analysis', path: 'analysis/', count: analysis.length,
-    newest: analysis[0] && { title: analysis[0].title, href: analysis[0].href },
-    emptyText: 'Case notes start soon.',
   },
   {
     speed: 'Months', label: 'Tracking', path: 'tracking/', count: tracking.length,

@@ -1,4 +1,4 @@
-# Adding judgments, tracking issues and analysis
+# Adding judgments and tracking issues
 
 Everything you write for the site lives here, one Markdown file per entry:
 
@@ -6,7 +6,6 @@ Everything you write for the site lives here, one Markdown file per entry:
 |---|---|---|
 | `judgments/` | one significant judgment | `/judgments/<file-name>/` |
 | `tracking/` | one long-running issue | `/tracking/<file-name>/` |
-| `analysis/` | one case note or explainer | `/analysis/<file-name>/` |
 
 Each folder has an example file full of `[PLACEHOLDER]` text. Delete the examples once you have
 real entries of your own.
@@ -16,7 +15,7 @@ real entries of your own.
 1. **Copy the example** in the right folder and rename the copy. The file name becomes the page
    address, so use lower case and hyphens, no spaces:
    - judgments: `<court>-<year>-<short-party-names>.md`, e.g. `hc-delhi-2026-acme-v-zenith.md`
-   - tracking and analysis: a few words, e.g. `bombay-hc-ip-division-rules.md`
+   - tracking: a few words, e.g. `bombay-hc-ip-division-rules.md`
 2. **Fill in the top block** (between the two `---` lines). Keep the field names exactly as they
    are; change only what comes after the colon. Put text containing a colon in "double quotes".
    Dates are written `2026-12-20`.
@@ -56,17 +55,6 @@ issue it belongs to).
 `entries`. Each entry has a `date`, a `text` and a `url` to its source. It can also have a
 `deadline`, which is shown in orange on that issue's timeline. Under the top block, write "the story so far" as a short paragraph. To update an issue,
 add a new entry and change `status` if needed.
-
-**Analysis**: `title`, `date`, `rights`, `summary` (one line, 200 characters at most),
-`judgment` and `tracking` (optional file names, as above). Under the top block, write the note
-using these four headings exactly. The build stops if one is missing:
-
-```
-## Facts
-## Held
-## Why it matters
-## What would change it
-```
 
 ## Where the rules live
 

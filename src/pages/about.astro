@@ -26,10 +26,10 @@ const mail = `mailto:${CORRECTIONS_EMAIL}`;
 
     <h2 id="method">How it works</h2>
     <p>Every 30 minutes, a small program visits each source once. It reads the site's RSS feed or, for sites without one, its list of notices. From each new entry it keeps only the headline, the link and the date; it never copies the article itself. Each entry is tagged by right, forum, jurisdiction and type, and all times are shown in Indian Standard Time.</p>
-    <p>Judgment summaries, analysis notes and tracked issues are written by {EDITOR}. Each judgment summary links to a copy of the judgment: the official one where we have it, or the open dataset copy, marked as such.</p>
+    <p>Judgment summaries and tracked issues are written by {EDITOR}. Each judgment summary links to a copy of the judgment: the official one where we have it, or the open dataset copy, marked as such.</p>
 
     <h2 id="ai">How AI is used</h2>
-    <p>Some judgment summaries and analysis notes may be drafted with the help of an AI tool. Any such piece is checked and edited by {EDITOR} before it is published, and is marked <strong>“AI-assisted”</strong> with the date it was reviewed. Collected headlines are shown as their publishers wrote them.</p>
+    <p>Some judgment summaries may be drafted with the help of an AI tool. Any such piece is checked and edited by {EDITOR} before it is published, and is marked <strong>“AI-assisted”</strong> with the date it was reviewed. Collected headlines are shown as their publishers wrote them.</p>
 
     <h2 id="bot">For website owners</h2>
     <p>Our collector identifies itself as <code>IPUnpackedBot/1.0</code>. It reads your robots.txt first and respects it, fetches each source at most once every 30 minutes, and never goes behind a login or paywall. If you would like us to stop checking your site, write to <a href={mail}>{CORRECTIONS_EMAIL}</a>.</p>

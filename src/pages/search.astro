@@ -1,5 +1,5 @@
 ---
-// Search: finds judgments, tracking issues, analysis notes and Live wire headlines.
+// Search: finds judgments, tracking issues and Live wire headlines.
 // The search index is built by Pagefind after the site is built (npm run build), and runs
 // entirely in the reader's browser: nothing they type is sent anywhere.
 import Base from '../layouts/Base.astro';
@@ -10,21 +10,20 @@ const sections = [
   { value: '', label: 'Everything' },
   { value: 'Judgments', label: 'Judgments' },
   { value: 'Tracking', label: 'Tracking' },
-  { value: 'Analysis', label: 'Analysis' },
   { value: 'Live wire', label: 'Live wire' },
 ];
 ---
-<Base title="Search" description="Search judgments, tracking issues, analysis and the Live wire.">
+<Base title="Search" description="Search judgments, tracking issues and the Live wire.">
   <div class="search-page" data-search data-pagefind-src={url('pagefind/pagefind.js')} data-base={url('')}>
     <header class="page-head">
       <h1>Search</h1>
-      <p class="lead">Search our judgment summaries, tracking issues, analysis and the last 72 hours of the Live wire.</p>
+      <p class="lead">Search our judgment summaries, tracking issues and the last 72 hours of the Live wire.</p>
     </header>
 
     <noscript>
       <p class="notice">Search needs JavaScript, which is switched off in your browser. You can still browse
-        <a href={url('judgments/')}>Judgments</a>, <a href={url('tracking/')}>Tracking</a>,
-        <a href={url('analysis/')}>Analysis</a> and the <a href={url('live/')}>Live wire</a>.</p>
+        <a href={url('judgments/')}>Judgments</a>, <a href={url('tracking/')}>Tracking</a>
+        and the <a href={url('live/')}>Live wire</a>.</p>
     </noscript>
 
     <form class="search-form" role="search" data-search-form>

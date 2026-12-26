@@ -1,12 +1,12 @@
 // Structured data (JSON-LD): a short, machine-readable description of a page that search engines
 // read to understand it (schema.org vocabulary). We only include facts we actually hold.
 //
-// Judgment and analysis pages are typed "Article": each is our own write-up about a judgment.
+// Judgment pages are typed "Article": each is our own write-up about a judgment.
 // (schema.org has no "LegalDocument" type, and the judgment itself lives on the court's website,
 // which the article points to under "about".)
 import { SITE_NAME, SITE_TITLE, SHARE_IMAGE, absoluteUrl, clip } from './site';
 import { RIGHTS, type Right } from './taxonomy';
-import { COURT_NAMES, judgmentHref, noteHref, type Judgment, type Note } from './content';
+import { COURT_NAMES, judgmentHref, type Judgment } from './content';
 import { url } from './site';
 
 const CONTEXT = 'https://schema.org';
@@ -78,21 +78,5 @@ export function judgmentLd(j: Judgment) {
       keywords: [...d.rights.map((r) => RIGHTS[r as Right]), ...d.statutes],
     }),
     about: judgmentAbout(j),
-  };
-}
-
-/** An analysis note; if it's about one of our judgments, that judgment's official copy is named too. */
-export function noteLd(n: Note, judgment?: Judgment) {
-  const d = n.data;
-  return {
-    ...articleBase({
-      headline: d.title,
-      description: d.summary,
-      href: noteHref(n.id),
-      published: d.date,
-      modified: d.updated_on,
-      keywords: d.rights.map((r) => RIGHTS[r as Right]),
-    }),
-    ...(judgment ? { about: judgmentAbout(judgment) } : {}),
   };
 }

@@ -1,9 +1,9 @@
 // Decides what goes into the RSS feeds: collected headlines (with our one-line summary, if any)
-// plus our own judgment summaries, analysis notes and tracking updates, each tagged with
+// plus our own judgment summaries and tracking updates, each tagged with
 // right, forum and jurisdiction so the per-topic feeds can pick them out.
 import { buildRss, rfc822 } from './feed-xml.mjs';
 import { getItems, sourceName } from './items';
-import { getJudgments, getNotes, getIssues, judgmentHref, noteHref, issueHref, lastMoved, entriesNewestFirst, COURT_NAMES } from './content';
+import { getJudgments, getIssues, judgmentHref, issueHref, lastMoved, entriesNewestFirst, COURT_NAMES } from './content';
 import { getStatus } from './status';
 import { SITE_NAME, url } from './site';
 import { RIGHTS, FORUMS, JURISDICTIONS, TYPES, type Right, type Forum, type Jurisdiction } from './taxonomy';
@@ -58,18 +58,6 @@ export async function getFeedEntries(): Promise<FeedEntry[]> {
     });
   }
 
-  for (const n of await getNotes()) {
-    entries.push({
-      title: `Analysis: ${n.data.title}`,
-      link: absolute(noteHref(n.id).replace(url(''), '')),
-      guid: `analysis-${n.id}`,
-      pubDate: n.data.date.toISOString(),
-      description: n.data.summary,
-      categories: [...n.data.rights.map((r) => RIGHTS[r as Right]), 'Analysis'],
-      rights: n.data.rights, jurisdiction: 'in',
-    });
-  }
-
   // A tracking issue reappears in feeds each time it gets a new entry (the guid includes the date).
   for (const t of await getIssues()) {
     const moved = lastMoved(t);
@@ -92,7 +80,7 @@ export interface FeedDef { path: string; title: string; description: string; fil
 export const allFeed: FeedDef = {
   path: 'feeds/all.xml',
   title: `${SITE_NAME}: everything`,
-  description: 'Every new IP law item, judgment summary, analysis note and tracking update.',
+  description: 'Every new IP law item, judgment summary and tracking update.',
   filter: () => true,
 };
 export const rightFeeds: FeedDef[] = (Object.keys(RIGHTS) as Right[]).map((r) => ({
