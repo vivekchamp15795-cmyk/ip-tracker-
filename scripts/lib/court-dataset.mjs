@@ -1,12 +1,15 @@
 // Reads the open "Indian High Court Judgments" dataset (Dattam Labs, licence CC-BY-4.0), which
 // publishes the eCourts details of every High Court judgment once a day. We only download its
 // published files; we never visit the eCourts portal itself.
-// One request per run: first the dataset's file list (once a day), then one court's file per run.
+// One request per run: the dataset's file list (once a day), then one court's file per run, then one
+// new order per run. An order is listed only after we have opened it and seen that it isn't just a
+// withdrawal, a settlement or a case nobody pursued.
 import { gunzipSync } from 'node:zlib';
 import * as cheerio from 'cheerio';
 import { checkRobots } from './robots.mjs';
 import { BOT_TOKEN } from './fetch.mjs';
 import { readableName, partyKey } from './judgment-parse.mjs';
+import { toRecord, sameJudgment } from './judgment-store.mjs';
 
 const BASE = 'https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/';
 /** The benches we read: the four High Courts whose IP cases have their own case numbers. */
@@ -25,6 +28,20 @@ const IP_TYPE = /IPD|^IP-?COM\b|\((PT|TM|CR)\)/i;
 const IP_OFFICE = /\bController\b.{0,20}\b(Patents|Designs)\b|\bRegistrar\b.{0,8}\b(Trade ?-?Marks?|Copyrights?|Protection of Plant Varieties)\b/i;
 // Endings that aren't a ruling worth reading.
 const NO_RULING = /withdrawn|prosecution|default|transfer|not pressed|infructuous|registry|deregistered|condoned|closed|settled|compromise/i;
+
+// How a court's order says that it decided nothing: checked in the order's own text.
+const ENDED = [
+  /\b(dismissed|disposed of|closed) as (having (been|become) )?(withdrawn|not pressed|infructuous|settled)\b/i,
+  /\bdismissed (for|in) (want of|non-?|default)\s*-?\s*(prosecution|appearance)?/i,
+  /\b(disposed of|decreed)\b[^.]{0,80}\b(in terms of|on the basis of) the (said )?(terms of settlement|settlement agreement|consent terms)/i,
+  /\border on the basis of the consent terms\b/i,
+  /\bis restored to its original file\b/i,
+];
+/** True when a SHORT order only ends or restores a case. Long judgments may quote such words about other cases. */
+export function decidesNothing(text) {
+  const t = text.replace(/\s+/g, ' ');
+  return t.split(' ').length < 900 && ENDED.some((re) => re.test(t));
+}
 
 /** Rights that follow from the case type or the office being sued. Empty when neither says which. */
 function rightsOf(type, parties) {
@@ -129,6 +146,8 @@ const datesFit = (k, j) => {
   return gap >= 0 && gap <= 21;
 };
 
+const fileOf = (f) => f.link.url.split('/').pop();
+
 /** File list (XML) → { folder: newest file } for the benches we read. */
 export function newestFiles(xml) {
   const $ = cheerio.load(xml, { xmlMode: true });
@@ -141,12 +160,16 @@ export function newestFiles(xml) {
 }
 
 /** One step: open a waiting court file, or read the file list if today's hasn't been read yet. */
-export async function datasetStep(source, state, { getText, getBytes, now, known }) {
+export async function datasetStep(source, state, { getText, getBytes, getPdfText, now, known }) {
   const waiting = state.waiting ?? [];
   const read = state.read ?? {};
+  const check = state.check ?? [];     // new orders still to be opened
+  // Orders opened and left out. Remembered only as long as the dataset can offer them to us again.
+  const oldest = new Date(now - (LOOK_BACK_DAYS + 5) * DAY).toISOString().slice(0, 10);
+  const skip = (state.skip ?? []).filter((f) => (/_(\d{4}-\d\d-\d\d)\.pdf$/.exec(f)?.[1] ?? '') >= oldest);
   // The dataset is refreshed between about 2 pm and 4:30 pm in India, so our "day" starts at 5 pm IST.
   const day = new Date(now - 11.5 * 3_600_000).toISOString().slice(0, 10);
-  if (!waiting.length && state.listed === day) return { found: [], count: state.count ?? 0, state };
+  if (!waiting.length && state.listed === day && !check.length) return { found: [], count: state.count ?? 0, state };
 
   const robots = await checkRobots(BASE, BOT_TOKEN, getText);
   if (!robots.allowed) throw new Error(robots.reason);
@@ -156,10 +179,23 @@ export async function datasetStep(source, state, { getText, getBytes, now, known
     const folder = next.key.split('/').slice(2, 5).join('/');
     try {
       const { found, count } = judgmentsInArchive(await getBytes(BASE + next.key), folder, { now, known });
-      return { found, count, state: { ...state, waiting: others, read: { ...read, [folder]: next.key }, count } };
+      const listed = (f) => known.some((k) => sameJudgment(k, toRecord(f, source.id, '')));
+      const seen = new Set([...skip, ...check.map((f) => fileOf(f))]);
+      const isNew = found.filter((f) => !listed(f) && !seen.has(fileOf(f)));
+      return { found: found.filter(listed), count, state: { ...state, waiting: others, read: { ...read, [folder]: next.key }, check: [...isNew, ...check], skip, count } };
     } catch (err) {
       const tries = (next.tries ?? 0) + 1;
       return { found: [], count: 0, state: { ...state, waiting: tries < 3 ? [...others, { ...next, tries }] : others }, error: `Could not read ${folder}: ${err.message}` };
+    }
+  }
+  if (state.listed === day) {
+    const [{ tries = 0, ...next }, ...others] = check;
+    try {
+      const nothing = decidesNothing(await getPdfText(next.link.url));
+      return { found: nothing ? [] : [next], count: state.count ?? 0, state: { ...state, check: others, skip: nothing ? [...skip, fileOf(next)] : skip } };
+    } catch (err) {
+      // Try again later. After three failures drop it: the next daily file will offer it again.
+      return { found: [], count: state.count ?? 0, state: { ...state, check: tries < 2 ? [...others, { ...next, tries: tries + 1 }] : others, skip }, error: `Could not read an order (${next.case_no || next.parties}): ${err.message}` };
     }
   }
   // In January, last year's folder still receives late December decisions: read the two in turn.

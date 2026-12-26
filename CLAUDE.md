@@ -59,6 +59,7 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
   Our own summaries always need the official copy. Never copy law-report headnotes.
 - The judgment finder publishes only facts the source gives (parties, court, date, case number, judge, right).
   Credit Dattam Labs (CC BY 4.0) wherever its data is shown; never visit the eCourts portal (it has a CAPTCHA).
+  Dataset orders that decide nothing (withdrawn, settled, not pursued) are left out: the finder opens each one first.
   No automatic summaries. data/judgments.json is permanent: never drop entries by age.
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.

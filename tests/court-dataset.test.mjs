@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
-import { benchName, judgmentsInArchive, newestFiles, datasetStep } from '../scripts/lib/court-dataset.mjs';
+import { benchName, judgmentsInArchive, newestFiles, datasetStep, decidesNothing } from '../scripts/lib/court-dataset.mjs';
 import { toRecord, addJudgments } from '../scripts/lib/judgment-store.mjs';
 
 const NOW = Date.parse('2026-12-26T12:00:00Z');
@@ -73,4 +73,27 @@ test('one request per run: the list once a day, then one court at a time', async
   assert.deepEqual(counts, [1, 1, 1, 0, 0]);
   ({ state } = await datasetStep({}, state, { ...deps, now: NOW + 86_400_000 }));
   assert.deepEqual(state.waiting, [], 'files already read are not downloaded again');
+});
+
+test('an order that decides nothing is recognised, a ruling is not', () => {
+  for (const t of ['The appeal is dismissed as withdrawn.', 'Petition stands dismissed for want of prosecution.', 'dismissed as having become\ninfructuous', 'The present Appeal is disposed of in terms of the Settlement Agreement.', 'the Writ Petition 1 (906).doc is restored to its original file']) assert.ok(decidesNothing(t), t);
+  for (const t of ['The appeal is allowed and the matter remitted.', 'The petition fails and is hereby dismissed.', `${'word '.repeat(1000)} an earlier suit was dismissed as withdrawn`]) assert.ok(!decidesNothing(t), t);
+});
+
+test('new orders are opened one per run; empty ones are left out and not opened again', async () => {
+  const xml = `<R><Contents><Key>metadata/tar/${FOLDER}/part-20261226T100000Z.tar.gz</Key></Contents></R>`;
+  const gz = archive([file(1, '2026-12-15', 'CMA(TM)/1/2026 of ACME Vs NOVA'), file(2, '2026-12-16', 'CMA(TM)/2/2026 of ORION Vs ZEN'), file(3, '2026-12-17', 'CMA(TM)/3/2026 of BADGER Vs FILE')]);
+  let opened = [];
+  const deps = { now: NOW, known: [], getBytes: async () => gz, getText: async (u) => { if (u.endsWith('robots.txt')) throw Object.assign(new Error('404'), { status: 404 }); return xml; },
+    getPdfText: async (u) => { opened.push(u); if (u.includes('X3_')) throw new Error('broken'); return u.includes('X2_') ? 'dismissed as withdrawn' : 'The appeal is allowed.'; } };
+  let state = {}; const got = []; let r;
+  for (let i = 0; i < 9; i++) { const before = opened.length; r = await datasetStep({ id: 'ds' }, state, deps); state = r.state; got.push(...r.found); assert.ok(opened.length - before <= 1); }
+  assert.deepEqual(got.map((g) => g.parties), ['Acme v. Nova']);
+  assert.deepEqual(state.skip, ['X2_1_2026-12-16.pdf']);
+  assert.equal(opened.length, 5, 'the broken file is tried three times');
+  opened = [];
+  state = { ...state, read: {}, listed: null };
+  const known = got.map((g) => toRecord(g, 'ds', 'T'));
+  for (let i = 0; i < 2; i++) ({ state } = await datasetStep({ id: 'ds' }, state, { ...deps, known }));
+  assert.deepEqual(state.check.map((c) => c.parties), ['Badger v. File'], 'known and skipped orders are not queued again');
 });
