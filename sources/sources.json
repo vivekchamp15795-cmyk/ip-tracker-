@@ -898,6 +898,153 @@
       "note": "Checked 26 Dec 2026: WIPO news page with dates; robots.txt allows it. (The newsletter archive itself is not allowed by robots.txt.)"
     },
     {
+      "id": "gazette-dpiit",
+      "name": "Gazette of India: DPIIT notifications (via Gazette Tracker)",
+      "homepage": "https://gazettetracker.com/",
+      "url": "https://gazettetracker.com/?department=DEPARTMENT+FOR+PROMOTION+OF+INDUSTRY+AND+INTERNAL+TRADE",
+      "method": "page",
+      "page": {
+        "row": ".feed-card",
+        "title": "a.feed-subject",
+        "hint": ".feed-purpose",
+        "date": ".feed-share-btn",
+        "date_attr": "data-date",
+        "date_format": "words"
+      },
+      "type": "law",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ip": true,
+      "include": "jan vishwas|semiconductor",
+      "exclude": "appointment|engagement|recruitment",
+      "require_date": true,
+      "forum": "government",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: an independent site that lists the official Gazette, used because the DPIIT and PIB sites refuse automated visitors. robots.txt allows it."
+    },
+    {
+      "id": "ppvfra-gazette",
+      "name": "Plant Varieties Authority: Gazette notifications",
+      "homepage": "https://plantauthority.gov.in/gazette",
+      "url": "https://plantauthority.gov.in/gazette",
+      "type": "notice",
+      "method": "page",
+      "page": {
+        "row": "table.views-table tbody tr",
+        "title": "td a",
+        "date": "td:last-child",
+        "date_format": "DD-MM-YYYY"
+      },
+      "right": [
+        "plant-varieties"
+      ],
+      "forum": "government",
+      "jurisdiction": "in",
+      "verify": true,
+      "require_date": true,
+      "note": "Checked 26 Dec 2026: public list on the Authority’s official site; it has no readable robots.txt."
+    },
+    {
+      "id": "ppvfra-notices",
+      "name": "Plant Varieties Authority: public notices",
+      "homepage": "https://plantauthority.gov.in/public-notice",
+      "url": "https://plantauthority.gov.in/public-notice",
+      "type": "notice",
+      "method": "page",
+      "page": {
+        "row": "table.views-table tbody tr",
+        "title": "td a",
+        "date": "td:last-child",
+        "date_format": "DD-MM-YYYY"
+      },
+      "right": [
+        "plant-varieties"
+      ],
+      "forum": "government",
+      "jurisdiction": "in",
+      "verify": true,
+      "require_date": true,
+      "note": "Checked 26 Dec 2026: public list on the Authority’s official site; it has no readable robots.txt."
+    },
+    {
+      "id": "ppvfra-news",
+      "name": "Plant Varieties Authority: news and consultations",
+      "homepage": "https://plantauthority.gov.in/news",
+      "url": "https://plantauthority.gov.in/news",
+      "type": "notice",
+      "first_seen": true,
+      "exclude": "workshop|participation|applications? (for|invit)|invites applications|post of|celebrat|programme|exhibition|mela|हिंदी|training|tender",
+      "method": "page",
+      "page": {
+        "row": "table.views-table tbody tr",
+        "title": "td a"
+      },
+      "right": [
+        "plant-varieties"
+      ],
+      "forum": "government",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public list on the Authority’s official site; it has no readable robots.txt."
+    },
+    {
+      "id": "scc-ip",
+      "name": "SCC Times: intellectual property",
+      "homepage": "https://www.scconline.com/blog/post/tag/intellectual-property/",
+      "url": "https://www.scconline.com/blog/post/tag/intellectual-property/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ip": true,
+      "exclude": "call for papers|advises|represents|moot|internship|webinar|conference|competition|cases reported",
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public tag feed; headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "scc-legislation",
+      "name": "SCC Times: legislation updates (IP-related)",
+      "homepage": "https://www.scconline.com/blog/post/category/legislationupdates/",
+      "url": "https://www.scconline.com/blog/post/category/legislationupdates/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ip": true,
+      "include": "jan vishwas|DPIIT",
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed that reports government notifications and PIB releases; headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "taxguru-notifications",
+      "name": "Taxguru: government notifications (IP-related)",
+      "homepage": "https://taxguru.in/type/notifications/",
+      "url": "https://taxguru.in/type/notifications/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ip": true,
+      "include": "jan vishwas|DPIIT",
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed that reports government notifications; headline and link only. robots.txt allows it."
+    },
+    {
       "id": "prs-bills",
       "name": "PRS India: bills in Parliament (IP-related)",
       "homepage": "https://prsindia.org/billtrack",

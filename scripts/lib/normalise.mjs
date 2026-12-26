@@ -2,7 +2,7 @@
 // id, title, url, source_id, published_at, fetched_at, right[], forum, jurisdiction, type.
 // No summary: feeds' own text is never stored. Summaries are written by us, later.
 import { createHash } from 'node:crypto';
-import { typeFor } from './law-type.mjs';
+import { isDraft, typeFor } from './law-type.mjs';
 
 /** Query parameters that only track clicks; removing them makes the same page compare equal. */
 const TRACKING_PARAM = /^(utm_[a-z]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|_ga|igshid)$/i;
@@ -138,7 +138,7 @@ export function normaliseEntry(entry, source, fetchedAt) {
     right: detected.length ? detected : [...source.right],
     forum: source.forum,
     jurisdiction: source.jurisdiction,
-    type: entry.type ?? typeFor(title, url, source),
+    type: entry.type ?? (isDraft(title, entry.hint) ? 'consultation' : typeFor(title, url, source)),
     ...(dateOnly ? { date_only: true } : {}),
     ...(source.dates_are_updates ? { updated: true } : {}),
     ...(source.first_seen ? { first_seen: true } : {}),

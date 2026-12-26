@@ -38,3 +38,12 @@ export function typeFor(title, url, source) {
   if (LAW.some((re) => re.test(title))) return 'law';
   return source.type;
 }
+
+// Gazette headlines often leave out the word "draft" ("Trademark amendment rules 2025" was only a proposal),
+// so the list's own description decides. It must say that a draft is being published, not merely that one came before.
+const DRAFT = /\bpublish(es|ing)? draft\b|^draft\b|\bpublication of draft\b|\binvit(es|ing) (public )?(objections|comments|suggestions)\b/i;
+
+/** True if the description (or, without one, the headline) says this is a draft open to change. */
+export function isDraft(title, hint) {
+  return hint !== undefined && (DRAFT.test(hint) || DRAFT.test(title));
+}

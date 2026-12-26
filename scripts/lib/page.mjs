@@ -13,6 +13,7 @@
 //   "title_next_if": a pattern; when the headline is only a section label matching it ("Press release"),
 //                    the text right after the row is the real headline. Skipped if it's a long paragraph.
 //   "title_prefix": words put before a headline that means little alone ("Monthly Policy Review: ")
+//   "hint": selector for a description used only to tell drafts from final rules; it is never stored or shown
 //   Other date formats: "YYYY-MM-DD" (also / and .), and "words" ("10 Dec 2026", "December 24, 2026")
 // Like rss.mjs, nothing else from the page is kept.
 import * as cheerio from 'cheerio';
@@ -57,7 +58,8 @@ export function parsePage(html, config, pageUrl) {
     }
     const dateText = config.date ? read(pick($row, config.date), config.date_attr).trim() : '';
     const parsed = parseDate(dateText, config.date_format);
-    entries.push({ title, link, published: parsed?.iso ?? null, dateOnly: parsed?.dateOnly ?? false });
+    const hint = config.hint ? pick($row, config.hint).text().replace(/\s+/g, ' ').trim() : '';
+    entries.push({ title, link, published: parsed?.iso ?? null, dateOnly: parsed?.dateOnly ?? false, ...(hint ? { hint } : {}) });
   });
 
   if (entries.length === 0) {

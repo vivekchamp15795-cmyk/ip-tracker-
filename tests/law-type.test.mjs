@@ -69,3 +69,14 @@ test('Federal Register: final rules are law, proposed rules are consultations, d
   assert.deepEqual(parseFederalRegister('{"count":0}'), []);
   assert.throws(() => parseFederalRegister('<html>'), /readable data/);
 });
+
+test('a Gazette draft is a consultation even when its headline does not say "draft"', async () => {
+  const card = (title, purpose) => `<div class="card"><a href="/g/${title.length}">${title}</a><p>${purpose}</p><i>07 Nov 2026</i></div>`;
+  const html = card('Trademark amendment rules 2025', 'This notification publishes draft rules to further amend the Trade Marks Rules, 2017.')
+    + card('Trade Marks Holding Inquiry and Appeal Rules 2024', 'Notification finalizing the Rules, following the draft published as G.S.R. 35(E).');
+  const source = { ...office, method: 'page', type: 'law', page: { row: '.card', title: 'a', hint: 'p', date: 'i', date_format: 'words' } };
+  const { items } = await runCollection({ sources: [source], getText: async (u) => (u.endsWith('robots.txt') ? '' : html), now: Date.parse('2026-12-20T09:00:00Z') });
+  const types = Object.fromEntries(items.map((i) => [i.title, i.type]));
+  assert.deepEqual(types, { 'Trademark amendment rules 2025': 'consultation', 'Trade Marks Holding Inquiry and Appeal Rules 2024': 'law' });
+  assert.ok(items.every((i) => !('hint' in i) && !('summary' in i))); // the site's description is never kept
+});
