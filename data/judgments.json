@@ -1810,15 +1810,7 @@
   ],
   "state": {
     "delhi-hc-judgments": {
-      "waiting": [
-        {
-          "file": "78026112026RFAC7812026_161747.pdf",
-          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78026112026RFAC7812026_161747.pdf",
-          "case_no": "RFA(COMM) 781/2026",
-          "decided_on": "2026-11-26",
-          "parties": "Sartaj Hotels Apartments and Villas Pvt. Ltd v. Indospirit Marketing Pvt. Ltd"
-        }
-      ],
+      "waiting": [],
       "checked": [
         "JIS21122026SC3272026_205131.pdf",
         "77921122026RFAC3892025_170952.pdf",
@@ -1837,9 +1829,10 @@
         "75930112026FAOC1132024_171133.pdf",
         "59626112026SC6702024_142306.pdf",
         "78027112026FAC3232026_154921.pdf",
-        "78026112026RFAC1392026_182325.pdf"
+        "78026112026RFAC1392026_182325.pdf",
+        "78026112026RFAC7812026_161747.pdf"
       ],
-      "last": "list"
+      "last": "judgment"
     },
     "spicyip": {},
     "bar-bulletin": {},
