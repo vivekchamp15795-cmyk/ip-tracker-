@@ -21,7 +21,7 @@ why_it_matters: >-
   [PLACEHOLDER] One or two lines on who this affects, for example brand owners in pharma,
   and what they should now do differently.
 status: decided
-tracking: example-placeholder-issue
+# tracking: file-name-of-a-tracking-issue   (optional link to a tracking issue)
 added_on: 2026-12-20
 draft: true # example: kept off the live site. Delete this file once you have real entries.
 ai_assisted: false
