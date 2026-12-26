@@ -26,6 +26,29 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "bfae1e74bc502f6d",
+      "parties": "Dsm Ip Assets B V Through Constituted… v. Assistant Controller Of Patents And…",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-22",
+      "reported_on": null,
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/128240773/"
+        }
+      ],
+      "found_by": [
+        "indiankanoon"
+      ],
+      "found_at": "2026-12-26T08:06:34.987Z"
+    },
+    {
       "id": "b0e55d8f9731ff3b",
       "parties": "Zee Entertainment Enterprises v. K. Sivaneswaran",
       "court": "Madras High Court",
@@ -2157,13 +2180,6 @@
     "delhi-hc-judgments": {
       "waiting": [
         {
-          "file": "78026112026RFAC1392026_182325.pdf",
-          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78026112026RFAC1392026_182325.pdf",
-          "case_no": "RFA(COMM) 139/2026",
-          "decided_on": "2026-11-26",
-          "parties": "UMA Shankar Bhatt-Proprietor SAM Logistics v. Three Aces Global Logistics Private Limited"
-        },
-        {
           "file": "78026112026RFAC7812026_161747.pdf",
           "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78026112026RFAC7812026_161747.pdf",
           "case_no": "RFA(COMM) 781/2026",
@@ -2188,9 +2204,10 @@
         "PMS01122026RFAC2532026_170728.pdf",
         "75930112026FAOC1132024_171133.pdf",
         "59626112026SC6702024_142306.pdf",
-        "78027112026FAC3232026_154921.pdf"
+        "78027112026FAC3232026_154921.pdf",
+        "78026112026RFAC1392026_182325.pdf"
       ],
-      "last": "list"
+      "last": "judgment"
     },
     "spicyip": {},
     "bar-bulletin": {},
