@@ -62,22 +62,6 @@ function istDayNumber(date: Date): number {
   return Date.UTC(y, m - 1, d) / 86_400_000;
 }
 
-/**
- * Whole calendar days from today (in India) until `iso`: 0 = today, 1 = tomorrow, -1 = yesterday.
- * Counts calendar days, not 24-hour blocks, so a deadline "tomorrow at 10am" is always 1.
- */
-export function daysUntilIST(iso: string, now: number = Date.now()): number {
-  return istDayNumber(new Date(iso)) - istDayNumber(new Date(now));
-}
-
-/** "Today", "Tomorrow", "4 days left", "Closed". */
-export function daysLeftLabel(days: number): string {
-  if (days < 0) return 'Closed';
-  if (days === 0) return 'Today';
-  if (days === 1) return 'Tomorrow';
-  return `${days} days left`;
-}
-
 /** Calendar date in India as "YYYY-MM-DD", e.g. for grouping items by day. */
 export function istDayKey(iso: string | number | Date): string {
   return dayKeyFormat.format(new Date(iso));

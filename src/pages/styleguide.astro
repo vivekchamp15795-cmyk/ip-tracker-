@@ -9,7 +9,6 @@ import TypeBadge from '../components/TypeBadge.astro';
 import StatusPill from '../components/StatusPill.astro';
 import WireItem from '../components/WireItem.astro';
 import JudgmentCard from '../components/JudgmentCard.astro';
-import DeadlineRow from '../components/DeadlineRow.astro';
 import FilterChips from '../components/FilterChips.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { RIGHTS, FORUMS, TYPES, STATUSES, type Right, type Forum, type ItemType, type Status } from '../lib/taxonomy';
@@ -89,20 +88,6 @@ const demoItems: { item: Item; sourceName: string; forceNew: boolean; note: stri
   },
 ];
 
-// Deadlines counted from today's date in India, so the demo always shows each state.
-const istToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(now));
-const inDays = (d: number) => {
-  const [y, m, day] = istToday.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, day + d)).toISOString().slice(0, 10);
-};
-const demoDeadlines = [
-  { days: 0, label: 'Sample: comments due today on draft rules' },
-  { days: 1, label: 'Sample: e-KYC deadline for IP agents' },
-  { days: 3, label: 'Sample: last day to file opposition (3 days: still orange)' },
-  { days: 4, label: 'Sample: consultation closes (4 days: normal)' },
-  { days: 21, label: 'Sample: hearing date we follow' },
-  { days: -2, label: 'Sample: consultation that has closed' },
-];
 
 const rightOptions = (['patent', 'trademark', 'copyright', 'design', 'gi'] as Right[]).map((r, i) => ({ value: r, label: RIGHTS[r], count: [12, 31, 8, 4, 2][i] }));
 ---
@@ -353,16 +338,6 @@ const rightOptions = (['patent', 'trademark', 'copyright', 'design', 'gi'] as Ri
             />
           </div>
         </div>
-      </div>
-
-      <div class="demo">
-        <h3>DeadlineRow</h3>
-        <p class="meta"><code>&lt;DeadlineRow date="2026-12-24" label=… href=… /&gt;</code> · 3 days or fewer turns orange with a warning icon.</p>
-        <ul class="plain" role="list">
-          {demoDeadlines.map((d) => (
-            <li><DeadlineRow date={inDays(d.days)} label={d.label} href={d.days === 1 ? '#components' : undefined} /></li>
-          ))}
-        </ul>
       </div>
 
       <div class="demo">

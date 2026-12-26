@@ -1,8 +1,7 @@
 // Hand-written content for the home page, shaped for its blocks:
-// judgments to read, analysis, tracking issues that moved, and deadlines.
+// judgments to read, analysis and tracking issues that moved.
 // The content itself lives in src/content/ (see the README there).
 import { getJudgments, getNotes, getIssues, judgmentHref, noteHref, issueHref, lastMoved, iso } from './content';
-import { daysUntilIST } from './time';
 import type { Right, Forum, Status } from './taxonomy';
 
 export interface JudgmentSummary {
@@ -10,7 +9,6 @@ export interface JudgmentSummary {
   holding: string; bench?: string; caseNumber?: string; status?: Status;
 }
 export interface NoteLink { title: string; href: string; date: string }
-export interface Deadline { date: string; label: string; href?: string }
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -34,19 +32,4 @@ export async function getTrackingMoved(now = Date.now()): Promise<NoteLink[]> {
   return (await getIssues())
     .filter((i) => now - +lastMoved(i) <= WEEK_MS)
     .map((i) => ({ title: i.data.question, href: issueHref(i.id), date: iso(lastMoved(i)) }));
-}
-
-export interface DeadlineEntry extends Deadline { issue: string; source: string; days: number }
-
-/** Every deadline in the tracking issues, soonest first, with the days left counted in IST. */
-export async function getAllDeadlines(now = Date.now()): Promise<DeadlineEntry[]> {
-  const out: DeadlineEntry[] = [];
-  for (const issue of await getIssues()) {
-    for (const e of issue.data.entries) {
-      if (!e.deadline) continue;
-      const date = iso(e.deadline);
-      out.push({ date, label: e.text, href: issueHref(issue.id), issue: issue.data.question, source: e.url, days: daysUntilIST(date, now) });
-    }
-  }
-  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
