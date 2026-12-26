@@ -11,6 +11,7 @@ import RecentJudgment from '../components/RecentJudgment.astro';
 import { getItems, getRecentItems, isIndia } from '../lib/items';
 import { getRecentJudgments } from '../lib/found';
 import { getTrackingMoved } from '../lib/editorial';
+import { getIssues } from '../lib/content';
 import { formatDateIST } from '../lib/time';
 import { SITE_TITLE, url } from '../lib/site';
 import { websiteLd } from '../lib/structured-data';
@@ -22,32 +23,31 @@ const rest = allItems.filter((i) => !top.includes(i));
 const live = getRecentItems(72);
 const judgments = await getRecentJudgments();
 const tracking = await getTrackingMoved();
+const issues = await getIssues();
 
 const speedRows = [
   {
-    speed: '1 min', label: 'Live', path: 'live/', count: 0, // the sentence below already gives the number
+    speed: '1 min', label: 'Live', path: 'live/', photo: 'live' as const, count: 0, // the sentence below already gives the number
     emptyText: live.length ? `${live.length} new in the last 72 hours.` : 'Nothing new in the last 72 hours.',
   },
   {
-    speed: '10 min', label: 'Judgments to read', path: 'judgments/', count: judgments.length,
+    speed: '10 min', label: 'Judgments to read', path: 'judgments/', photo: 'judgments' as const, count: judgments.length,
     newest: judgments[0] && { title: judgments[0].parties, href: judgments[0].summary?.href ?? judgments[0].links[0].url },
     emptyText: 'New judgments will appear here.',
   },
   {
-    speed: 'Months', label: 'Tracking', path: 'tracking/', count: tracking.length,
+    speed: 'Months', label: 'Tracking', path: 'tracking/', photo: 'tracking' as const, count: tracking.length,
     newest: tracking[0] && { title: tracking[0].title, href: tracking[0].href },
-    emptyText: 'Tracked issues start soon.',
+    emptyText: issues.length ? `${issues.length} open questions, each with a dated timeline.` : 'Tracked issues start soon.',
   },
 ];
 ---
 <Base jsonLd={websiteLd()}>
   <div class="home">
-    <header class="intro">
+    <LeadStory items={top}>
       <h1>{SITE_TITLE}</h1>
       <p class="meta">New intellectual property law developments, India first, checked every 30 minutes.</p>
-    </header>
-
-    <LeadStory items={top} />
+    </LeadStory>
 
     <div class="layout">
       <div class="main">
@@ -98,11 +98,10 @@ const speedRows = [
 </Base>
 
 <style>
-  .home { padding-block: var(--space-6) var(--space-7); }
-  .intro { margin-bottom: var(--space-6); }
+  .home { padding-bottom: var(--space-7); }
   .judgment-rows { padding: 0; list-style: none; }
   .judgment-rows > li { border-bottom: 1px solid var(--rule); }
-  .intro h1 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+  .home h1 { font-size: var(--text-h3); line-height: var(--leading-h3); }
   .side-heading { font-size: var(--text-h3); line-height: var(--leading-h3); margin-bottom: var(--space-3); }
 
   .layout { display: grid; gap: var(--space-7); margin-top: var(--space-7); }

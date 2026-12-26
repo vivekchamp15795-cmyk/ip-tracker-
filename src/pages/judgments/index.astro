@@ -3,6 +3,7 @@
 // reviewed summaries. Filters by right and court. Press headlines that name no case are listed
 // separately, and a note says which courts are covered and which aren't.
 import Base from '../../layouts/Base.astro';
+import PhotoBanner from '../../components/PhotoBanner.astro';
 import RecentJudgment from '../../components/RecentJudgment.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import EmptyState from '../../components/EmptyState.astro';
@@ -26,13 +27,12 @@ const facets = judgments.map((j) => ({ right: j.rights, forum: j.forum, jurisdic
 const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judgments'}`;
 ---
 <Base title="Recent IP judgments" description="New intellectual property judgments and orders from Indian courts, traced every 30 minutes, with the parties, court, date and a link to the judgment.">
+  <PhotoBanner photo="judgments">
+    <h1>Recent IP judgments</h1>
+    <p class="lead">New intellectual property judgments and orders from Indian courts. We look for new ones every 30 minutes and list the parties, court, date and where to read each one.</p>
+    <p class="meta" data-result-count data-count-noun="judgment" aria-live="polite">{count}</p>
+  </PhotoBanner>
   <div class="judgments">
-    <header class="page-head">
-      <h1>Recent IP judgments</h1>
-      <p class="lead">New intellectual property judgments and orders from Indian courts. We look for new ones every 30 minutes and list the parties, court, date and where to read each one.</p>
-      <p class="meta" data-result-count data-count-noun="judgment" aria-live="polite">{count}</p>
-    </header>
-
     {judgments.length === 0 ? (
       <EmptyState title="No judgments yet" message="New IP judgments will appear here as they are found." />
     ) : (
@@ -96,9 +96,7 @@ const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judg
 </script>
 
 <style>
-  .judgments { padding-block: var(--space-6) var(--space-7); }
-  .page-head { margin-bottom: var(--space-6); max-width: 46rem; }
-  .page-head > * + * { margin-top: var(--space-2); }
+  .judgments { padding-bottom: var(--space-7); }
   .layout { display: grid; gap: var(--space-5); }
   .layout > * { min-width: 0; }
   .extra { display: grid; gap: var(--space-5); align-content: start; }

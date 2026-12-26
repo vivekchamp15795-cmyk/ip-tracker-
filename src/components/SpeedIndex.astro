@@ -7,6 +7,7 @@ interface Row {
   speed: string;        // reading time, e.g. "1 min"
   label: string;        // section name
   path: string;         // section page, e.g. "live/"
+  photo: 'live' | 'judgments' | 'tracking'; // small square photo (credited on the section page and on About)
   newest?: { title: string; href: string; external?: boolean };
   count: number;        // how many entries the section has
   emptyText: string;    // shown when there's nothing yet
@@ -19,8 +20,9 @@ const { rows } = Astro.props;
 <ol class="speed-index" role="list">
   {rows.map((r) => (
     <li class="speed-row">
-      <p class="speed">{r.speed}</p>
+      <img class="thumb" src={url(`photos/${r.photo}-thumb.webp`)} width="240" height="240" alt="" loading="lazy" decoding="async" />
       <div class="what">
+        <p class="speed">{r.speed}</p>
         <h3 class="label"><a class="tap" href={url(r.path)}>{r.label}</a></h3>
         {r.newest
           ? <p class="newest"><a class="tap" href={r.newest.href}>{r.newest.title}{r.newest.external && <span class="ext" aria-hidden="true">&nbsp;↗</span>}</a></p>
@@ -43,12 +45,13 @@ const { rows } = Astro.props;
   }
   .speed-row {
     display: grid;
-    grid-template-columns: 4rem 1fr;
+    grid-template-columns: 5rem 1fr;
     gap: 0 var(--space-3);
     padding: var(--space-3) var(--space-4);
   }
   .speed-row + .speed-row { border-top: 1px solid var(--rule); }
-  .speed { color: var(--accent); font-size: var(--text-meta); line-height: var(--leading-h3); }
+  .thumb { width: 5rem; height: 5rem; object-fit: cover; border-radius: var(--radius-card); }
+  .speed { color: var(--accent); font-size: var(--text-meta); line-height: var(--leading-meta); }
   .label { font-size: var(--text-h3); line-height: var(--leading-h3); }
   .label a { color: var(--ink); text-decoration: none; }
   .label a:hover { color: var(--accent); text-decoration: underline; }

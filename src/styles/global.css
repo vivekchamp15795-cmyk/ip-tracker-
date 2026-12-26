@@ -36,6 +36,7 @@ table { border-collapse: collapse; }
 /* ---------- 3. Page and typography ---------- */
 body {
   min-height: 100vh;
+  overflow-x: clip; /* photo banners run edge to edge; this stops them causing sideways scrolling */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);

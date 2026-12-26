@@ -6,6 +6,8 @@
 import WireItem from './WireItem.astro';
 import FilterBar from './FilterBar.astro';
 import EmptyState from './EmptyState.astro';
+import PhotoBanner from './PhotoBanner.astro';
+import type { PhotoId } from '../lib/photos';
 import { groupByDay, isIndia, sourceName } from '../lib/items';
 import { dayHeading, dayKeyDate } from '../lib/time';
 import type { Item } from '../lib/types';
@@ -13,6 +15,7 @@ import type { Item } from '../lib/types';
 type Group = 'right' | 'forum' | 'jurisdiction' | 'type';
 
 interface Props {
+  photo: PhotoId;           // the photograph behind the title (src/lib/photos.ts)
   heading: string;          // the page's H1
   lead: string;             // one sentence on what the page holds
   items: Item[];            // already chosen and sorted newest first
@@ -23,7 +26,7 @@ interface Props {
   indiaFirst?: boolean;     // true: Indian items under their own heading, then everywhere else
   indexForSearch?: boolean; // true on the Live wire only, so search doesn't list the same headline three times
 }
-const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage, indiaFirst = false, indexForSearch = false } = Astro.props;
+const { photo, heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage, indiaFirst = false, indexForSearch = false } = Astro.props;
 const regions = (indiaFirst
   ? [
       { id: 'in-', heading: 'Latest headlines: India', days: groupByDay(items.filter(isIndia)) },
@@ -36,12 +39,12 @@ const showFilters = filters.length > 0 && items.length > 1;
 const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${windowText}`;
 ---
 <div class="item-feed" data-pagefind-body={indexForSearch ? '' : undefined} data-pagefind-filter={indexForSearch ? 'section:Live wire' : undefined}>
-  <header class="page-head">
+  <PhotoBanner photo={photo}>
     <h1>{heading}</h1>
     <p class="lead">{lead}</p>
     <p class="meta" data-result-count data-count-label={windowText} aria-live="polite">{countText}</p>
     <slot name="head" />
-  </header>
+  </PhotoBanner>
   <slot name="before" />
 
   {items.length === 0 ? (
@@ -97,9 +100,7 @@ const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${wi
 </script>
 
 <style>
-  .item-feed { padding-block: var(--space-6) var(--space-7); }
-  .page-head > * + * { margin-top: var(--space-2); }
-  .page-head { margin-bottom: var(--space-6); max-width: 46rem; }
+  .item-feed { padding-bottom: var(--space-7); }
 
   /* Phones and tablets: filters above the list. Desktop: 8-column list + 4-column sidebar on the right. */
   .layout { display: grid; gap: var(--space-5); }

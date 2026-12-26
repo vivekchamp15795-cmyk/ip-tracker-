@@ -1,7 +1,9 @@
 ---
 // Top of the home page: the newest item from India as a large headline, and the next three beside each other.
 // Chosen by date alone; the site never judges which story matters most.
+// The large headline sits on the home page's photo banner; anything placed inside <LeadStory> (the page title) goes above it.
 import RightBadge from './RightBadge.astro';
+import PhotoBanner from './PhotoBanner.astro';
 import { sourceName } from '../lib/items';
 import { formatDateIST } from '../lib/time';
 import type { Item } from '../lib/types';
@@ -14,9 +16,11 @@ const [lead, ...next] = items;
 // Official notices can have very long titles; those get a smaller size so they don't fill the screen.
 const isLong = (lead?.title.length ?? 0) > 130;
 ---
-{lead && (
-  <section class="lead-story" aria-labelledby="lead-heading">
-    <h2 id="lead-heading" class="kicker">Latest from India</h2>
+<div class="lead-story">
+  <PhotoBanner photo="home" wide note="Not linked to the headline.">
+    <slot />
+    {lead && (<>
+    <h2 id="lead-heading" class="kicker" style="margin-top: var(--space-5)">Latest from India</h2>
     <h3 class:list={['headline', { 'is-long': isLong }]}>
       <a class="tap" href={lead.url} lang={lead.lang}>{lead.title}<span class="ext" aria-hidden="true">&nbsp;↗</span></a>
     </h3>
@@ -26,6 +30,8 @@ const isLong = (lead?.title.length ?? 0) > 130;
       <time datetime={lead.published_at}>{formatDateIST(lead.published_at)}</time>
       {lead.first_seen && <span>date is when we first saw it</span>}
     </p>
+    </>)}
+  </PhotoBanner>
 
     {next.length > 0 && (
       <ul class="panels" role="list">
@@ -42,8 +48,7 @@ const isLong = (lead?.title.length ?? 0) > 130;
         ))}
       </ul>
     )}
-  </section>
-)}
+</div>
 
 <style>
   .kicker { font-family: var(--font-sans); font-weight: 500; font-size: var(--text-body); line-height: var(--leading-body); color: var(--accent); }
@@ -71,7 +76,6 @@ const isLong = (lead?.title.length ?? 0) > 130;
   .panels {
     display: grid;
     gap: 1px;
-    margin-top: var(--space-6);
     padding: 0;
     list-style: none;
     background: var(--rule);

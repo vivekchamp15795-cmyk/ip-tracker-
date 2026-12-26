@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import { getSourceRows } from '../lib/sources';
 import { CORRECTIONS_EMAIL, EDITOR, url } from '../lib/site';
+import { photos, commonsUrl } from '../lib/photos';
 
 // Every source currently switched on, straight from sources/sources.json, so this list never goes stale.
 const sources = getSourceRows().filter((r) => r.health !== 'off').map((r) => r.source);
@@ -36,6 +37,14 @@ const mail = `mailto:${CORRECTIONS_EMAIL}`;
 
     <h2 id="contact">Corrections, suggestions and tips</h2>
     <p>Write to <a href={mail}>{CORRECTIONS_EMAIL}</a>.</p>
+
+    <h2 id="photos">Photo credits</h2>
+    <p>The section photographs come from Wikimedia Commons. They set the scene only and are not linked to any case or headline. We resized and cropped each one and fade it into the page background; our copies of the CC BY-SA photographs are available under the same licences.</p>
+    <ul>
+      {Object.values(photos).map((p) => (
+        <li>{p.section}: {p.shows}. <a href={commonsUrl(p)}>{p.by}, via Wikimedia Commons</a>, <a href={p.licence.url}>{p.licence.name}</a>.</li>
+      ))}
+    </ul>
 
     <p class="meta">This site is for information only and is not legal advice. Please read the <a href={url('disclaimer/')}>disclaimer</a>.</p>
   </article>

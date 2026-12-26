@@ -2,6 +2,7 @@
 // Tracking: long-running issues, grouped by where they stand (moving, open, settled),
 // each showing the question, when it last moved and the latest entry.
 import Base from '../../layouts/Base.astro';
+import PhotoBanner from '../../components/PhotoBanner.astro';
 import StatusPill from '../../components/StatusPill.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import { getIssues, issueHref, lastMoved, entriesNewestFirst, dateText, iso } from '../../lib/content';
@@ -14,13 +15,12 @@ const groups = [
 ].map((g) => ({ ...g, items: issues.filter((i) => i.data.status === g.status) })).filter((g) => g.items.length);
 ---
 <Base title="Tracking" description="Long-running IP law issues, followed over months with dated entries.">
+  <PhotoBanner photo="tracking">
+    <h1>Tracking</h1>
+    <p class="lead">Open questions in IP law, followed over months: each with the story so far, a dated timeline and what would settle it.</p>
+    <p class="meta">{issues.length} {issues.length === 1 ? 'issue' : 'issues'}</p>
+  </PhotoBanner>
   <div class="tracking">
-    <header class="page-head">
-      <h1>Tracking</h1>
-      <p class="lead">Open questions in IP law, followed over months: each with the story so far, a dated timeline and what would settle it.</p>
-      <p class="meta">{issues.length} {issues.length === 1 ? 'issue' : 'issues'}</p>
-    </header>
-
     {issues.length === 0 ? (
       <EmptyState title="No issues tracked yet" message="Long-running issues will appear here once they are added." />
     ) : groups.map((g) => (
@@ -48,9 +48,7 @@ const groups = [
 </Base>
 
 <style>
-  .tracking { padding-block: var(--space-6) var(--space-7); max-width: 52rem; }
-  .page-head { margin-bottom: var(--space-6); }
-  .page-head > * + * { margin-top: var(--space-2); }
+  .tracking { padding-bottom: var(--space-7); max-width: 52rem; }
   .group + .group { margin-top: var(--space-7); }
   .group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); font-size: var(--text-h3); line-height: var(--leading-h3); }
   .group-heading .meta { font-family: var(--font-sans); font-weight: 400; color: var(--muted); }

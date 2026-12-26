@@ -1,0 +1,110 @@
+---
+// The photograph behind a page's title, with its caption and credit.
+// - Always navy, in both themes (like the header), so the text stays readable.
+// - Phones: a strip of photo above the text. Wider screens: the photo fills the right side and fades into navy.
+// - The text sits in the page's normal column; only the backdrop runs edge to edge.
+import { photos, commonsUrl, type Photo, type PhotoId } from '../lib/photos';
+import { url } from '../lib/site';
+
+interface Props {
+  photo: PhotoId;
+  wide?: boolean;     // home page: a larger photo and more height
+  note?: string;      // extra words after the caption
+}
+const { photo, wide = false, note } = Astro.props;
+const p: Photo = photos[photo];
+---
+<div class:list={['banner', { wide, whole: p.whole }]} data-theme="dark">
+  <div class="backdrop" data-pagefind-ignore="all">
+    <img
+      src={url(`photos/${photo}-large.webp`)}
+      srcset={`${url(`photos/${photo}-small.webp`)} 800w, ${url(`photos/${photo}-large.webp`)} ${p.width}w`}
+      sizes="(min-width: 768px) 64vw, 100vw"
+      width={p.width}
+      height={p.height}
+      alt={p.alt}
+      style={`object-position: ${p.focus}`}
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="text"><slot /></div>
+  <p class="credit" data-pagefind-ignore="all">
+    {p.shows}. Photo: <a href={commonsUrl(p)}>{p.by}</a>, <a href={p.licence.url}>{p.licence.name}</a>.{note && ` ${note}`}
+  </p>
+</div>
+
+<style>
+  .banner {
+    --strip: 128px; /* height of the photo strip on phones */
+    position: relative;
+    isolation: isolate;
+    margin-bottom: var(--space-6);
+    padding-top: calc(var(--strip) + var(--space-3));
+    background: none;
+  }
+  .wide { --strip: 176px; }
+  .whole { --strip: 200px; }
+  .backdrop {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    background: var(--paper);
+    border-bottom: 1px solid var(--accent);
+  }
+  .backdrop img {
+    width: 100%;
+    height: var(--strip);
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .text > :global(* + *) { margin-top: var(--space-2); }
+  .credit {
+    padding-block: var(--space-3);
+    color: var(--muted);
+    font-size: var(--text-badge);
+    line-height: var(--leading-badge);
+  }
+  .credit a { color: inherit; }
+  .credit a:hover { color: var(--accent); }
+
+  @media (min-width: 768px) {
+    .banner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 320px;
+      padding-block: var(--space-6);
+    }
+    .wide { min-height: 460px; }
+    .text { max-width: min(42rem, 54%); }
+    .wide .text { max-width: 56%; }
+    .backdrop img {
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      width: 58%;
+      height: 100%;
+      -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.12) 22%, #000 62%);
+      mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.12) 22%, #000 62%);
+    }
+    .wide .backdrop img { width: 52%; }
+    /* A subject that only makes sense when most of it is visible: a narrower, taller view. */
+    .whole .backdrop img { width: min(36%, 520px); }
+    /* On its own navy patch, so it stays readable over any photo. */
+    .credit {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      max-width: 42%;
+      padding: var(--space-1) var(--space-2);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+    }
+  }
+  @media (min-width: 1200px) {
+    .wide .backdrop img { width: 64%; }
+  }
+</style>
