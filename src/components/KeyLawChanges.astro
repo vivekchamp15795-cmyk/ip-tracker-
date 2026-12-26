@@ -2,15 +2,10 @@
 // "Key law changes": a short, permanent list of approved entries, India first, above the headlines
 // on the Law changes page. Nothing here is automatic: the text comes from
 // src/content/key-law-changes.json, which holds only entries the owner has approved.
-import RightBadge from './RightBadge.astro';
-import { JURISDICTIONS, type Jurisdiction, type Right } from '../lib/taxonomy';
+import KeyEntries from './KeyEntries.astro';
 import { dayKeyDate } from '../lib/time';
 import data from '../content/key-law-changes.json';
 
-const groups = [
-  { id: 'key-india', heading: 'Key law changes in India', changes: data.changes.filter((c) => c.jurisdiction === 'in') },
-  { id: 'key-world', heading: 'Key law changes in the rest of the world', changes: data.changes.filter((c) => c.jurisdiction !== 'in') },
-];
 const reviewed = data.changes.map((c) => c.reviewed_on).sort().at(-1)!;
 ---
 <div class="key" data-pagefind-body data-pagefind-filter="section:Law changes">
@@ -19,47 +14,13 @@ const reviewed = data.changes.map((c) => c.reviewed_on).sort().at(-1)!;
     Some are based on an official summary or part of a document, so read the linked source before relying on them.{' '}
     <a href="#latest-headlines">Skip to the latest headlines</a>
   </p>
-  {groups.map((g) => (
-    <section aria-labelledby={g.id}>
-      <h2 id={g.id}>{g.heading}</h2>
-      <ul role="list">
-        {g.changes.map((c) => (
-          <li>
-            <p class="kind">{c.kind}</p>
-            <div class="body">
-              <p class="tags">
-                {c.jurisdiction !== 'in' && c.jurisdiction !== 'other' && <span class="place">{JURISDICTIONS[c.jurisdiction as Jurisdiction]}</span>}
-                {c.rights.map((r) => <RightBadge right={r as Right} />)}
-              </p>
-              <h3 id={c.id}>{c.title}</h3>
-              <p class="status">{c.status}</p>
-              <p class="text">{c.text}</p>
-              <p class="links">
-                {c.links.map((l) => <a href={l.url}>{l.label}<span class="visually-hidden">: {c.title}</span></a>)}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  <KeyEntries id="key-india" heading="Key law changes in India" entries={data.changes.filter((c) => c.jurisdiction === 'in')} />
+  <KeyEntries id="key-world" heading="Key law changes in the rest of the world" entries={data.changes.filter((c) => c.jurisdiction !== 'in')} />
 </div>
 <h2 class="latest" id="latest-headlines">Latest headlines</h2>
 
 <style>
   .key { max-width: 46rem; }
-  .note, .status, .place { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
-  section { margin-top: var(--space-6); }
-  h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
-  section h2 { padding-bottom: var(--space-2); border-bottom: 1px solid var(--accent); }
-  ul { padding: 0; list-style: none; }
-  li { display: grid; gap: var(--space-1) var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
-  .kind { font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; }
-  .body > * + * { margin-top: var(--space-1); }
-  .tags { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
-  h3 { font-size: var(--text-h3); line-height: var(--leading-h3); overflow-wrap: anywhere; }
-  .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--text-meta); }
-  .links a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
-  .latest { margin-block: var(--space-7) var(--space-4); }
-  @media (min-width: 640px) { li { grid-template-columns: 7rem minmax(0, 1fr); } }
+  .note { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .latest { margin-block: var(--space-7) var(--space-4); font-size: var(--text-h2); line-height: var(--leading-h2); }
 </style>

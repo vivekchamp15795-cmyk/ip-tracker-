@@ -1,0 +1,412 @@
+{
+  "note": "Key entries and questions on the AI & IP page. Drafted from the linked sources, approved by the owner before publishing. \"based_on_reports\": true means the order or official text itself was not opened.",
+  "entries": [
+    {
+      "id": "ani-v-openai",
+      "title": "ANI v OpenAI: no interim injunction over AI training",
+      "kind": "Interim ruling",
+      "status": "Delhi High Court, 24 July 2026; interim ruling, under appeal",
+      "reference": "I.A. 45300/2024 in CS(COMM) 1028/2024",
+      "based_on_reports": false,
+      "jurisdiction": "in",
+      "rights": [
+        "copyright"
+      ],
+      "text": "Justice Amit Bansal refused ANI an interim injunction. On a prima facie view, storing ANI's works to train the models behind ChatGPT is fair dealing under section 52(1)(a) of the Copyright Act, and the ChatGPT outputs in question were not substantially similar to ANI's works. The court said these views have no bearing on the final outcome of the suit.",
+      "links": [
+        {
+          "label": "Judgment (copy on Supreme Court Observer)",
+          "url": "https://www.scobserver.in/wp-content/uploads/2026/08/DHC-OpenAI-v-ANI-Judgement.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "ani-appeal",
+      "title": "ANI's appeal: music companies ask to join",
+      "kind": "Pending",
+      "status": "Pending before a Division Bench; next listed 15 March 2027",
+      "reference": null,
+      "based_on_reports": true,
+      "jurisdiction": "in",
+      "rights": [
+        "copyright"
+      ],
+      "text": "ANI has appealed. Sony, Warner, Universal and T-Series have applied to intervene, and a Division Bench considered the applications on 8 December 2026. OpenAI is separately challenging the ruling's view that Indian law can reach training done abroad.",
+      "links": [
+        {
+          "label": "Report, The Next Web",
+          "url": "https://thenextweb.com/news/music-labels-openai-india-copyright-ani-appeal"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "dpiit-working-paper",
+      "title": "DPIIT working paper on generative AI and copyright",
+      "kind": "Proposal",
+      "status": "Part 1 published 8 December 2025; comments closed 6 February 2026; Part 2 not published as of October 2026",
+      "reference": null,
+      "based_on_reports": true,
+      "jurisdiction": "in",
+      "rights": [
+        "copyright"
+      ],
+      "text": "Most of the DPIIT committee proposed a mandatory blanket licence: AI developers could train on all lawfully accessed works, and copyright owners would be paid through a central body, with no opt-out. Nasscom dissented. Part 2, on who owns AI output and who is liable for it, was still unpublished in October 2026.",
+      "links": [
+        {
+          "label": "Report, LiveLaw",
+          "url": "https://www.livelaw.in/ipr/centre-mandatory-license-for-ai-training-ai-training-copyrighted-works-royalties-for-creators-513425"
+        },
+        {
+          "label": "Report, Digital Watch, 6 October 2026",
+          "url": "https://dig.watch/updates/india-ai-copyright-committee-second-working-paper"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "shreya-ghoshal-voice",
+      "title": "Shreya Ghoshal: order against AI voice cloning",
+      "kind": "Interim order",
+      "status": "Bombay High Court, 17 December 2026; ex parte ad-interim order, next listed 30 March 2027",
+      "reference": null,
+      "based_on_reports": true,
+      "jurisdiction": "in",
+      "rights": [
+        "other"
+      ],
+      "text": "Justice Kamal Khata restrained AI platforms and others from using the singer's name, voice, singing style or likeness without consent, including through voice-cloning tools. The view is prima facie, and the defendants had not yet been heard.",
+      "links": [
+        {
+          "label": "Report, The Bar Bulletin",
+          "url": "https://thebarbulletin.com/bombay-hc-protects-voice-personality-rights-ai-cloning/"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "dabus-india",
+      "title": "DABUS: Indian Patent Office refuses an AI inventor",
+      "kind": "Under appeal",
+      "status": "Refused 15 April 2026; appeal pending in the Delhi High Court",
+      "reference": "202017019068",
+      "based_on_reports": true,
+      "jurisdiction": "in",
+      "rights": [
+        "patent"
+      ],
+      "text": "The Patent Office refused Stephen Thaler's application naming his AI system DABUS as inventor, holding that an AI system cannot be the \"true and first inventor\". It also found no inventive step. On 30 July 2026 the Delhi High Court asked the Patent Office to respond to his appeal.",
+      "links": [
+        {
+          "label": "Analysis, Intepat",
+          "url": "https://www.intepat.com/blog/ai-inventor-india-dabus-refused"
+        },
+        {
+          "label": "Report on the appeal, Bar & Bench",
+          "url": "https://www.barandbench.com/news/litigation/can-ai-be-considered-inventor-under-patent-law-delhi-hc-seeks-patent-office-response-to-us-scientists-plea"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "india-ai-guidelines",
+      "title": "India AI Governance Guidelines: what they say on copyright",
+      "kind": "Guidelines",
+      "status": "Issued by the IT Ministry (MeitY), 5 November 2025; guidelines, not law",
+      "reference": null,
+      "based_on_reports": true,
+      "jurisdiction": "in",
+      "rights": [
+        "copyright"
+      ],
+      "text": "The guidelines suggest that the DPIIT committee on AI and copyright consider a balanced approach that allows text and data mining while protecting copyright holders. A month later, most of that committee proposed a mandatory licence with royalties instead.",
+      "links": [
+        {
+          "label": "Khaitan & Co note, 11 November 2025",
+          "url": "https://www.khaitanco.com/sites/default/files/2025-11/ERGO%20-%20India%20AI%20Governance%20Guidelines%20-%2011%20November%202025.pdf"
+        },
+        {
+          "label": "IndiaAI: Safe & Trusted AI page (official page that links the guidelines)",
+          "url": "https://indiaai.gov.in/hub/safe-trusted-ai"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "laion-cjeu",
+      "title": "Germany and EU: LAION case sent to the EU Court of Justice",
+      "kind": "Pending",
+      "status": "Referred 17 December 2026; German case paused",
+      "reference": null,
+      "based_on_reports": true,
+      "jurisdiction": "eu",
+      "rights": [
+        "copyright"
+      ],
+      "text": "In Kneschke v LAION (I ZR 281/25), Germany's Federal Court of Justice asked how the EU text and data mining exceptions apply to building an AI training dataset, including whether an opt-out for online content must be machine-readable.",
+      "links": [
+        {
+          "label": "Report, Fstoppers",
+          "url": "https://fstoppers.com/artificial-intelligence/germanys-top-civil-court-asks-europes-highest-court-whether-bot-ban-can-keep-906067"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "getty-v-stability",
+      "title": "UK: Getty Images v Stability AI",
+      "kind": "Judgment",
+      "status": "Court of Appeal, 10 December 2026; appeal dismissed",
+      "reference": "[2026] EWCA Civ 1599",
+      "based_on_reports": false,
+      "jurisdiction": "uk",
+      "rights": [
+        "copyright"
+      ],
+      "text": "The Court of Appeal held that an \"article\" in the UK's secondary infringement rules must be a tangible object, so downloads of the AI model were not covered. It also held that an infringing copy must contain a copy of the work, and Getty accepted that the model did not. The training took place outside the UK.",
+      "links": [
+        {
+          "label": "Judgment, The National Archives (official)",
+          "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "denmark-digital-imitations",
+      "title": "Denmark: law against digital imitations of a person",
+      "kind": "New law",
+      "status": "Adopted 3 December 2026; in force from 1 January 2027",
+      "reference": null,
+      "based_on_reports": true,
+      "jurisdiction": "eu",
+      "rights": [
+        "copyright"
+      ],
+      "text": "Changes to the Danish Copyright Act protect everyone against realistic digital imitations of their appearance or voice being shared without consent, and protect performers against imitations of their performances. There are exceptions for satire, parody and criticism.",
+      "links": [
+        {
+          "label": "Plesner law firm, 14 December 2026",
+          "url": "https://plesner.com/en/news/closer-look-denmarks-new-deepfake-legislation"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "like-company-v-google",
+      "title": "EU: Advocate General's opinion in Like Company v Google",
+      "kind": "Opinion",
+      "status": "Opinion of 3 November 2026, not binding on the Court; no judgment found",
+      "reference": "C-250/25",
+      "based_on_reports": false,
+      "jurisdiction": "eu",
+      "rights": [
+        "copyright"
+      ],
+      "text": "Advocate General Szpunar proposes that a chatbot answer can reproduce a press article where the article's expression is recognisable enough that the reader need not open the original, or where the chatbot got round technical barriers. He would declare the question on AI training inadmissible.",
+      "links": [
+        {
+          "label": "Opinion, EUR-Lex (official)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62025CC0250"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "thomson-reuters-v-ross",
+      "title": "US: Thomson Reuters v Ross",
+      "kind": "Judgment",
+      "status": "Court of Appeals for the Third Circuit, 29 September 2026",
+      "reference": "No. 25-2153",
+      "based_on_reports": false,
+      "jurisdiction": "us",
+      "rights": [
+        "copyright"
+      ],
+      "text": "The court held that Westlaw headnotes are protected by copyright and that Ross's use of them to train a competing legal research tool was not fair use. Ross's tool was not generative AI: it returned passages from existing opinions.",
+      "links": [
+        {
+          "label": "Opinion, Third Circuit (official)",
+          "url": "https://www2.ca3.uscourts.gov/opinarch/252153p.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "thaler-v-perlmutter",
+      "title": "US: Thaler v Perlmutter",
+      "kind": "Final",
+      "status": "Final; Supreme Court refused to hear the case on 2 March 2026",
+      "reference": "No. 23-5233",
+      "based_on_reports": false,
+      "jurisdiction": "us",
+      "rights": [
+        "copyright"
+      ],
+      "text": "The D.C. Circuit held in March 2025 that the US Copyright Act requires a work to be authored in the first instance by a human being, so a machine cannot be the recognised author. It did not decide whether Thaler himself was the author through using the machine.",
+      "links": [
+        {
+          "label": "Opinion, D.C. Circuit (official)",
+          "url": "https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf"
+        },
+        {
+          "label": "Holland & Knight on the Supreme Court's refusal",
+          "url": "https://www.hklaw.com/en/insights/publications/2026/03/the-final-word-supreme-court-refuses-to-hear-case-on-ai-authorship"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "us-ai-inventorship",
+      "title": "US: patent guidance on AI-assisted inventions",
+      "kind": "Guidance",
+      "status": "Published 28 November 2025",
+      "reference": null,
+      "based_on_reports": false,
+      "jurisdiction": "us",
+      "rights": [
+        "patent"
+      ],
+      "text": "The US Patent and Trademark Office withdrew its February 2024 inventorship guidance for AI-assisted inventions and replaced it. Under the new guidance, only natural persons can be named as inventors.",
+      "links": [
+        {
+          "label": "Federal Register notice (official)",
+          "url": "https://www.federalregister.gov/documents/2025/11/28/2025-21457/revised-inventorship-guidance-for-ai-assisted-inventions"
+        },
+        {
+          "label": "Holland & Knight on the guidance",
+          "url": "https://www.hklaw.com/en/insights/publications/2026/03/the-final-word-supreme-court-refuses-to-hear-case-on-ai-authorship"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai-training",
+      "question": "Can AI be trained on copyrighted work without permission?",
+      "stands": "Unsettled. One Indian judge has said yes on a prima facie view, and that is under appeal. A US appeal court said no for a non-generative tool competing with the owner. The EU's top court has been asked.",
+      "next": "15 March 2027, ANI's appeal",
+      "timeline": [
+        {
+          "when": "17 Dec 2026",
+          "text": "Germany refers the LAION dataset case to the EU Court of Justice",
+          "entry": "laion-cjeu"
+        },
+        {
+          "when": "8 Dec 2026",
+          "text": "Division Bench considers music companies' requests to join ANI's appeal",
+          "entry": "ani-appeal"
+        },
+        {
+          "when": "29 Sep 2026",
+          "text": "Third Circuit finds no fair use in Thomson Reuters v Ross",
+          "entry": "thomson-reuters-v-ross"
+        },
+        {
+          "when": "24 Jul 2026",
+          "text": "Delhi High Court refuses ANI an interim injunction",
+          "entry": "ani-v-openai"
+        },
+        {
+          "when": "8 Dec 2025",
+          "text": "DPIIT paper proposes a mandatory licence with royalties",
+          "entry": "dpiit-working-paper"
+        },
+        {
+          "when": "5 Nov 2025",
+          "text": "IT Ministry's AI guidelines suggest considering text and data mining",
+          "entry": "india-ai-guidelines"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "ai-ownership",
+      "question": "Who owns what AI makes?",
+      "stands": "In the US, a machine cannot be the author. In India, the government paper meant to deal with this had not been published by October 2026.",
+      "next": null,
+      "timeline": [
+        {
+          "when": "Oct 2026",
+          "text": "DPIIT's Part 2 reported as still unpublished",
+          "entry": "dpiit-working-paper"
+        },
+        {
+          "when": "2 Mar 2026",
+          "text": "US Supreme Court refuses to hear Thaler v Perlmutter",
+          "entry": "thaler-v-perlmutter"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "ai-inventor",
+      "question": "Can AI be named as an inventor?",
+      "stands": "Not at the Indian or US patent offices. The Indian refusal is under appeal.",
+      "next": null,
+      "timeline": [
+        {
+          "when": "30 Jul 2026",
+          "text": "Delhi High Court asks the Patent Office to respond to Thaler's appeal",
+          "entry": "dabus-india"
+        },
+        {
+          "when": "15 Apr 2026",
+          "text": "Indian Patent Office refuses the DABUS application",
+          "entry": "dabus-india"
+        },
+        {
+          "when": "28 Nov 2025",
+          "text": "US Patent Office replaces its inventorship guidance",
+          "entry": "us-ai-inventorship"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "voice-and-face",
+      "question": "Who controls a person's voice and face?",
+      "stands": "The Bombay High Court has granted interim protection to a singer. Denmark has passed a specific law.",
+      "next": "1 January 2027, Danish law in force; 30 March 2027, Ghoshal hearing",
+      "timeline": [
+        {
+          "when": "17 Dec 2026",
+          "text": "Bombay High Court order for Shreya Ghoshal",
+          "entry": "shreya-ghoshal-voice"
+        },
+        {
+          "when": "3 Dec 2026",
+          "text": "Denmark adopts its law on digital imitations",
+          "entry": "denmark-digital-imitations"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "ai-liability",
+      "question": "Who is liable for what AI produces?",
+      "stands": "Unsettled. Results so far turn on whether the output, or the model itself, contains a recognisable copy.",
+      "next": null,
+      "timeline": [
+        {
+          "when": "10 Dec 2026",
+          "text": "UK Court of Appeal dismisses Getty's appeal",
+          "entry": "getty-v-stability"
+        },
+        {
+          "when": "3 Nov 2026",
+          "text": "EU Advocate General says when chatbot answers can infringe",
+          "entry": "like-company-v-google"
+        },
+        {
+          "when": "24 Jul 2026",
+          "text": "Delhi High Court finds, prima facie, no infringement in ChatGPT's outputs",
+          "entry": "ani-v-openai"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    }
+  ]
+}

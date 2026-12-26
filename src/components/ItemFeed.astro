@@ -26,8 +26,8 @@ interface Props {
 const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage, indiaFirst = false, indexForSearch = false } = Astro.props;
 const regions = (indiaFirst
   ? [
-      { id: 'in-', heading: 'India', days: groupByDay(items.filter(isIndia)) },
-      { id: 'world-', heading: 'Rest of the world', days: groupByDay(items.filter((i) => !isIndia(i))) },
+      { id: 'in-', heading: 'Latest headlines: India', days: groupByDay(items.filter(isIndia)) },
+      { id: 'world-', heading: 'Latest headlines: rest of the world', days: groupByDay(items.filter((i) => !isIndia(i))) },
     ]
   : [{ id: '', heading: '', days: groupByDay(items) }]
 ).filter((r) => r.days.length > 0);

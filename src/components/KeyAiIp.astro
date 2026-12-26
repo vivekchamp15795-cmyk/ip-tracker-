@@ -1,0 +1,58 @@
+---
+// The approved part of the AI & IP page: key cases and law changes (India first), then the questions we
+// follow, each with a dated timeline pointing back to those entries. Text comes from src/content/ai-ip.json.
+import KeyEntries from './KeyEntries.astro';
+import { dayKeyDate } from '../lib/time';
+import data from '../content/ai-ip.json';
+
+const reviewed = [...data.entries, ...data.questions].map((e) => e.reviewed_on).sort().at(-1)!;
+---
+<div class="key" data-pagefind-body data-pagefind-filter="section:AI & IP">
+  <p class="note" data-pagefind-ignore>
+    The key entries and questions are AI-assisted summaries, not legal advice. Reviewed <time datetime={reviewed}>{dayKeyDate(reviewed)}</time>.
+    Some are based on reports or on part of a document, so read the linked source before relying on them.
+  </p>
+  <nav class="jump" aria-label="On this page" data-pagefind-ignore>
+    <a href="#key-india">India</a>
+    <a href="#key-world">Rest of the world</a>
+    <a href="#questions">Questions we follow</a>
+    <a href="#latest-headlines">Latest headlines</a>
+  </nav>
+
+  <KeyEntries id="key-india" heading="Key developments in India" entries={data.entries.filter((e) => e.jurisdiction === 'in')} />
+  <KeyEntries id="key-world" heading="Key developments in the rest of the world" entries={data.entries.filter((e) => e.jurisdiction !== 'in')} />
+
+  <section aria-labelledby="questions">
+    <h2 id="questions">Questions we follow</h2>
+    {data.questions.map((q) => (
+      <article>
+        <h3 id={q.id}>{q.question}</h3>
+        <p><span class="label">Where it stands.</span> {q.stands}</p>
+        {q.next && <p class="next"><span class="label">Next.</span> {q.next}</p>}
+        <ol role="list">
+          {q.timeline.map((t) => (
+            <li><span class="when">{t.when}</span><a href={`#${t.entry}`}>{t.text}</a></li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </section>
+</div>
+<div id="latest-headlines" class="latest"></div>
+
+<style>
+  .key { max-width: 46rem; }
+  .note, .when { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-2); font-size: var(--text-meta); }
+  .jump a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+  section { margin-top: var(--space-6); }
+  h2 { padding-bottom: var(--space-2); border-bottom: 1px solid var(--accent); font-size: var(--text-h2); line-height: var(--leading-h2); }
+  article { padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+  article > * + * { margin-top: var(--space-2); }
+  h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+  .label { font-weight: 500; }
+  ol { padding: 0; list-style: none; }
+  li { display: grid; gap: 0 var(--space-4); align-items: baseline; padding-block: var(--space-2); }
+  @media (min-width: 640px) { li { grid-template-columns: 7rem minmax(0, 1fr); } }
+  .latest { margin-top: var(--space-7); }
+</style>

@@ -27,7 +27,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /src/components/             one .astro file per component
 /src/layouts/                Base.astro
 /src/pages/                  routes
-/src/content/                judgments/, tracking/ (Markdown + frontmatter); case-summaries.json (short approved summaries); key-law-changes.json (approved law changes)
+/src/content/                judgments/, tracking/ (Markdown + frontmatter); case-summaries.json (short approved summaries); key-law-changes.json (approved law changes); ai-ip.json (approved AI & IP entries and questions)
 /public/fonts/               self-hosted woff2 files and their licences
 /.github/workflows/          collect-and-deploy.yml
 /tests/                      node:test unit tests for scripts
@@ -69,6 +69,7 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
 - Key law changes (src/content/key-law-changes.json): permanent list; every entry is read from its source, approved by the owner
   before publishing, and labelled AI-assisted.
 - AI & IP page (src/pages/ai-ip.astro): a headline must involve both AI and IP (scripts/lib/ai-ip.mjs); India first.
+  Its key entries and questions (src/content/ai-ip.json) follow the Key law changes rules; mark based_on_reports when the order or official text was not opened.
   Ideas may come from pry.bebhuvan.com, never its text, code or look (owner's request, 26 Dec 2026).
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.

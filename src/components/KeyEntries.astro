@@ -1,0 +1,52 @@
+---
+// One headed group of approved "key" entries (law changes, or AI & IP cases): what kind of thing it is,
+// its status, a short text and links to the sources. Entries marked based_on_reports say so.
+import RightBadge from './RightBadge.astro';
+import { JURISDICTIONS, type Jurisdiction, type Right } from '../lib/taxonomy';
+
+interface Entry {
+  id: string; title: string; kind: string; status: string; text: string;
+  jurisdiction: string; rights: string[]; links: { label: string; url: string }[];
+  reference?: string | null; based_on_reports?: boolean;
+}
+interface Props { id: string; heading: string; entries: Entry[] }
+const { id, heading, entries } = Astro.props;
+---
+<section aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  <ul role="list">
+    {entries.map((c) => (
+      <li>
+        <p class="kind">{c.kind}</p>
+        <div class="body">
+          <p class="tags">
+            {c.jurisdiction !== 'in' && c.jurisdiction !== 'other' && <span class="place">{JURISDICTIONS[c.jurisdiction as Jurisdiction]}</span>}
+            {c.rights.filter((r) => r !== 'other').map((r) => <RightBadge right={r as Right} />)}
+          </p>
+          <h3 id={c.id}>{c.title}</h3>
+          <p class="status">{c.status}{c.reference && <> · <span class="mono">{c.reference}</span></>}</p>
+          <p class="text">{c.text}</p>
+          {c.based_on_reports && <p class="status">Based on reports: we have not read the order or official document itself.</p>}
+          <p class="links">
+            {c.links.map((l) => <a href={l.url}>{l.label}<span class="visually-hidden">: {c.title}</span></a>)}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .status, .place { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  section { margin-top: var(--space-6); }
+  h2 { padding-bottom: var(--space-2); border-bottom: 1px solid var(--accent); font-size: var(--text-h2); line-height: var(--leading-h2); }
+  ul { padding: 0; list-style: none; }
+  li { display: grid; gap: var(--space-1) var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+  .kind { font-size: var(--text-meta); line-height: var(--leading-meta); font-weight: 500; }
+  .body > * + * { margin-top: var(--space-1); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+  h3 { font-size: var(--text-h3); line-height: var(--leading-h3); overflow-wrap: anywhere; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--text-meta); }
+  .links a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+  @media (min-width: 640px) { li { grid-template-columns: 7rem minmax(0, 1fr); } }
+</style>
