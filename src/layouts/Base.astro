@@ -43,7 +43,7 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <!-- Link previews: what WhatsApp, LinkedIn, Facebook, X and others show when someone shares this page -->
@@ -72,7 +72,7 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
     <!-- Runs before the page is drawn:
          1. marks that JavaScript works (so the mobile menu can collapse; without JS the links just show);
-         2. applies a saved theme choice, so dark-mode readers never see a white flash. -->
+         2. applies a saved theme choice, so readers who picked light never see a dark flash. -->
     <script is:inline>
       document.documentElement.classList.add('js');
       try {

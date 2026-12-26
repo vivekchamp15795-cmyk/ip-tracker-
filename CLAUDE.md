@@ -26,27 +26,28 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /src/layouts/                Base.astro
 /src/pages/                  routes
 /src/content/                judgments/, tracking/, analysis/ (Markdown + frontmatter)
-/public/fonts/               self-hosted IBM Plex woff2 files
+/public/fonts/               self-hosted woff2 files and their licences
 /.github/workflows/          collect-and-deploy.yml
 /tests/                      node:test unit tests for scripts
 
 ## Design tokens
+Look: "Chambers" (navy and gold), chosen by the owner on 26 Dec 2026.
 Colours (light / dark):
-  --paper #FAF8F3 / #12161C   --surface #FFFFFF / #1A2029
-  --ink #1B2433 / #E6E9EE     --muted #5B6573 / #9AA3AF
-  --rule #D9D4C7 / #2C3440    --accent #0F766E / #2DD4BF
-  --alert #C2410C / #FB923C
-  Rights: --patent #1D4ED8/#60A5FA  --trademark #7C3AED/#A78BFA
-          --copyright #047857/#34D399  --design #BE185D/#F472B6
-          --gi #92400E/#FBBF24  --other #475569/#94A3B8
-  Badge background = 12% tint of the right's colour (color-mix with --surface).
-Fonts: IBM Plex Serif 600 (headings), IBM Plex Sans 400/500 (body/UI),
-       IBM Plex Mono 400 (citations, case numbers, times). Self-hosted, font-display: swap.
-Type scale: H1 36/44, H2 28/36, H3 20/28, body 16/26, lead 18/28, meta 13/20, badge 12/16 uppercase.
+  --paper #FBF8EF / #0F1A2C   --surface #FFFFFF / #16243A
+  --ink #14213A / #EEF0F4     --muted #556075 / #A9B3C4
+  --rule #DCD5C3 / #2B3A52    --accent #7A5710 / #DDB862 (gold)
+  --alert #B5371A / #FF9E7D
+  Rights: --patent #1D4ED8/#82B4FF  --trademark #6D28D9/#BFA8FF
+          --copyright #04694C/#62D4A4  --design #B01655/#F892C1
+          --gi #8A3D0C/#F0AE82  --other #475569/#A9B3C4
+  Rights are shown as coloured words, not pills. The header stays navy in both themes.
+Fonts: Libre Caslon Text 400 (headings), Figtree 400/500 (body/UI),
+       IBM Plex Mono 400 (citations, case numbers). Self-hosted, font-display: swap.
+Type scale: H1 34/44, H2 24/34, H3 18/28, body 16/26, lead 18/28, meta 14/20, badge 13/20 (sentence case).
 Spacing: 4px base; steps 4 8 12 16 24 32 48 64. Container 1200px. 12-col grid; 8+4 on desktop.
-Breakpoints: 640, 1024, 1280. Cards: 1px --rule border, 6px radius, no shadows.
+Breakpoints: 640, 1024, 1280. Cards: 1px --rule border, 3px radius, no shadows.
 Focus: 2px --accent outline, always visible. Tap targets >= 44px.
-Dark mode: follow prefers-color-scheme, with a toggle stored in localStorage (data-theme on <html>).
+Dark (navy) is the default for everyone; a toggle switches to light, stored in localStorage (data-theme on <html>).
 
 ## Data rules
 - Every item: id (hash of canonical URL), title, url, source_id, published_at (ISO, IST shown),

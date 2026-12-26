@@ -50,7 +50,7 @@ body {
 
 h1, h2, h3, .h1, .h2, .h3 {
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -62,11 +62,14 @@ h3, .h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
 .meta { font-size: var(--text-meta); line-height: var(--leading-meta); color: var(--muted); }
 
 /* Citations, case numbers and times */
-code, kbd, samp, .mono, time {
+code, kbd, samp, .mono {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   line-height: var(--leading-meta);
 }
+
+/* Dates and times: figures all the same width, so columns line up */
+time { font-size: var(--text-meta); line-height: var(--leading-meta); font-variant-numeric: tabular-nums; }
 
 /* Vertical rhythm inside running text */
 .prose > * + * { margin-top: var(--space-4); }
@@ -120,23 +123,14 @@ a:hover { text-decoration-thickness: 2px; }
   .card { padding: var(--space-5); }
 }
 
-/* Badge: a pill tinted with the colour of its IP right.
-   Usage: <span class="badge" style="--badge: var(--patent)">Patent</span>
-   or with a ready-made class: <span class="badge badge--patent">Patent</span> */
+/* Badge: the name of an IP right in that right's colour. Plain text, no pill, so the headline leads.
+   Usage: <span class="badge badge--patent">Patent</span> */
 .badge {
   --badge: var(--other);
-  display: inline-flex;
-  align-items: center;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--badge) var(--tint), var(--surface));
   color: var(--badge);
-  font-family: var(--font-sans);
   font-size: var(--text-badge);
   line-height: var(--leading-badge);
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .badge--patent    { --badge: var(--patent); }

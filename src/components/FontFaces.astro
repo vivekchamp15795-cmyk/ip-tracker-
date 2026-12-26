@@ -1,22 +1,26 @@
 ---
-// Tells the browser where our self-hosted IBM Plex fonts are (files and licence in /public/fonts/).
+// Tells the browser where our self-hosted fonts are (files and licences in /public/fonts/).
 // Why here and not in global.css: font file addresses must include the site prefix (/ip-tracker-/),
 // and only the page frame knows that prefix reliably in both preview and the published site.
-// font-display: swap shows text straight away in a fallback font, then swaps in Plex when it arrives.
+// font-display: swap shows text straight away in a fallback font, then swaps in ours when it arrives.
+// Each font comes in two files; the "latin-ext" one (extra accented letters) downloads only if a page needs it.
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF';
 
 const faces = [
-  { family: 'IBM Plex Sans', file: 'IBMPlexSans-Regular.woff2', weight: 400 },
-  { family: 'IBM Plex Sans', file: 'IBMPlexSans-Medium.woff2', weight: 500 },
-  { family: 'IBM Plex Serif', file: 'IBMPlexSerif-SemiBold.woff2', weight: 600 },
-  { family: 'IBM Plex Mono', file: 'IBMPlexMono-Regular.woff2', weight: 400 },
+  { family: 'Figtree', file: 'Figtree-latin.woff2', weight: '400 500', range: LATIN },
+  { family: 'Figtree', file: 'Figtree-latin-ext.woff2', weight: '400 500', range: LATIN_EXT },
+  { family: 'Libre Caslon Text', file: 'LibreCaslonText-latin.woff2', weight: '400', range: LATIN },
+  { family: 'Libre Caslon Text', file: 'LibreCaslonText-latin-ext.woff2', weight: '400', range: LATIN_EXT },
+  { family: 'IBM Plex Mono', file: 'IBMPlexMono-Regular.woff2', weight: '400' },
 ];
 
 const css = faces
-  .map((f) => `@font-face{font-family:"${f.family}";src:url("${base}fonts/${f.file}") format("woff2");font-weight:${f.weight};font-style:normal;font-display:swap}`)
+  .map((f) => `@font-face{font-family:"${f.family}";src:url("${base}fonts/${f.file}") format("woff2");font-weight:${f.weight};font-style:normal;font-display:swap${f.range ? `;unicode-range:${f.range}` : ''}}`)
   .join('\n');
 ---
 <style is:inline set:html={css}></style>
 <!-- Start downloading the two fonts every page uses straight away. -->
-<link rel="preload" href={`${base}fonts/IBMPlexSans-Regular.woff2`} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={`${base}fonts/IBMPlexSerif-SemiBold.woff2`} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={`${base}fonts/Figtree-latin.woff2`} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={`${base}fonts/LibreCaslonText-latin.woff2`} as="font" type="font/woff2" crossorigin />

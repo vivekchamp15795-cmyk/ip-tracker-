@@ -1,19 +1,23 @@
 ---
 // Home page: today at four speeds.
-// Main column: speed index, Live block, Judgments to read.
-// Sidebar: Tracking moved this week, Subscribe.
+// Top: the newest item from India and the next three (LeadStory).
+// Main column: Live block, Judgments to read. Sidebar: the four speeds, Tracking moved this week, Subscribe.
 // (The status strip with "Last checked" is part of every page, from Base.astro.)
 import Base from '../layouts/Base.astro';
 import SpeedIndex from '../components/SpeedIndex.astro';
+import LeadStory from '../components/LeadStory.astro';
 import LiveBlock from '../components/LiveBlock.astro';
 import JudgmentCard from '../components/JudgmentCard.astro';
-import { getItems, getRecentItems } from '../lib/items';
+import { getItems, getRecentItems, isIndia } from '../lib/items';
 import { getJudgmentsToRead, getAnalysis, getTrackingMoved } from '../lib/editorial';
 import { formatDateIST } from '../lib/time';
 import { SITE_TITLE, url } from '../lib/site';
 import { websiteLd } from '../lib/structured-data';
 
 const allItems = getItems();
+// The four newest Indian items go at the top; the Live block below lists the rest, so nothing shows twice.
+const top = allItems.filter(isIndia).slice(0, 4);
+const rest = allItems.filter((i) => !top.includes(i));
 const live = getRecentItems(72);
 const judgments = await getJudgmentsToRead();
 const analysis = await getAnalysis();
@@ -21,9 +25,8 @@ const tracking = await getTrackingMoved();
 
 const speedRows = [
   {
-    speed: '1 min', label: 'Live', path: 'live/', count: live.length,
-    newest: live[0] && { title: live[0].title, href: live[0].url, external: true },
-    emptyText: 'Nothing new in the last 72 hours.',
+    speed: '1 min', label: 'Live', path: 'live/', count: 0, // the sentence below already gives the number
+    emptyText: live.length ? `${live.length} new in the last 72 hours.` : 'Nothing new in the last 72 hours.',
   },
   {
     speed: '10 min', label: 'Judgments to read', path: 'judgments/', count: judgments.length,
@@ -46,17 +49,14 @@ const speedRows = [
   <div class="home">
     <header class="intro">
       <h1>{SITE_TITLE}</h1>
-      <p class="lead">New intellectual property law developments, India first, checked every 30 minutes. Read at the speed you have: one minute, ten, twenty, or follow an issue for months.</p>
+      <p class="meta">New intellectual property law developments, India first, checked every 30 minutes.</p>
     </header>
+
+    <LeadStory items={top} />
 
     <div class="layout">
       <div class="main">
-        <section aria-labelledby="speeds-heading">
-          <h2 id="speeds-heading" class="visually-hidden">Four speeds</h2>
-          <SpeedIndex rows={speedRows} />
-        </section>
-
-        <LiveBlock items={allItems} />
+        <LiveBlock items={rest} />
 
         <section aria-labelledby="judgments-heading">
           <div class="block-head">
@@ -73,7 +73,12 @@ const speedRows = [
         </section>
       </div>
 
-      <aside class="side" aria-label="This week">
+      <aside class="side" aria-label="More on this site">
+        <section aria-labelledby="speeds-heading">
+          <h2 id="speeds-heading" class="side-heading">Read at your speed</h2>
+          <SpeedIndex rows={speedRows} />
+        </section>
+
         <section class="card side-block" aria-labelledby="tracking-heading">
           <h2 id="tracking-heading" class="h3">Tracking: moved this week</h2>
           {tracking.length ? (
@@ -99,10 +104,11 @@ const speedRows = [
 
 <style>
   .home { padding-block: var(--space-6) var(--space-7); }
-  .intro { max-width: 46rem; margin-bottom: var(--space-6); }
-  .intro > * + * { margin-top: var(--space-2); }
+  .intro { margin-bottom: var(--space-6); }
+  .intro h1 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+  .side-heading { font-size: var(--text-h3); line-height: var(--leading-h3); margin-bottom: var(--space-3); }
 
-  .layout { display: grid; gap: var(--space-7); }
+  .layout { display: grid; gap: var(--space-7); margin-top: var(--space-7); }
   /* :global because the Live block is its own component, which scoped styles would not reach */
   .main > :global(* + *) { margin-top: var(--space-7); }
   .side > * + * { margin-top: var(--space-4); }

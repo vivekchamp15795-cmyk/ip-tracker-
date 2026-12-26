@@ -1,0 +1,93 @@
+---
+// Top of the home page: the newest item from India as a large headline, and the next three beside each other.
+// Chosen by date alone; the site never judges which story matters most.
+import RightBadge from './RightBadge.astro';
+import { sourceName } from '../lib/items';
+import { formatDateIST } from '../lib/time';
+import type { Item } from '../lib/types';
+
+interface Props {
+  items: Item[]; // Indian items, newest first; the first is the lead
+}
+const { items } = Astro.props;
+const [lead, ...next] = items;
+// Official notices can have very long titles; those get a smaller size so they don't fill the screen.
+const isLong = (lead?.title.length ?? 0) > 130;
+---
+{lead && (
+  <section class="lead-story" aria-labelledby="lead-heading">
+    <h2 id="lead-heading" class="kicker">Latest from India</h2>
+    <h3 class:list={['headline', { 'is-long': isLong }]}>
+      <a class="tap" href={lead.url} lang={lead.lang}>{lead.title}<span class="ext" aria-hidden="true">&nbsp;↗</span></a>
+    </h3>
+    <p class="tags">
+      {lead.right.filter((r) => r !== 'other').map((r) => <RightBadge right={r} />)}
+      <span>{sourceName(lead.source_id)}</span>
+      <time datetime={lead.published_at}>{formatDateIST(lead.published_at)}</time>
+      {lead.first_seen && <span>date is when we first saw it</span>}
+    </p>
+
+    {next.length > 0 && (
+      <ul class="panels" role="list">
+        {next.map((i) => (
+          <li>
+            <h3 class="panel-title"><a class="tap" href={i.url} lang={i.lang}>{i.title}<span class="ext" aria-hidden="true">&nbsp;↗</span></a></h3>
+            <p class="tags">
+              {i.right.filter((r) => r !== 'other').map((r) => <RightBadge right={r} />)}
+              <span>{sourceName(i.source_id)}</span>
+              <time datetime={i.published_at}>{formatDateIST(i.published_at)}</time>
+              {i.first_seen && <span>date is when we first saw it</span>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+)}
+
+<style>
+  .kicker { font-family: var(--font-sans); font-weight: 500; font-size: var(--text-body); line-height: var(--leading-body); color: var(--accent); }
+  .headline {
+    max-width: 24em;
+    margin-top: var(--space-2);
+    font-size: clamp(1.625rem, 1.1rem + 2.2vw, 2.625rem);
+    line-height: 1.28;
+  }
+  .headline.is-long { font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem); line-height: 1.4; max-width: 38em; }
+  .headline a, .panel-title a { color: var(--ink); text-decoration: none; }
+  .headline a:hover, .panel-title a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+  .ext { color: var(--muted); }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin-top: var(--space-3);
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+  }
+
+  /* Panels share hairlines: the grid's own colour shows through the 1px gaps. */
+  .panels {
+    display: grid;
+    gap: 1px;
+    margin-top: var(--space-6);
+    padding: 0;
+    list-style: none;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .panels li { padding: var(--space-4) var(--space-5) var(--space-5); background: var(--surface); }
+  .panel-title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    /* At most four lines; the full headline is still there for screen readers and on the source page. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

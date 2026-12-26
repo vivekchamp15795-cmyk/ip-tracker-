@@ -15,7 +15,7 @@ const d = (x: Date) => formatDateIST(x.toISOString());
       <div class="what">
         <p>{e.text}</p>
         {e.deadline && <p class="deadline">Deadline: <time datetime={e.deadline.toISOString()}>{d(e.deadline)}</time></p>}
-        <p class="source"><a class="tap" href={e.url}>Source<span class="visually-hidden">: {e.text}</span><span aria-hidden="true"> ↗</span></a></p>
+        <p class="source"><a class="tap" href={e.url}>Source<span class="visually-hidden">: {e.text}</span><span aria-hidden="true">&nbsp;↗</span></a></p>
       </div>
     </li>
   ))}

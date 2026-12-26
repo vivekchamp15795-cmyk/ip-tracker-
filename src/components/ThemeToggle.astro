@@ -1,10 +1,10 @@
 ---
 // Light/dark switch.
-// - Until the reader clicks it, the site follows their device setting.
-// - After a click, their choice is saved in this browser (localStorage) and wins over the device setting.
-// The very first paint is handled by a tiny script in Base.astro, so there's no white flash in dark mode.
+// - Until the reader clicks it, the site shows its own navy-and-gold (dark) look.
+// - After a click, their choice is saved in this browser (localStorage).
+// The very first paint is handled by a tiny script in Base.astro, so there's no flash of the wrong theme.
 ---
-<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="true">
   <svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
@@ -47,13 +47,10 @@
 <script>
   const STORAGE_KEY = 'theme';
   const root = document.documentElement;
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-  // What the reader sees right now: their saved choice, otherwise their device setting.
+  // What the reader sees right now: their saved choice, otherwise dark.
   function currentTheme(): 'light' | 'dark' {
-    const chosen = root.dataset.theme;
-    if (chosen === 'light' || chosen === 'dark') return chosen;
-    return systemDark.matches ? 'dark' : 'light';
+    return root.dataset.theme === 'light' ? 'light' : 'dark';
   }
 
   // Keep every toggle button's pressed state in step with the theme on screen.
@@ -73,7 +70,5 @@
     });
   });
 
-  // If the reader hasn't chosen and changes their device setting, follow it live.
-  systemDark.addEventListener('change', syncButtons);
   syncButtons();
 </script>

@@ -3,6 +3,7 @@
 // Wide screens (1024px and up): the menu is a row of links.
 // Narrower screens: a "Menu" button opens the links in a panel. It works by keyboard,
 // closes with Escape (focus goes back to the button), and closes when you click outside it.
+// The header stays navy in the light theme too (data-theme="dark" on it).
 // Without JavaScript, the links simply show in a row that wraps, so nothing is ever hidden.
 import ThemeToggle from './ThemeToggle.astro';
 import { SITE_NAME, mainNav, url } from '../lib/site';
@@ -12,7 +13,7 @@ const here = Astro.url.pathname;
 const isCurrent = (path: string) => here.startsWith(url(path));
 const searchHref = url('search/');
 ---
-<header class="site-header">
+<header class="site-header" data-theme="dark">
   <div class="container bar">
     <a class="wordmark" href={url()}>{SITE_NAME}</a>
 
@@ -73,8 +74,8 @@ const searchHref = url('search/');
     align-items: center;
     min-height: var(--tap-min);
     font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: var(--text-h3);
+    font-weight: 400;
+    font-size: 1.375rem;
     color: var(--accent);
     text-decoration: none;
     white-space: nowrap;
@@ -173,6 +174,13 @@ const searchHref = url('search/');
     :global(html.js) .menu.is-open { display: flex; }
     :global(html.js) .menu a { display: flex; width: 100%; font-size: var(--text-body); }
     :global(html.js) .menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--accent); }
+  }
+
+  /* Phones: tighter, so the name, Menu, search and theme buttons stay on one line. */
+  @media (max-width: 639px) {
+    .bar { gap: var(--space-2); }
+    .wordmark { font-size: 1.125rem; }
+    .tools { gap: var(--space-1); }
   }
 
   /* Very narrow phones: keep only the search icon (label stays for screen readers). */

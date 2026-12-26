@@ -1,6 +1,5 @@
 ---
-// Says what kind of item it is, e.g. JUDGMENT or NOTICE. Plain muted text with a small square marker,
-// so it reads as a label and is easy to tell apart from the right and forum pills.
+// Says what kind of item it is, e.g. JUDGMENT or NOTICE. Plain muted text, after the right and the forum.
 import { TYPES, TYPE_SHORT, type ItemType } from '../lib/taxonomy';
 
 interface Props {
@@ -12,22 +11,8 @@ const { type } = Astro.props;
 
 <style>
   .type-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
     color: var(--muted);
     font-size: var(--text-badge);
     line-height: var(--leading-badge);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .type-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: currentColor;
-    border-radius: 1px;
   }
 </style>

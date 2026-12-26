@@ -35,11 +35,11 @@ const fresh = forceNew ?? isNew(item.published_at);
   </p>
   <div class="body">
     <p class="title">
-      <a href={item.url} class="tap" lang={item.lang ?? langOf(item.title)} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true"> ↗</span></a>
+      <a href={item.url} class="tap" lang={item.lang ?? langOf(item.title)} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true">&nbsp;↗</span></a>
     </p>
     {item.summary && <p class="summary">{item.summary}</p>}
     <p class="meta-row">
-      {item.right.map((r) => <RightBadge right={r} />)}
+      {item.right.filter((r) => r !== 'other').map((r) => <RightBadge right={r} />)}
       <ForumBadge forum={item.forum} />
       <TypeBadge type={item.type} />
       <span class="source">{sourceName}{item.first_seen && ' · time shown is when we first saw it'}</span>
@@ -57,7 +57,7 @@ const fresh = forceNew ?? isNew(item.published_at);
     border-bottom: 1px solid var(--rule);
   }
   @media (min-width: 640px) {
-    .wire-item { grid-template-columns: 13rem 1fr; }
+    .wire-item { grid-template-columns: 11.5rem 1fr; }
   }
   .when {
     display: flex;
@@ -96,7 +96,7 @@ const fresh = forceNew ?? isNew(item.published_at);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1) var(--space-2);
+    gap: 0 var(--space-3);
   }
   .source { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
 </style>

@@ -19,11 +19,11 @@ const { rows } = Astro.props;
 <ol class="speed-index" role="list">
   {rows.map((r) => (
     <li class="speed-row">
-      <p class="speed"><span class="mono">{r.speed}</span></p>
+      <p class="speed">{r.speed}</p>
       <div class="what">
         <h3 class="label"><a class="tap" href={url(r.path)}>{r.label}</a></h3>
         {r.newest
-          ? <p class="newest"><a class="tap" href={r.newest.href}>{r.newest.title}{r.newest.external && <span class="ext" aria-hidden="true"> ↗</span>}</a></p>
+          ? <p class="newest"><a class="tap" href={r.newest.href}>{r.newest.title}{r.newest.external && <span class="ext" aria-hidden="true">&nbsp;↗</span>}</a></p>
           : <p class="newest empty">{r.emptyText}</p>}
       </div>
       {r.count > 1 && (
@@ -43,15 +43,12 @@ const { rows } = Astro.props;
   }
   .speed-row {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    gap: var(--space-1) var(--space-4);
-    padding: var(--space-4);
+    grid-template-columns: 4rem 1fr;
+    gap: 0 var(--space-3);
+    padding: var(--space-3) var(--space-4);
   }
   .speed-row + .speed-row { border-top: 1px solid var(--rule); }
-  @media (min-width: 640px) {
-    .speed-row { grid-template-columns: 5rem 1fr auto; align-items: baseline; }
-  }
-  .speed { color: var(--muted); padding-top: 4px; }
+  .speed { color: var(--accent); font-size: var(--text-meta); line-height: var(--leading-h3); }
   .label { font-size: var(--text-h3); line-height: var(--leading-h3); }
   .label a { color: var(--ink); text-decoration: none; }
   .label a:hover { color: var(--accent); text-decoration: underline; }
@@ -61,7 +58,6 @@ const { rows } = Astro.props;
   .ext { color: var(--muted); }
   .empty { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
   .more { grid-column: 2; font-size: var(--text-meta); white-space: nowrap; }
-  @media (min-width: 640px) { .more { grid-column: 3; } }
   /* inline-block (not flex) so the space before the arrow survives; padding keeps a 44px tap height */
   .more a { display: inline-block; padding-block: 12px; font-weight: 500; }
 </style>
