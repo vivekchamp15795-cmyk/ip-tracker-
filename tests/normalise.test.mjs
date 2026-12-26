@@ -104,3 +104,20 @@ test('isAboutIP recognises IP in general as well as named rights', () => {
   assert.equal(isAboutIP('Patents (Amendment) Rules'), true);
   assert.equal(isAboutIP('Adjournment in execution petitions'), false);
 });
+
+test('require_date never invents a date: undated and future entries are left out', () => {
+  const strict = { ...source, require_date: true };
+  const entry = (published) => ({ title: 'Patent notice', link: 'https://x.example/1', published });
+  assert.equal(normaliseEntry(entry(null), strict, FETCHED), null);
+  assert.equal(normaliseEntry(entry('2026-12-25T00:00:00Z'), strict, FETCHED), null);
+  assert.equal(normaliseEntry(entry('2026-12-18T00:00:00Z'), strict, FETCHED).published_at, '2026-12-18T00:00:00.000Z');
+});
+
+test('feed_day_offset keeps the publisher\'s own calendar day; exclude and lang work', () => {
+  const s = { ...source, feed_day_offset: 8, exclude: '^boas festas', lang: 'pt' };
+  const item = normaliseEntry({ title: 'News', link: 'https://x.example/2', published: '2026-11-12T16:00:00Z' }, s, FETCHED);
+  assert.equal(item.published_at, '2026-11-12T18:30:00.000Z'); // 13 Nov in India, as in Singapore
+  assert.equal(item.date_only, true);
+  assert.equal(item.lang, 'pt');
+  assert.equal(normaliseEntry({ title: 'Boas festas!', link: 'https://x.example/3', published: FETCHED }, s, FETCHED), null);
+});

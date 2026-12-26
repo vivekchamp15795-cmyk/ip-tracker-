@@ -1,5 +1,5 @@
 {
-  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline.",
+  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline. 'require_date': true leaves out entries with no readable date instead of dating them today. 'exclude': a pattern for headlines to skip (e.g. festive greetings). 'lang': language of the headlines if not English. 'feed_day_offset': for feeds that give only a day, their hours ahead of UTC.",
   "sources": [
     {
       "id": "ipindia-news",
@@ -46,7 +46,8 @@
       "forum": "ip-office",
       "jurisdiction": "in",
       "verify": true,
-      "note": "Checked 22 Dec 2026: the home page's \"What's new\" list (ul.body > li), each link starting with its date, e.g. \"06-07-2026: Public notice …\". robots.txt: none (allowed)."
+      "note": "its website now forwards to IP India, which we already check (seen 26 Dec 2026)",
+      "enabled": false
     },
     {
       "id": "dhc-notifications",
@@ -193,6 +194,583 @@
       "forum": "media",
       "jurisdiction": "eu",
       "verify": true
+    },
+    {
+      "id": "livelaw",
+      "name": "LiveLaw (IP headlines only)",
+      "homepage": "https://www.livelaw.in/",
+      "url": "https://www.livelaw.in/google_feeds.xml",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: the public all-news feed, no login used. only_ip keeps headlines that name an IP right. robots.txt allows it."
+    },
+    {
+      "id": "livelaw-ipr",
+      "name": "LiveLaw IPR section",
+      "homepage": "https://www.livelaw.in/ipr",
+      "url": "https://www.livelaw.in/category/ipr/google_feeds.xml",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: LiveLaw's own public IPR feed, no login used. robots.txt allows it.",
+      "exclude": "defamat|libel"
+    },
+    {
+      "id": "bar-bulletin",
+      "name": "The Bar Bulletin: Intellectual Property",
+      "homepage": "https://thebarbulletin.com/topics/intellectual-property/",
+      "url": "https://thebarbulletin.com/topics/intellectual-property/",
+      "method": "page",
+      "page": {
+        "row": "article.elementor-post",
+        "title": ".elementor-post__title a",
+        "date": ".elementor-post-date",
+        "date_format": "words"
+      },
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its Intellectual Property topic page. robots.txt allows it."
+    },
+    {
+      "id": "ipindia-rti",
+      "name": "IP India RTI disclosures",
+      "homepage": "https://ipindia.gov.in/pages/rti",
+      "url": "https://ipindia.gov.in/pages/rti",
+      "method": "page",
+      "page": {
+        "row": "tr:has(.doc-date)",
+        "title": "td:nth-child(2)",
+        "link": "a.linkColor",
+        "date": ".doc-date",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "ip-office",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: table of documents, each with \"Published on\". robots.txt allows it."
+    },
+    {
+      "id": "epo",
+      "name": "European Patent Office news",
+      "homepage": "https://www.epo.org/en/news-events",
+      "url": "https://www.epo.org/en/news-events",
+      "method": "page",
+      "page": {
+        "row": "div:has(> .field--type-published-at-wrapper)",
+        "title": ".field--name-title a",
+        "date": ".field--type-published-at",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: latest news on the News & events page. robots.txt allows it."
+    },
+    {
+      "id": "ip5",
+      "name": "IP5 offices news and notices",
+      "homepage": "https://www.fiveipoffices.org/resources/importantnotices",
+      "url": "https://link.epo.org/ip5/news_rss.xml",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "intl",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+    },
+    {
+      "id": "aripo",
+      "name": "ARIPO news (African Regional IP Organization)",
+      "homepage": "https://www.aripo.org/",
+      "url": "https://www.aripo.org/",
+      "method": "page",
+      "page": {
+        "row": "div.entry:has(.entry-title a[href^=\"news/\"])",
+        "title": ".entry-title a",
+        "date": "time.entry-date",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: news entries on the home page. robots.txt allows it."
+    },
+    {
+      "id": "oapi",
+      "name": "OAPI news (African Intellectual Property Organization, in French)",
+      "homepage": "https://oapi.int/",
+      "url": "https://oapi.int/feed/",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "lang": "fr",
+      "exclude": "joyeuses f[eê]tes|bonne ann[ée]e",
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+    },
+    {
+      "id": "uspto-fr",
+      "name": "USPTO Federal Register notices",
+      "homepage": "https://www.uspto.gov/learning-and-resources/federal-register",
+      "url": "https://www.uspto.gov/learning-and-resources/federal-register",
+      "method": "page",
+      "page": {
+        "row": "li:has(> a[href*=\"govinfo.gov/content/pkg/FR-\"])",
+        "title": ":self",
+        "title_remove": "\\[\\s*(TEXT|PDF)\\s*\\]|\\(\\d{1,2} [a-z]+ 20\\d\\d\\)|^\\s*\\[[^\\]]*\\]\\s*-\\s*",
+        "link": "a[href*=\"govinfo.gov/content/pkg/FR-\"]",
+        "date": "a[href*=\"govinfo.gov/content/pkg/FR-\"]",
+        "date_attr": "href",
+        "date_format": "YYYY-MM-DD"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: the year's Federal Register notices; dates come from the official document address. robots.txt allows it."
+    },
+    {
+      "id": "ukipo",
+      "name": "UK Intellectual Property Office",
+      "homepage": "https://www.gov.uk/government/organisations/intellectual-property-office",
+      "url": "https://www.gov.uk/government/organisations/intellectual-property-office.atom",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+    },
+    {
+      "id": "cipo",
+      "name": "Canadian IP Office notices",
+      "homepage": "https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/notices-and-updates",
+      "url": "https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/notices-and-updates",
+      "method": "page",
+      "page": {
+        "row": "tr:has(td.nws-tbl-ttl)",
+        "title": "td.nws-tbl-ttl a",
+        "date": "td.nws-tbl-date time",
+        "date_attr": "datetime",
+        "date_format": "YYYY-MM-DD"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: table of notices and updates. robots.txt allows it."
+    },
+    {
+      "id": "cnipa",
+      "name": "CNIPA (China) in English",
+      "homepage": "https://english.cnipa.gov.cn/",
+      "url": "https://english.cnipa.gov.cn/",
+      "method": "page",
+      "page": {
+        "row": "a[href^=\"/art/20\"][title]",
+        "title": ":self",
+        "title_attr": "title",
+        "date": ":self",
+        "date_attr": "href",
+        "date_format": "YYYY-MM-DD"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "cn",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: home page items; dates come from the article address. robots.txt allows it."
+    },
+    {
+      "id": "ipos-news",
+      "name": "IPOS (Singapore) news",
+      "homepage": "https://www.ipos.gov.sg/news/news-collection/",
+      "url": "https://www.ipos.gov.sg/news/news-collection/rss.xml",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "feed_day_offset": 8,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+    },
+    {
+      "id": "ipos-circulars",
+      "name": "IPOS (Singapore) circulars",
+      "homepage": "https://www.ipos.gov.sg/manage-ip/resolveip-disputes-overview/circulars-and-news/",
+      "url": "https://www.ipos.gov.sg/manage-ip/resolveip-disputes-overview/circulars-and-news/",
+      "method": "page",
+      "page": {
+        "row": "tbody tr:has(td:nth-child(3))",
+        "title": "td:nth-child(3)",
+        "link": "td:nth-child(2) a",
+        "date": "td:nth-child(1)",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: table of circulars: date, number, subject. robots.txt allows it."
+    },
+    {
+      "id": "iponz",
+      "name": "IPONZ (New Zealand) news",
+      "homepage": "https://www.iponz.govt.nz/news/",
+      "url": "https://www.iponz.govt.nz/news/rss",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+    },
+    {
+      "id": "ige",
+      "name": "Swiss IP Institute newsroom",
+      "homepage": "https://www.ige.ch/en/services/newsroom",
+      "url": "https://www.ige.ch/en/services/newsroom",
+      "method": "page",
+      "page": {
+        "row": ".newsLatestItem",
+        "title": ".newsTitle",
+        "link": "a:has(.newsTitle)",
+        "date": ".newsDate",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: newsroom list (its own feed is not valid XML). robots.txt allows it."
+    },
+    {
+      "id": "dpma",
+      "name": "DPMA (Germany) news",
+      "homepage": "https://www.dpma.de/en/newsroom/news",
+      "url": "https://www.dpma.de/en/newsroom/news",
+      "method": "page",
+      "page": {
+        "row": "h4:has(> a.internal-link)",
+        "title": "a",
+        "title_remove": "^\\s*\\d{1,2}\\.\\d{1,2}\\.\\d{4}\\s*\\|\\s*",
+        "date": "a",
+        "date_format": "DD-MM-YYYY",
+        "title_next_if": "^(about us|dpma & the world|explore|press rel\\w+|events|background)$"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: news page; each headline starts with its date. robots.txt allows it."
+    },
+    {
+      "id": "ipoi",
+      "name": "IP Office of Ireland news and announcements",
+      "homepage": "https://ipoi.gov.ie/en/news-events/",
+      "url": "https://ipoi.gov.ie/en/news-events/",
+      "method": "page",
+      "page": {
+        "row": "a.results-item",
+        "title": ".results-list-item-title",
+        "link": ":self",
+        "date": ".results-text",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: news and events list, which includes the announcements. robots.txt allows it."
+    },
+    {
+      "id": "hk-news",
+      "name": "Hong Kong IP Department: what's new",
+      "homepage": "https://www.ipd.gov.hk/en/home/whats-new/",
+      "url": "https://www.ipd.gov.hk/en/home/whats-new/",
+      "method": "page",
+      "page": {
+        "row": "tr.row[data-url]",
+        "title": "td:nth-child(2)",
+        "link": ":self",
+        "link_attr": "data-url",
+        "date": "td:nth-child(1)",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: What's New table. robots.txt allows it."
+    },
+    {
+      "id": "hk-notices",
+      "name": "Hong Kong IP Department: official notices",
+      "homepage": "https://www.ipd.gov.hk/en/hk-ip-journal-notices/index.html",
+      "url": "https://www.ipd.gov.hk/en/hk-ip-journal-notices/index.html",
+      "method": "page",
+      "page": {
+        "row": "tr.item",
+        "title": "td:nth-child(2) a",
+        "date": "td:nth-child(1)",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: IP Journal notices table. robots.txt allows it."
+    },
+    {
+      "id": "hk-press",
+      "name": "Hong Kong IP Department: press releases",
+      "homepage": "https://www.ipd.gov.hk/en/tools-resources/press-releases/index.html",
+      "url": "https://www.ipd.gov.hk/en/tools-resources/press-releases/index.html",
+      "method": "page",
+      "page": {
+        "row": "tr.row_with_content",
+        "title": "td:nth-child(2) p",
+        "link": "td:nth-child(2) a",
+        "date": "td:nth-child(1)",
+        "date_format": "words"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: press release table. robots.txt allows it."
+    },
+    {
+      "id": "tipo",
+      "name": "TIPO (Taiwan) news",
+      "homepage": "https://www.tipo.gov.tw/en/tipo2/856.html",
+      "url": "https://www.tipo.gov.tw/en/tipo2/856.html",
+      "method": "page",
+      "page": {
+        "row": "li:has(> a .listTitle)",
+        "title": ".listTitle",
+        "link": "a",
+        "date": "time",
+        "date_format": "YYYY-MM-DD"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: news list with publish dates. robots.txt allows it."
+    },
+    {
+      "id": "inpi-br",
+      "name": "INPI (Brazil) news, in Portuguese",
+      "homepage": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/ultimas-noticias",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/ultimas-noticias",
+      "method": "page",
+      "page": {
+        "row": "article.tileItem",
+        "title": ".tileHeadline a",
+        "date": ".documentByLine",
+        "date_format": "DD-MM-YYYY"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "lang": "pt",
+      "exclude": "^boas festas",
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: latest news list. robots.txt allows it."
+    },
+    {
+      "id": "impi-mx",
+      "name": "IMPI (Mexico) news, in Spanish",
+      "homepage": "https://www.gob.mx/impi",
+      "url": "https://www.gob.mx/impi/archivo/articulos?idiom=es",
+      "method": "page",
+      "page": {
+        "row": "article:has(time[date])",
+        "title": "h2",
+        "link": "a.small-link",
+        "date": "time",
+        "date_attr": "date",
+        "date_format": "YYYY-MM-DD"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "lang": "es",
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: article archive. robots.txt allows it."
+    },
+    {
+      "id": "cipc-za",
+      "name": "CIPC (South Africa) IP notices",
+      "homepage": "https://iponline.cipc.co.za/Publications/Notices.aspx",
+      "url": "https://iponline.cipc.co.za/Publications/Notices.aspx",
+      "method": "page",
+      "page": {
+        "row": "tr:has(a.lnkStyle)",
+        "title": "a.lnkStyle",
+        "date": "td:last-child",
+        "date_format": "YYYY-MM-DD"
+      },
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: table of notices and documentation. robots.txt allows it."
+    },
+    {
+      "id": "boip",
+      "name": "BOIP (Benelux) news",
+      "homepage": "https://www.boip.int/en/ip-professionals/news",
+      "url": "https://www.boip.int/en/feed/articles/5/latest.rss",
+      "method": "rss",
+      "type": "notice",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "exclude": "^merry christmas|^happy new year",
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
     }
   ]
 }

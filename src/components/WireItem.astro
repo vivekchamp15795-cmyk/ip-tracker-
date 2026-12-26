@@ -35,7 +35,7 @@ const fresh = forceNew ?? isNew(item.published_at);
   </p>
   <div class="body">
     <p class="title">
-      <a href={item.url} class="tap" lang={langOf(item.title)} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true"> ↗</span></a>
+      <a href={item.url} class="tap" lang={item.lang ?? langOf(item.title)} data-demo={demoState}>{item.title}<span class="ext" aria-hidden="true"> ↗</span></a>
     </p>
     {item.summary && <p class="summary">{item.summary}</p>}
     <p class="meta-row">

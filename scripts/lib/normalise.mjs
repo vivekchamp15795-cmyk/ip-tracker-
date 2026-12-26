@@ -84,6 +84,9 @@ export function normaliseEntry(entry, source, fetchedAt) {
   // Sources that publish on every subject (e.g. a High Court's notices) keep only the IP ones.
   if (source.only_ip && !isAboutIP(title)) return null;
 
+  // Seasonal greetings and the like, listed per source as a pattern in "exclude".
+  if (source.exclude && new RegExp(source.exclude, 'iu').test(title)) return null;
+
   let url;
   try {
     url = canonicalUrl(String(entry.link).trim(), source.url);
@@ -91,6 +94,20 @@ export function normaliseEntry(entry, source, fetchedAt) {
     return null; // not a real link
   }
   if (!/^https?:/.test(url)) return null;
+
+  // Some feeds give a day as midnight in their own country ("feed_day_offset", hours ahead of UTC).
+  // Keep that calendar day, and don't show a time the publisher never gave.
+  if (source.feed_day_offset !== undefined && entry.published) {
+    const day = new Date(Date.parse(entry.published) + source.feed_day_offset * HOUR).toISOString().slice(0, 10);
+    entry = { ...entry, published: new Date(`${day}T00:00:00+05:30`).toISOString(), dateOnly: true };
+  }
+
+  // "require_date" sources: never guess. An undated entry would otherwise look brand new, so it is
+  // left out; one dated in the future (time zones) is picked up once that day arrives in India.
+  if (source.require_date) {
+    const ms = Date.parse(entry.published ?? '');
+    if (Number.isNaN(ms) || ms > Date.parse(fetchedAt) + HOUR) return null;
+  }
 
   // Use the feed's date; if it's missing, broken or more than an hour in the future, use the time we found it.
   const fetchedMs = new Date(fetchedAt).getTime();
@@ -117,6 +134,7 @@ export function normaliseEntry(entry, source, fetchedAt) {
     jurisdiction: source.jurisdiction,
     type: source.type,
     ...(dateOnly ? { date_only: true } : {}),
+    ...(source.lang ? { lang: source.lang } : {}),
   };
 }
 

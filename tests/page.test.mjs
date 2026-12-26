@@ -70,3 +70,26 @@ test('strip_leading_date removes a date written in front of the headline, and th
   assert.equal(entries[0].published, '2026-07-05T18:30:00.000Z');
   assert.equal(entries[0].link, 'https://copyright.example.gov/Documents/n1.pdf');
 });
+
+test('dates written as words or year-first are read; impossible or missing ones are not', () => {
+  for (const [text, format] of [['10 Dec 2026', 'words'], ['December 10, 2026', 'words'], ['Publish Date：2026/12/10', 'YYYY-MM-DD'], ['/art/2026/12/10/a.html', 'YYYY-MM-DD']]) {
+    assert.deepEqual(parseDate(text, format), { iso: '2026-12-09T18:30:00.000Z', dateOnly: true }, text);
+  }
+  assert.equal(parseDate('soon', 'words'), null);
+  assert.equal(parseDate('2026-13-01', 'YYYY-MM-DD'), null);
+});
+
+test('":self", attributes and title_remove', () => {
+  const html = '<a href="/art/2026/12/4/x.html" title="Full headline here">Full head...</a><li>[0651-1] - New rule [<a href="/FR-2026-11-10/x">TEXT</a>] (10 November 2026)</li>';
+  const [a] = parsePage(html, { row: 'a[title]', title: ':self', title_attr: 'title', date: ':self', date_attr: 'href', date_format: 'YYYY-MM-DD' }, PAGE_URL);
+  assert.equal(a.title, 'Full headline here');
+  assert.equal(a.published, '2026-12-03T18:30:00.000Z');
+  const [b] = parsePage(html, { row: 'li', title: ':self', link: 'a', title_remove: '\\[TEXT\\]|\\(\\d+ [a-z]+ \\d+\\)|^\\[[^\\]]*\\] - ' }, PAGE_URL);
+  assert.equal(b.title.trim(), 'New rule');
+});
+
+test('a section label is replaced by the headline that follows it, and long paragraphs are never copied', () => {
+  const html = '<h4><a href="/a">08.12.2026 | Events</a></h4><p>Save the date</p><h4><a href="/b">Events</a></h4><p>' + 'x'.repeat(200) + '</p><h4><a href="/c">Notice No. 7</a></h4><p>detail</p>';
+  const entries = parsePage(html, { row: 'h4', title: 'a', title_remove: '^[\\d.]+ \\| ', title_next_if: '^events$' }, PAGE_URL);
+  assert.deepEqual(entries.map((e) => e.title), ['Save the date', 'Notice No. 7']);
+});

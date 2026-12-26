@@ -13,5 +13,6 @@ export interface Item {
   jurisdiction: Jurisdiction;
   type: ItemType;
   summary?: string;        // our own words, 200 characters at most
+  lang?: string;           // language of the headline when it isn't English, e.g. "pt"
   date_only?: boolean;     // the source gave a date but no time: show the date alone
 }
