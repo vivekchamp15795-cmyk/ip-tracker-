@@ -10,6 +10,7 @@ import LiveBlock from '../components/LiveBlock.astro';
 import RecentJudgment from '../components/RecentJudgment.astro';
 import { getItems, getRecentItems, isIndia } from '../lib/items';
 import { getRecentJudgments } from '../lib/found';
+import { isTender } from '../../scripts/lib/tender.mjs';
 import { getTrackingMoved } from '../lib/editorial';
 import { getIssues } from '../lib/content';
 import { formatDateIST } from '../lib/time';
@@ -17,8 +18,8 @@ import { SITE_TITLE, url } from '../lib/site';
 import { websiteLd } from '../lib/structured-data';
 
 const allItems = getItems();
-// The four newest Indian items go at the top; the Live block below lists the rest, so nothing shows twice.
-const top = allItems.filter(isIndia).slice(0, 4);
+// The four newest Indian items go at the top (not the office's own tenders: scripts/lib/tender.mjs); the Live block below lists the rest, so nothing shows twice.
+const top = allItems.filter((i) => isIndia(i) && !isTender(i)).slice(0, 4);
 const rest = allItems.filter((i) => !top.includes(i));
 const live = getRecentItems(72);
 const judgments = await getRecentJudgments();
