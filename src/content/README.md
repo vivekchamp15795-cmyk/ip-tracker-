@@ -23,7 +23,7 @@ real entries of your own.
    made a mistake, the terminal names the file and the field (for example *"official_url must be a
    full web address"*). Fix it and save; the page reloads by itself.
 
-When you're happy, commit and push. The site rebuilds within 30 minutes.
+When you're happy, commit and push. The site rebuilds within a few minutes.
 
 ## The fields
 

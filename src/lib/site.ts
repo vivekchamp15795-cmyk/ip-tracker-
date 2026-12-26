@@ -52,4 +52,4 @@ export function clip(text: string, max = 155): string {
 }
 
 /** The picture shown when a page is shared on WhatsApp, LinkedIn, X and so on (1200 × 630). */
-export const SHARE_IMAGE = { path: 'og/default.png', width: 1200, height: 630, alt: 'IP Unpacked: Indian IP law, as it happens. Judgments, IP Office notices and rule changes, checked every 30 minutes.' };
+export const SHARE_IMAGE = { path: 'og/default.png', width: 1200, height: 630, alt: 'IP Unpacked: Indian IP law, as it happens. Judgments, IP Office notices and rule changes, checked about once an hour.' };

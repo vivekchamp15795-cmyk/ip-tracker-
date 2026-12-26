@@ -26,10 +26,10 @@ for (const j of judgments) {
 const facets = judgments.map((j) => ({ right: j.rights, forum: j.forum, jurisdiction: 'in' as const, type: 'judgment' as const }));
 const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judgments'}`;
 ---
-<Base title="Recent IP judgments" description="New intellectual property judgments and orders from Indian courts, traced every 30 minutes, with the parties, court, date and a link to the judgment.">
+<Base title="Recent IP judgments" description="New intellectual property judgments and orders from Indian courts, traced about once an hour, with the parties, court, date and a link to the judgment.">
   <PhotoBanner photo="judgments">
     <h1>Recent IP judgments</h1>
-    <p class="lead">New intellectual property judgments and orders from Indian courts. We look for new ones every 30 minutes and list the parties, court, date and where to read each one.</p>
+    <p class="lead">New intellectual property judgments and orders from Indian courts. We look for new ones about once an hour and list the parties, court, date and where to read each one.</p>
     <p class="meta" data-result-count data-count-noun="judgment" aria-live="polite">{count}</p>
   </PhotoBanner>
   <div class="judgments">

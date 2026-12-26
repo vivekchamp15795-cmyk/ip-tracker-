@@ -15,6 +15,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 - Hand-written content: Astro content collections in src/content (judgments, tracking).
 - Search: Pagefind, run after the build.
 - Automation: GitHub Actions cron every 30 minutes -> collect -> build -> deploy to GitHub Pages.
+  GitHub starts only about half of those runs, so the site says "about once an hour": keep that wording (owner's decision, 26 Dec 2026).
 - Package manager: npm. Node: current LTS.
 
 ## Folder structure

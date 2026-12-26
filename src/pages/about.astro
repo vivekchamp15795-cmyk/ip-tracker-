@@ -10,11 +10,11 @@ import { photos, commonsUrl } from '../lib/photos';
 const sources = getSourceRows().filter((r) => r.health !== 'off').map((r) => r.source);
 const mail = `mailto:${CORRECTIONS_EMAIL}`;
 ---
-<Base title="About" description="What IP Unpacked covers, who runs it, where its updates come from, how they are collected every 30 minutes, and how AI is and isn't used.">
+<Base title="About" description="What IP Unpacked covers, who runs it, where its updates come from, how they are collected about once an hour, and how AI is and isn't used.">
   <article class="page prose">
     <h1>About</h1>
 
-    <p class="lead">IP Unpacked tracks intellectual property law developments in India: court judgments, IP Office notifications, rule changes and policy updates, collected in one place and checked for updates every 30 minutes. Coverage will expand to other jurisdictions over time.</p>
+    <p class="lead">IP Unpacked tracks intellectual property law developments in India: court judgments, IP Office notifications, rule changes and policy updates, collected in one place and checked for updates about once an hour. Coverage will expand to other jurisdictions over time.</p>
 
     <p>The site is run by {EDITOR}.</p>
 
@@ -26,14 +26,14 @@ const mail = `mailto:${CORRECTIONS_EMAIL}`;
     <p>The <a href={url('sources/')}>Sources page</a> shows when each one was last checked and whether it is working.</p>
 
     <h2 id="method">How it works</h2>
-    <p>Every 30 minutes, a small program visits each source once. It reads the site's RSS feed or, for sites without one, its list of notices. From each new entry it keeps only the headline, the link and the date; it never copies the article itself. Each entry is tagged by right, forum, jurisdiction and type, and all times are shown in Indian Standard Time.</p>
+    <p>About once an hour, a small program visits each source once. It reads the site's RSS feed or, for sites without one, its list of notices. From each new entry it keeps only the headline, the link and the date; it never copies the article itself. Each entry is tagged by right, forum, jurisdiction and type, and all times are shown in Indian Standard Time.</p>
     <p>Judgment summaries and tracked issues are written by {EDITOR}. Each judgment summary links to a copy of the judgment: the official one where we have it, or the open dataset copy, marked as such.</p>
 
     <h2 id="ai">How AI is used</h2>
     <p>Some judgment summaries and law change notes may be drafted with the help of an AI tool. Any such piece is checked and edited by {EDITOR} before it is published, and is marked <strong>“AI-assisted”</strong> with the date it was reviewed. Collected headlines are shown as their publishers wrote them.</p>
 
     <h2 id="bot">For website owners</h2>
-    <p>Our collector identifies itself as <code>IPUnpackedBot/1.0</code>. It reads your robots.txt first and respects it, fetches each source at most once every 30 minutes, and never goes behind a login or paywall. If you would like us to stop checking your site, write to <a href={mail}>{CORRECTIONS_EMAIL}</a>.</p>
+    <p>Our collector identifies itself as <code>IPUnpackedBot/1.0</code>. It reads your robots.txt first and respects it, normally checks each source about once an hour (sometimes sooner, when we publish a change to this site), and never goes behind a login or paywall. If you would like us to stop checking your site, write to <a href={mail}>{CORRECTIONS_EMAIL}</a>.</p>
 
     <h2 id="contact">Corrections, suggestions and tips</h2>
     <p>Write to <a href={mail}>{CORRECTIONS_EMAIL}</a>.</p>

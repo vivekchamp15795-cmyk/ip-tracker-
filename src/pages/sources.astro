@@ -76,7 +76,7 @@ const METHOD_LABEL: Record<string, string> = {
 
     <section class="method prose" aria-labelledby="how">
       <h2 id="how">How collection works</h2>
-      <p>Every 30 minutes a small program visits each source once. It first reads the site's robots.txt (where a website says what automated tools may fetch) and skips the source if it isn't allowed. It then reads the RSS feed, or for sites without a feed, the listing page.</p>
+      <p>About once an hour, a small program visits each source once. It first reads the site's robots.txt (where a website says what automated tools may fetch) and skips the source if it isn't allowed. It then reads the RSS feed, or for sites without a feed, the listing page.</p>
       <p>From each entry we keep only the headline, the link and the date. A few lists give no dates; there, we show when our program first saw the entry and say so. We never copy article text. Notices link to the official copy. Judgments link to the court's own copy where we can reach it, and otherwise to an open dataset copy, Indian Kanoon or the news report, clearly labelled. For the Delhi High Court, one run reads its list of judgments and the next opens one judgment to see whether it is about IP. A source that can't be reached is marked as failing here; the rest of the site keeps working.</p>
       <p class="meta">Our collector identifies itself as <code>IPUnpackedBot/1.0</code>. Site owners can read more on the <a href={url('about/')}>About page</a>.</p>
     </section>

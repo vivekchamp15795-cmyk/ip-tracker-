@@ -22,7 +22,7 @@ export function websiteLd() {
     name: SITE_NAME,
     alternateName: SITE_TITLE,
     url: absoluteUrl(''),
-    description: 'India-first tracker of new intellectual property law developments, updated every 30 minutes.',
+    description: 'India-first tracker of new intellectual property law developments, updated about once an hour.',
     inLanguage: 'en-IN',
     publisher: site,
     potentialAction: {

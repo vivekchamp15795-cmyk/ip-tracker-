@@ -24,7 +24,7 @@ export function alertBody(failing, now = Date.now(), siteUrl = '') {
     '',
     '**What to do:** open the source\'s page in a browser. If it moved or changed its layout, update its entry in `sources/sources.json` (or ask Claude to). If it is gone for good, set `"enabled": false` there.',
     '',
-    `This issue updates itself every 30 minutes and closes itself once every source works again.${siteUrl ? ` Live status: ${siteUrl}sources/` : ''}`,
+    `This issue updates itself about once an hour and closes itself once every source works again.${siteUrl ? ` Live status: ${siteUrl}sources/` : ''}`,
   ];
   return lines.join('\n') + '\n';
 }
