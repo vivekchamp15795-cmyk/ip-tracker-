@@ -131,7 +131,8 @@
       "detect_right": true,
       "forum": "media",
       "jurisdiction": "in",
-      "verify": true
+      "verify": true,
+      "finder": "spicyip-weekly"
     },
     {
       "id": "ipkat",
@@ -235,14 +236,8 @@
       "id": "bar-bulletin",
       "name": "The Bar Bulletin: Intellectual Property",
       "homepage": "https://thebarbulletin.com/topics/intellectual-property/",
-      "url": "https://thebarbulletin.com/topics/intellectual-property/",
-      "method": "page",
-      "page": {
-        "row": "article.elementor-post",
-        "title": ".elementor-post__title a",
-        "date": ".elementor-post-date",
-        "date_format": "words"
-      },
+      "url": "https://thebarbulletin.com/category/intellectual-property/feed/",
+      "method": "rss",
       "type": "commentary",
       "right": [
         "other"
@@ -252,7 +247,8 @@
       "forum": "media",
       "jurisdiction": "in",
       "verify": true,
-      "note": "Checked 26 Dec 2026: its Intellectual Property topic page. robots.txt allows it."
+      "note": "Checked 26 Dec 2026: its public Intellectual Property feed. robots.txt allows it.",
+      "finder": "bar-bulletin"
     },
     {
       "id": "ipindia-rti",
@@ -957,6 +953,61 @@
       "forum": "foreign",
       "jurisdiction": "eu",
       "note": "Checked 26 Dec 2026: EUIPO's own site refuses automated visitors, so we read the EU's joint press release page and keep EUIPO and other IP items. robots.txt allows it."
+    },
+    {
+      "id": "bar-and-bench",
+      "name": "Bar and Bench: Intellectual Property",
+      "homepage": "https://www.barandbench.com/topic/intellectual-property",
+      "url": "https://www.barandbench.com/topic/intellectual-property",
+      "method": "page",
+      "page": {
+        "row": ".arr--default-story-content",
+        "title": ".arr--headline a",
+        "date": "time",
+        "date_attr": "datetime"
+      },
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its Intellectual Property topic page; headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "delhi-hc-judgments",
+      "name": "Delhi High Court: latest judgments",
+      "homepage": "https://delhihighcourt.nic.in/web/judgement/fetch-data",
+      "url": "https://delhihighcourt.nic.in/web/judgement/fetch-data",
+      "method": "finder",
+      "finder": "delhi",
+      "type": "judgment",
+      "right": [
+        "other"
+      ],
+      "forum": "hc-delhi",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: the site has no robots.txt. One run reads the list, the next opens one judgment that may be about IP."
+    },
+    {
+      "id": "indiankanoon",
+      "name": "Indian Kanoon: court feeds",
+      "homepage": "https://indiankanoon.org/feeds/",
+      "url": "https://indiankanoon.org/feeds/",
+      "method": "finder",
+      "finder": "kanoon",
+      "type": "judgment",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feeds of new judgments, one court per run in turn. robots.txt allows them."
     }
   ]
 }

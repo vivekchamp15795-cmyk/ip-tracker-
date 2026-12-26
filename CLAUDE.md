@@ -19,8 +19,9 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 ## Folder structure
 /sources/sources.json        source registry (id, name, url, type, method, right, forum, jurisdiction)
 /scripts/collect.mjs         entry point for collection
-/scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs
-/data/                       items.json, status.json, seen.json (written by scripts only)
+/scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs; judgment finder: finder.mjs,
+                             judgment-parse.mjs, judgment-store.mjs, pdf.mjs
+/data/                       items.json, status.json, seen.json, judgments.json (written by scripts only)
 /src/styles/tokens.css       design tokens (below); global.css imports it
 /src/components/             one .astro file per component
 /src/layouts/                Base.astro
@@ -53,7 +54,11 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
 - Every item: id (hash of canonical URL), title, url, source_id, published_at (ISO, IST shown),
   fetched_at, right[], forum, jurisdiction, type, summary (our own words, <= 200 chars, optional).
 - Never store or display more than a headline and our own one-line summary from news sites or blogs.
-- Judgments: link to the official court or IP India copy. Never copy law-report headnotes.
+- Judgments: link to the official court or IP India copy where we have it. The automatic list may link to
+  Indian Kanoon or a news report instead, always labelled as such (owner's decision, 26 Dec 2026).
+  Our own summaries always need the official copy. Never copy law-report headnotes.
+- The judgment finder publishes only facts the source gives (parties, court, date, case number, judge, right).
+  No automatic summaries. data/judgments.json is permanent: never drop entries by age.
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.
 - Collector must never crash the whole run because one source fails: log it in status.json.

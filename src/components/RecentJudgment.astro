@@ -1,0 +1,59 @@
+---
+// One judgment in the recent list: date, court, right, parties, judge and case number (when the
+// source gives them), and clearly labelled links. Only our own reviewed summaries add a holding.
+import RightBadge from './RightBadge.astro';
+import type { RecentJudgment } from '../lib/found';
+import { dayKeyDate, formatIST } from '../lib/time';
+
+interface Props { judgment: RecentJudgment; compact?: boolean }
+const { judgment: j, compact = false } = Astro.props;
+const LABEL = { official: 'Official copy', indiankanoon: 'Indian Kanoon copy', report: 'Report' } as const;
+const rights = j.rights.filter((r) => r !== 'other');
+const main = j.summary?.href ?? j.links[0].url;
+const day = j.decidedOn ?? j.reportedOn!;
+---
+<article class:list={['judgment', { compact }]}>
+  <p class="when">
+    <span class="when-label">{j.decidedOn ? 'Decided' : 'Reported'}</span>
+    <time datetime={day}>{dayKeyDate(day)}</time>
+  </p>
+  <div class="body">
+    <p class="tags"><span class="court">{j.court}</span>{rights.map((r) => <RightBadge right={r} />)}</p>
+    <h3 class="title"><a class="tap" href={main}>{j.parties}</a></h3>
+    {(j.bench || j.caseNo) && (
+      <p class="meta">{j.bench}{j.bench && j.caseNo && ' · '}{j.caseNo && <span class="mono">{j.caseNo}</span>}</p>
+    )}
+    {j.summary && !compact && <p class="held"><span class="held-label">Our summary.</span> {j.summary.held}</p>}
+    <p class="links">
+      {j.summary && <a href={j.summary.href}>Read our summary<span class="visually-hidden"> of {j.parties}</span></a>}
+      {j.links.map((l) => (
+        <a href={l.url} class:list={[{ official: l.kind === 'official' }]}>
+          {l.kind === 'report' ? `${l.name} report` : LABEL[l.kind]}<span class="visually-hidden">: {j.parties}</span>
+        </a>
+      ))}
+    </p>
+    {j.foundAt && !compact && <p class="found">Found <time datetime={j.foundAt}>{formatIST(j.foundAt)}</time></p>}
+  </div>
+</article>
+
+<style>
+  .judgment { display: grid; gap: var(--space-2); padding-block: var(--space-4); }
+  .when { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .when time { color: var(--ink); font-weight: 500; }
+  .body > * + * { margin-top: var(--space-1); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+  .court { color: var(--muted); font-size: var(--text-badge); line-height: var(--leading-badge); }
+  .title { font-size: var(--text-h3); line-height: var(--leading-h3); overflow-wrap: anywhere; }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .meta, .found { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .held { margin-top: var(--space-2); }
+  .held-label { font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--text-meta); }
+  .links a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+  .links .official { font-weight: 500; }
+  @media (min-width: 640px) {
+    .judgment { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-4); }
+    .when-label { display: block; }
+  }
+</style>

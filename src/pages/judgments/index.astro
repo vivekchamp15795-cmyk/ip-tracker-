@@ -1,62 +1,53 @@
 ---
-// Judgments: every judgment summary, newest decision first, grouped by month,
-// with Right and Court filters (kept in the page address, like the Live wire).
+// Recent IP judgments: everything the judgment finder has traced, newest first, joined with our
+// reviewed summaries. Filters by right and court. Press headlines that name no case are listed
+// separately, and a note says which courts are covered and which aren't.
 import Base from '../../layouts/Base.astro';
-import JudgmentCard from '../../components/JudgmentCard.astro';
+import RecentJudgment from '../../components/RecentJudgment.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import { getJudgments, judgmentHref, iso } from '../../lib/content';
-import type { Right, Forum } from '../../lib/taxonomy';
+import { getRecentJudgments, getPressLeads, getFinderChecks, dateOf } from '../../lib/found';
+import { dayKeyDate, formatIST, formatDateIST } from '../../lib/time';
+import { url } from '../../lib/site';
 
-const judgments = await getJudgments();
+const judgments = await getRecentJudgments();
+const leads = getPressLeads(judgments);
+const checks = getFinderChecks();
 
-// Group by month of decision, e.g. "December 2026".
-const monthOf = (d: Date) => d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
-const months: { label: string; items: typeof judgments }[] = [];
+const monthOf = (day: string) => dayKeyDate(day).replace(/^\d+ /, '');
+const monthName = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const months: { key: string; label: string; items: typeof judgments }[] = [];
 for (const j of judgments) {
-  const label = monthOf(j.data.decided_on);
-  if (months.at(-1)?.label !== label) months.push({ label, items: [] });
+  const key = monthOf(dateOf(j));
+  if (months.at(-1)?.key !== key) months.push({ key, label: monthName(dateOf(j)), items: [] });
   months.at(-1)!.items.push(j);
 }
-// The filter bar works on the same four tags as feed items.
-const facets = judgments.map((j) => ({ right: j.data.rights as Right[], forum: j.data.court as Forum, jurisdiction: 'in' as const, type: 'judgment' as const }));
+const facets = judgments.map((j) => ({ right: j.rights, forum: j.forum, jurisdiction: 'in' as const, type: 'judgment' as const }));
 const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judgments'}`;
 ---
-<Base title="Judgments" description="Significant IP judgments, each with court, bench, date, statute, a short holding in our own words and a link to the official copy.">
+<Base title="Recent IP judgments" description="New intellectual property judgments and orders from Indian courts, traced every 30 minutes, with the parties, court, date and a link to the judgment.">
   <div class="judgments">
     <header class="page-head">
-      <h1>Judgments to read</h1>
-      <p class="lead">Significant IP judgments, each with the court, bench, date and statute, what was held in our own words, and a link to the official copy.</p>
+      <h1>Recent IP judgments</h1>
+      <p class="lead">New intellectual property judgments and orders from Indian courts. We look for new ones every 30 minutes and list the parties, court, date and where to read each one.</p>
       <p class="meta" data-result-count data-count-noun="judgment" aria-live="polite">{count}</p>
     </header>
 
     {judgments.length === 0 ? (
-      <EmptyState title="No judgment summaries yet" message="Summaries of significant judgments will appear here as they are written." />
+      <EmptyState title="No judgments yet" message="New IP judgments will appear here as they are found." />
     ) : (
-      <div class:list={['layout', { 'has-filters': judgments.length > 1 }]}>
-        {judgments.length > 1 && (
-          <aside class="sidebar" aria-label="Filters">
-            <FilterBar items={facets} groups={['right', 'forum']} label="Filter judgments" />
-          </aside>
-        )}
+      <div class="layout">
+        <aside class="sidebar" aria-label="Filters and coverage">
+          <FilterBar items={facets} groups={['right', 'forum']} label="Filter judgments" />
+        </aside>
         <div class="list">
           {months.map((m, i) => (
-            <section class="month" data-day-group aria-labelledby={`month-${i}`}>
+            <section data-day-group class="month" aria-labelledby={`month-${i}`}>
               <h2 class="month-heading" id={`month-${i}`}>{m.label}</h2>
-              <ul role="list" class="cards">
+              <ul role="list" class="rows">
                 {m.items.map((j) => (
-                  <li data-live-row data-right={j.data.rights.join(' ')} data-forum={j.data.court} data-jurisdiction="in" data-type="judgment">
-                    <JudgmentCard
-                      title={j.data.parties}
-                      href={judgmentHref(j.id)}
-                      forum={j.data.court}
-                      rights={j.data.rights as Right[]}
-                      decided={iso(j.data.decided_on)}
-                      holding={j.data.held}
-                      bench={j.data.bench}
-                      caseNumber={j.data.case_no}
-                      status={j.data.status}
-                    />
+                  <li data-live-row data-right={j.rights.join(' ')} data-forum={j.forum} data-jurisdiction="in" data-type="judgment">
+                    <RecentJudgment judgment={j} />
                   </li>
                 ))}
               </ul>
@@ -67,6 +58,31 @@ const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judg
               <button type="button" class="button" data-clear-from-empty>Clear filters</button>
             </EmptyState>
           </div>
+        </div>
+        <div class="extra">
+          {leads.length > 0 && (
+            <section class="card" aria-labelledby="press-heading">
+              <h2 id="press-heading" class="h3">Rulings in the news</h2>
+              <p class="quiet">Headlines about court rulings that don't name the case. Some may be about a judgment already listed.</p>
+              <ul role="list" class="leads">
+                {leads.map((l) => (
+                  <li>
+                    <a href={l.url}>{l.title}</a>
+                    <span class="lead-meta">{l.source} · <time datetime={l.published_at}>{formatDateIST(l.published_at)}</time></span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section class="card" aria-labelledby="cover-heading">
+            <h2 id="cover-heading" class="h3">What this list covers</h2>
+            <p>This list is automatic and not complete. It can miss a judgment, or list one a day or more after it is delivered.</p>
+            <ul class="checks">
+              {checks.map((c) => <li>{c.name}: {c.ok ? 'working' : c.checkedAt ? 'the last check had a problem' : 'not checked yet'}{c.checkedAt && <>, last checked <time datetime={c.checkedAt}>{formatIST(c.checkedAt)}</time></>}</li>)}
+            </ul>
+            <p>We read the Delhi High Court's own list. We can't read the Supreme Court's or the Bombay High Court's website directly, and Calcutta's search needs a code typed by a person, so other courts reach us through Indian Kanoon, SpicyIP and The Bar Bulletin.</p>
+            <p>“Reported” is the date of the news report, used when the source doesn't give the date of the decision. Always check the official copy before relying on a judgment. <a href={url('sources/')}>All sources</a></p>
+          </section>
         </div>
       </div>
     )}
@@ -82,14 +98,24 @@ const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judg
   .page-head { margin-bottom: var(--space-6); max-width: 46rem; }
   .page-head > * + * { margin-top: var(--space-2); }
   .layout { display: grid; gap: var(--space-5); }
+  .layout > * { min-width: 0; }
+  .extra { display: grid; gap: var(--space-5); align-content: start; }
   @media (min-width: 1024px) {
-    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
-    .list { grid-column: 1 / span 8; grid-row: 1; }
-    .sidebar { grid-column: 9 / span 4; grid-row: 1; position: sticky; top: var(--space-4); padding: 3px; }
+    .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-5) var(--space-6); align-items: start; }
+    .list { grid-column: 1 / span 8; grid-row: 1 / span 2; }
+    .sidebar { grid-column: 9 / span 4; grid-row: 1; }
+    .extra { grid-column: 9 / span 4; grid-row: 2; }
   }
   .month + .month { margin-top: var(--space-6); }
-  .month[hidden] { display: none; }
+  .month[hidden], .rows > li[hidden] { display: none; }
   .month-heading { padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); font-size: var(--text-h3); line-height: var(--leading-h3); }
-  .cards { display: grid; gap: var(--space-4); padding: 0; list-style: none; margin-top: var(--space-4); }
-  .cards > li[hidden] { display: none; }
+  .rows, .leads { padding: 0; list-style: none; }
+  .rows > li { border-bottom: 1px solid var(--rule); }
+  .card > * + * { margin-top: var(--space-3); }
+  .h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+  .quiet, .lead-meta { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .leads > li { padding-block: var(--space-2); border-top: 1px solid var(--rule); }
+  .lead-meta { display: block; }
+  .checks { padding-left: var(--space-4); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .checks li + li { margin-top: var(--space-1); }
 </style>

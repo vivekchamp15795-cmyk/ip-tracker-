@@ -13,11 +13,13 @@ import { BOT_TOKEN } from './fetch.mjs';
 export const KEEP_DAYS = 30;
 
 /** Collects one source. Always resolves (never throws): { items, error, skipped }. */
-async function collectSource(source, getText, fetchedAt, seenIds) {
+async function collectSource(source, getText, fetchedAt, seenIds, finderResult) {
   try {
     if (source.enabled === false) {
       return { items: [], skipped: 'Turned off in sources.json' + (source.note ? `: ${source.note}` : '') };
     }
+    // Judgment-only sources are read by finder.mjs; here we only record how that went.
+    if (source.method === 'finder') return { items: [], entryCount: finderResult?.count ?? 0, error: finderResult?.error ?? null };
     if (source.method !== 'rss' && source.method !== 'page') {
       return { items: [], skipped: `Method "${source.method}" isn't supported yet` };
     }
@@ -48,14 +50,15 @@ async function collectSource(source, getText, fetchedAt, seenIds) {
  * @param now            time of this run (ms), for tests
  * @param previousStatus status from the last run (data/status.json), to carry "failing since" forward
  * @param previousSeen   links already seen on undated lists (data/seen.json): { source id: [ids] }
+ * @param finderResults what the judgment finder reported: { source id: { count, error } }
  * @returns { items, status, seen, results }
  */
-export async function runCollection({ sources, existingItems = [], getText, now = Date.now(), previousStatus = null, previousSeen = {} }) {
+export async function runCollection({ sources, existingItems = [], getText, now = Date.now(), previousStatus = null, previousSeen = {}, finderResults = {} }) {
   const fetchedAt = new Date(now).toISOString();
   const cutoff = now - KEEP_DAYS * 86_400_000;
 
   // Sources run side by side; each one makes its own requests (robots.txt, then the feed).
-  const results = await Promise.all(sources.map((s) => collectSource(s, getText, fetchedAt, previousSeen[s.id])));
+  const results = await Promise.all(sources.map((s) => collectSource(s, getText, fetchedAt, previousSeen[s.id], finderResults[s.id])));
 
   // Old items first so dedupe keeps them (and their original fetched_at).
   // Items from sources no longer in the registry are dropped.
@@ -81,7 +84,7 @@ export async function runCollection({ sources, existingItems = [], getText, now 
         name: source.name,
         status: r.error ? 'error' : r.skipped ? 'skipped' : 'ok',
         checked_at: fetchedAt,
-        last_item_at: mine[0]?.published_at ?? null,
+        last_item_at: mine[0]?.published_at ?? (source.method === 'finder' ? finderResults[source.id]?.last_item_at : null) ?? null,
         items_in_feed: r.entryCount ?? 0,
         new_items: mine.filter((i) => !oldIds.has(i.id)).length,
         items_kept: mine.length,

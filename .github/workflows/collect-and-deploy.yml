@@ -48,6 +48,11 @@ jobs:
       - name: Run the tests
         run: npm test
 
+      # Lets the judgment finder read court PDFs. If the install fails, the rest still runs.
+      - name: Install the PDF reader (pdftotext)
+        continue-on-error: true
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+
       - name: Collect new items from every source
         run: npm run collect
 
@@ -67,7 +72,7 @@ jobs:
           if node scripts/data-changed.mjs; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/items.json data/status.json data/seen.json
+            git add data/items.json data/status.json data/seen.json data/judgments.json
             git commit -m "Update collected data ($(TZ=Asia/Kolkata date '+%d %b %Y, %H:%M IST'))"
             git pull --rebase --autostash
             git push

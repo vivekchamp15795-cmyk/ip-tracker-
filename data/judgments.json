@@ -1,0 +1,961 @@
+{
+  "judgments": [
+    {
+      "id": "b0e55d8f9731ff3b",
+      "parties": "Zee Entertainment Enterprises v. K. Sivaneswaran",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": null,
+      "reported_on": "2026-12-24",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/madras-hc-loan-agreement-cannot-transfer-copyright-ownership/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "bfa88a6465adf24b",
+      "parties": "Tata Motors Passengers Vehicle Limited v. Ennoconn India Corporation Private Limited",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": null,
+      "reported_on": "2026-12-23",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark",
+        "design"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/madras-hc-restrains-foxconn-vehicle-design-tata-sierra/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "cf9e4dcfcda67d3e",
+      "parties": "Canva Pty Ltd v. The Joint Controller of Patents & Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": null,
+      "reported_on": "2026-12-22",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/madras-hc-revokes-multimedia-patent-software-technical-contribution/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "f9a03df8d8c2ff5c",
+      "parties": "Phonographic Performance Ltd v. First Fiddle and B Pvt Ltd",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": null,
+      "reported_on": "2026-12-22",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/delhi-hc-local-commissioners-lord-of-the-drinks-copyright-infringement/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "0b88fb5b03633062",
+      "parties": "FDC Limited v. Johnson and Johnson Pte. Ltd. and Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-21",
+      "reported_on": null,
+      "case_no": "CS(COMM) 327/2026",
+      "bench": "Justice Jyoti Singh",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "official",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/JIS21122026SC3272026_205131.pdf"
+        }
+      ],
+      "found_by": [
+        "delhi-hc-judgments"
+      ],
+      "found_at": "2026-12-26T07:49:38.285Z"
+    },
+    {
+      "id": "5fb6d36ed28fc84a",
+      "parties": "Bajaj Finance Ltd v. Niko Das",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": null,
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/delhi-hc-restrains-fake-loan-offers-trademark-infringement-passing-off/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "893d099142227a46",
+      "parties": "HT Media Limited v. Hindustan Live News",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": null,
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark",
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/delhi-hc-ex-parte-decree-trademark-copyright-infringement/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "faaac10e93f608cf",
+      "parties": "SNV Aviation Private Limited v. The Akasaa Group",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": null,
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/bombay-hc-restrains-deceptively-similar-trademarks-consumer-confusion/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "e6f96e39d07f3368",
+      "parties": "Shreya Goshal v. Starbar Corporation",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": null,
+      "reported_on": "2026-12-18",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/bombay-hc-protects-voice-personality-rights-ai-cloning/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "6869c7e9ada2ee5b",
+      "parties": "Jiostar India Private Limited v. Jollyamma Joseph @ Jolly",
+      "court": "Kerala High Court",
+      "forum": "hc-other",
+      "decided_on": "2026-12-16",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/197839035/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "6f08be528b4020c0",
+      "parties": "Hotel Appolo And Tours Private Limited v. The Indian Performing Right Society",
+      "court": "Supreme Court of India",
+      "forum": "sc",
+      "decided_on": "2026-12-16",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/190627042/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "09ef5a91dc012041",
+      "parties": "Sunlarge Industries Private Limited v. Mr B Sudhakar Pai",
+      "court": "Karnataka High Court",
+      "forum": "hc-other",
+      "decided_on": "2026-12-15",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/150460664/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "84ac1424745a1929",
+      "parties": "Hindustan Unilever Limited v. Kwick Living (I) Private Limited",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-15",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark",
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/51121349/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "1d5e54844ac038f6",
+      "parties": "Sonani Jewels Pvt Ltd v. Assistant Controller Of Patents And Designs and Ors",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": "2026-12-14",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/141995429/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "36c90703687b6640",
+      "parties": "Mvl Film Finance Llc & Ors v. Ww7-Fmovies. Com And Ors",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-11",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/15273447/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "58d7bd911ceaf278",
+      "parties": "Kei Industries Limited v. Mr Ramchand Aildas Tekchandani & Ors",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-11",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark",
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/19115505/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "8a9c15894d83ef83",
+      "parties": "Novartis Ag & Anr v. M/S Steris Healthcare Pvt Ltd & Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-11",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/152682002/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "c2ec3fffbe3d288e",
+      "parties": "Rani Mukerji Chopra v. Ashok Kumar John Doe",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": "2026-12-11",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/54721491/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "f495a9c2669c4be0",
+      "parties": "Braun Gmbh v. Dharmeshbhai Ghanashyambhai Khokhariya & Ors",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": "2026-12-11",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/42597658/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "3ad74ac3c93b1d4a",
+      "parties": "Aristo Pharmaceuticals Pvt Ltd v. Livldus Pharmaceuticals Private",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": "2026-12-10",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/187513159/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "4f10028bb6164fe4",
+      "parties": "Alkem Laboratories Ltd v. Chemo Healthcare Private Limited",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": "2026-12-10",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/36192598/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "3360945d1f4a201d",
+      "parties": "Afreen Shahid v. Controller Of Patents & Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/81174797/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "3f1c0cff4fa7d859",
+      "parties": "JioStar India Private Limited v. HTTPS//CRICHDBEST.COM",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-19",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/94981272/"
+        },
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/delhi-hc-permanent-injunction-400-rogue-websites-icc-cricket-piracy/",
+          "name": "The Bar Bulletin"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin",
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "71290ae10ad39809",
+      "parties": "Western Digital Technologies, Inc v. Perior Global Private Limited And Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/126604234/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "80bf2ad85607fbc0",
+      "parties": "Bentley Systems Inc And Anr v. Mr. Sampath Kumar And Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/144204645/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "aa6592c404817a0d",
+      "parties": "Hero Motocorp Ltd. And Anr v. N.K. Lubricants Pvt. Ltd. And Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark",
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/180575065/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "edc3194ae8cfb44c",
+      "parties": "Jiostar India Private Limited v. Ghd Sports & Ors",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/63308794/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "485b2782d4e55442",
+      "parties": "Genzyme Corporation v. The Controller of Patents and Designs and Anr",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-08",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PAT) 430/2022",
+      "bench": "Justice Tushar Rao Gedela",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "official",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/59408122026CAP4302022_120217.pdf"
+        }
+      ],
+      "found_by": [
+        "delhi-hc-judgments"
+      ],
+      "found_at": "2026-12-26T07:49:41.029Z"
+    },
+    {
+      "id": "56bc19f4b784a12a",
+      "parties": "Ambuja Cements Limited v. JSW Cement Limited & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": null,
+      "case_no": "CS(COMM) 985/2025",
+      "bench": "Justice Jyoti Singh",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "official",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/JIS07122026SC9852025_181831.pdf"
+        }
+      ],
+      "found_by": [
+        "delhi-hc-judgments"
+      ],
+      "found_at": "2026-12-26T07:49:41.741Z"
+    },
+    {
+      "id": "89d20e700b00a908",
+      "parties": "Budge Budge Refineries Limited v. San Nutrition Private Limited",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/193019637/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "944f8977ffadd671",
+      "parties": "Ashique Exports Pvt Ltd v. M/S.Varakar Speciality",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-01",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/83249583/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "a4097ffc043d721a",
+      "parties": "Uaci Seeds & Biotech Private Limited v. Gg Crop Science",
+      "court": "Calcutta High Court",
+      "forum": "hc-calcutta",
+      "decided_on": "2026-12-01",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/193491938/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "2be1c4647ed0ef5f",
+      "parties": "NAO Spirits and Beverages Private Limited v. Mohan Meakin Limited",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-26",
+      "reported_on": null,
+      "case_no": "CS(COMM) 670/2024",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "official",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/59626112026SC6702024_142306.pdf"
+        }
+      ],
+      "found_by": [
+        "delhi-hc-judgments"
+      ],
+      "found_at": "2026-12-26T07:49:44.221Z"
+    },
+    {
+      "id": "34fcd8d1d495c88a",
+      "parties": "Honda Motor Co., Ltd v. Asst. Controller Of Patents And Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-25",
+      "reported_on": "2026-12-21",
+      "case_no": "",
+      "bench": "",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "indiankanoon",
+          "url": "https://indiankanoon.org/doc/175879550/"
+        },
+        {
+          "kind": "report",
+          "url": "https://spicyip.com/2026/12/spicyip-weekly-review-december-14-december-20.html",
+          "name": "SpicyIP"
+        }
+      ],
+      "found_by": [
+        "spicyip"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    }
+  ],
+  "state": {
+    "delhi-hc-judgments": {
+      "waiting": [
+        {
+          "file": "78027112026FAC3232026_154921.pdf",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78027112026FAC3232026_154921.pdf",
+          "case_no": "FAO(OS) (COMM) 323/2026",
+          "decided_on": "2026-11-27",
+          "parties": "Vaibhav Gupta v. Aakash Educational Services Limited"
+        },
+        {
+          "file": "78026112026RFAC1392026_182325.pdf",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78026112026RFAC1392026_182325.pdf",
+          "case_no": "RFA(COMM) 139/2026",
+          "decided_on": "2026-11-26",
+          "parties": "UMA Shankar Bhatt-Proprietor SAM Logistics v. Three Aces Global Logistics Private Limited"
+        },
+        {
+          "file": "78026112026RFAC7812026_161747.pdf",
+          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78026112026RFAC7812026_161747.pdf",
+          "case_no": "RFA(COMM) 781/2026",
+          "decided_on": "2026-11-26",
+          "parties": "Sartaj Hotels Apartments and Villas Pvt. Ltd v. Indospirit Marketing Pvt. Ltd"
+        }
+      ],
+      "checked": [
+        "JIS21122026SC3272026_205131.pdf",
+        "77921122026RFAC3892025_170952.pdf",
+        "78015122026RFAC7342026_184925.pdf",
+        "75909122026FAOC1012022_141202.pdf",
+        "59408122026CAP4302022_120217.pdf",
+        "75908122026RFAC1052023_165315.pdf",
+        "75908122026RFAC1522026_165437.pdf",
+        "JIS07122026SC9852025_181831.pdf",
+        "75904122026RFAC8112026_120850.pdf",
+        "78003122026RFAC2042026_184138.pdf",
+        "PMS02122026RFAC7702026_183149.pdf",
+        "75902122026FAOC802024_121847.pdf",
+        "PMS01122026RFAC7942026_181916.pdf",
+        "PMS01122026RFAC2532026_170728.pdf",
+        "75930112026FAOC1132024_171133.pdf",
+        "59626112026SC6702024_142306.pdf"
+      ],
+      "last": "list"
+    }
+  }
+}

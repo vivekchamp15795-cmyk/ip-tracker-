@@ -5,11 +5,24 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { runCollection, KEEP_DAYS } from './lib/pipeline.mjs';
 import { fetchText } from './lib/fetch.mjs';
+import { findJudgments } from './lib/finder.mjs';
+import { fetchPdfText } from './lib/pdf.mjs';
 
 const SOURCES_FILE = 'sources/sources.json';
 const ITEMS_FILE = 'data/items.json';
 const STATUS_FILE = 'data/status.json';
 const SEEN_FILE = 'data/seen.json'; // links already seen on lists that give no dates
+
+const JUDGMENTS_FILE = 'data/judgments.json'; // every IP judgment found, kept for good
+
+/** Remembers each address asked for in this run, so two readers of one feed share a single request. */
+function once(get) {
+  const asked = new Map();
+  return (url) => {
+    if (!asked.has(url)) asked.set(url, get(url));
+    return asked.get(url);
+  };
+}
 
 async function readJson(path, fallback) {
   try {
@@ -32,16 +45,27 @@ async function main() {
 
   const previousStatus = await readJson(STATUS_FILE, null);
   const previousSeen = await readJson(SEEN_FILE, {});
+  const getText = once((url) => fetchText(url));
+
+  const { data: judgmentData, results: finderResults } = await findJudgments({
+    sources: registry.sources,
+    previous: await readJson(JUDGMENTS_FILE, {}),
+    getText,
+    getPdfText: fetchPdfText,
+  });
+
   const { items, status, seen } = await runCollection({
     sources: registry.sources,
     existingItems,
     previousStatus,
     previousSeen,
-    getText: (url) => fetchText(url),
+    finderResults,
+    getText,
   });
 
   await mkdir('data', { recursive: true });
   await writeFile(ITEMS_FILE, JSON.stringify({ generated_at: status.checked_at, items }, null, 2) + '\n');
+  await writeFile(JUDGMENTS_FILE, JSON.stringify(judgmentData, null, 2) + '\n');
   await writeFile(STATUS_FILE, JSON.stringify(status, null, 2) + '\n');
   await writeFile(SEEN_FILE, JSON.stringify(seen, null, 1) + '\n');
 

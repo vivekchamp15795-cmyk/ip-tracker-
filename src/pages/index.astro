@@ -7,9 +7,10 @@ import Base from '../layouts/Base.astro';
 import SpeedIndex from '../components/SpeedIndex.astro';
 import LeadStory from '../components/LeadStory.astro';
 import LiveBlock from '../components/LiveBlock.astro';
-import JudgmentCard from '../components/JudgmentCard.astro';
+import RecentJudgment from '../components/RecentJudgment.astro';
 import { getItems, getRecentItems, isIndia } from '../lib/items';
-import { getJudgmentsToRead, getAnalysis, getTrackingMoved } from '../lib/editorial';
+import { getRecentJudgments } from '../lib/found';
+import { getAnalysis, getTrackingMoved } from '../lib/editorial';
 import { formatDateIST } from '../lib/time';
 import { SITE_TITLE, url } from '../lib/site';
 import { websiteLd } from '../lib/structured-data';
@@ -19,7 +20,7 @@ const allItems = getItems();
 const top = allItems.filter(isIndia).slice(0, 4);
 const rest = allItems.filter((i) => !top.includes(i));
 const live = getRecentItems(72);
-const judgments = await getJudgmentsToRead();
+const judgments = await getRecentJudgments();
 const analysis = await getAnalysis();
 const tracking = await getTrackingMoved();
 
@@ -30,8 +31,8 @@ const speedRows = [
   },
   {
     speed: '10 min', label: 'Judgments to read', path: 'judgments/', count: judgments.length,
-    newest: judgments[0] && { title: judgments[0].title, href: judgments[0].href },
-    emptyText: 'Judgment summaries start soon.',
+    newest: judgments[0] && { title: judgments[0].parties, href: judgments[0].summary?.href ?? judgments[0].links[0].url },
+    emptyText: 'New judgments will appear here.',
   },
   {
     speed: '20 min', label: 'Analysis', path: 'analysis/', count: analysis.length,
@@ -60,15 +61,15 @@ const speedRows = [
 
         <section aria-labelledby="judgments-heading">
           <div class="block-head">
-            <h2 id="judgments-heading">Judgments to read</h2>
+            <h2 id="judgments-heading">Recent IP judgments</h2>
             <a class="all" href={url('judgments/')}>All judgments<span aria-hidden="true"> →</span></a>
           </div>
           {judgments.length ? (
-            <div class="cards">
-              {judgments.slice(0, 5).map((j) => <JudgmentCard {...j} />)}
-            </div>
+            <ul class="judgment-rows" role="list">
+              {judgments.slice(0, 5).map((j) => <li><RecentJudgment judgment={j} compact /></li>)}
+            </ul>
           ) : (
-            <p class="quiet">The week's significant Indian IP judgments, each with a short holding in our own words and a link to the official copy, will appear here.</p>
+            <p class="quiet">New IP judgments from Indian courts will appear here.</p>
           )}
         </section>
       </div>
@@ -105,6 +106,8 @@ const speedRows = [
 <style>
   .home { padding-block: var(--space-6) var(--space-7); }
   .intro { margin-bottom: var(--space-6); }
+  .judgment-rows { padding: 0; list-style: none; }
+  .judgment-rows > li { border-bottom: 1px solid var(--rule); }
   .intro h1 { font-size: var(--text-h3); line-height: var(--leading-h3); }
   .side-heading { font-size: var(--text-h3); line-height: var(--leading-h3); margin-bottom: var(--space-3); }
 
