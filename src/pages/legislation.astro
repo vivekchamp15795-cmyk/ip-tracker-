@@ -6,14 +6,14 @@ import { getLawItems } from '../lib/items';
 
 const items = getLawItems();
 ---
-<Base title="Law changes" description="Acts, rules, amendments and consultations on IP law from the last 30 days.">
+<Base title="Law changes" description="Acts, rules, amendments and consultations on IP law from the last 12 months.">
   <ItemFeed
     heading="Law changes"
     lead="Acts, rules, amendments and consultations on intellectual property law, India first, then the rest of the world."
     items={items}
-    windowText="in the last 30 days"
+    windowText="in the last 12 months"
     filters={['right', 'jurisdiction', 'type']}
-    emptyTitle="No law changes in the last 30 days"
-    emptyMessage="None of the sources we check has reported a new Act, rule, amendment or consultation in the last 30 days. More official sources, such as the e-Gazette, are still to be added."
+    emptyTitle="No law changes in the last 12 months"
+    emptyMessage="None of the sources we check has reported a new Act, rule, amendment or consultation in the last 12 months. More official sources, such as the e-Gazette, are still to be added."
   />
 </Base>

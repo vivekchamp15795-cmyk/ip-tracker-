@@ -10,7 +10,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 ## Stack
 - Astro (static output), TypeScript, plain CSS with custom properties. No CSS framework.
 - Collector: Node.js scripts in /scripts using rss-parser (feeds) and cheerio (HTML pages).
-- Data: JSON in /data (items.json = last 30 days; status.json = per-source health;
+- Data: JSON in /data (items.json = last 30 days, law changes 12 months; status.json = per-source health;
   seen.json = links already seen on lists that give no dates).
 - Hand-written content: Astro content collections in src/content (judgments, tracking).
 - Search: Pagefind, run after the build.
@@ -20,7 +20,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 ## Folder structure
 /sources/sources.json        source registry (id, name, url, type, method, right, forum, jurisdiction)
 /scripts/collect.mjs         entry point for collection
-/scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs; judgment finder: finder.mjs,
+/scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs, law-type.mjs, federal-register.mjs; judgment finder: finder.mjs,
                              judgment-parse.mjs, judgment-store.mjs, court-dataset.mjs, pdf.mjs
 /data/                       items.json, status.json, seen.json, judgments.json (written by scripts only)
 /src/styles/tokens.css       design tokens (below); global.css imports it
@@ -64,6 +64,8 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
   No automatic summaries: the short ones in src/content/case-summaries.json are drafted from the full order (official or
   dataset copy, never a news report), approved by the owner before publishing, and labelled "AI-assisted summary, not legal advice".
   data/judgments.json is permanent: never drop entries by age.
+- Law changes: official notices are re-labelled law/consultation from their headline (scripts/lib/law-type.mjs) and kept 12 months;
+  every other page shows 30 days (owner's decision, 26 Dec 2026).
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.
 - Collector must never crash the whole run because one source fails: log it in status.json.

@@ -2,6 +2,7 @@
 // id, title, url, source_id, published_at, fetched_at, right[], forum, jurisdiction, type.
 // No summary: feeds' own text is never stored. Summaries are written by us, later.
 import { createHash } from 'node:crypto';
+import { typeFor } from './law-type.mjs';
 
 /** Query parameters that only track clicks; removing them makes the same page compare equal. */
 const TRACKING_PARAM = /^(utm_[a-z]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|_ga|igshid)$/i;
@@ -52,7 +53,7 @@ const RIGHT_PATTERNS = [
   ['patent', /\bpatent/i],
   ['trademark', /\btrade ?marks?\b|\btrade-marks?\b|\bpassing off\b|\bbrand names?\b/i],
   ['copyright', /\bcopyright|\bpiracy\b|\bpirated\b/i],
-  ['design', /\b(industrial|registered|community) designs?\b|\bdesigns? (right|act|registration|law)s?\b/i],
+  ['design', /\b(industrial|registered|community) designs?\b|\bdesigns? (right|act|registration|law|framework)s?\b/i],
   ['gi', /\bgeographical indications?\b|\bGIs?\b/],
   ['plant-varieties', /\bplant variet(y|ies)\b|\bplant breeders?\b/i],
   ['confidential', /\btrade secrets?\b|\bconfidential information\b/i],
@@ -85,6 +86,9 @@ export function normaliseEntry(entry, source, fetchedAt) {
   // "include" is a pattern for others worth keeping, checked against the headline and the link.
   const included = Boolean(source.include) && new RegExp(source.include, 'iu').test(`${title} ${entry.link}`);
   if (source.only_ip && !included && !isAboutIP(title)) return null;
+
+  // "only_links": keep only entries whose web address matches (e.g. GOV.UK consultations, not reports).
+  if (source.only_links && !new RegExp(source.only_links, 'u').test(entry.link)) return null;
 
   // Seasonal greetings and the like, listed per source as a pattern in "exclude".
   if (source.exclude && new RegExp(source.exclude, 'iu').test(title)) return null;
@@ -134,8 +138,9 @@ export function normaliseEntry(entry, source, fetchedAt) {
     right: detected.length ? detected : [...source.right],
     forum: source.forum,
     jurisdiction: source.jurisdiction,
-    type: source.type,
+    type: entry.type ?? typeFor(title, url, source),
     ...(dateOnly ? { date_only: true } : {}),
+    ...(source.dates_are_updates ? { updated: true } : {}),
     ...(source.first_seen ? { first_seen: true } : {}),
     ...(source.lang ? { lang: source.lang } : {}),
   };

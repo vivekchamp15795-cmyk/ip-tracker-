@@ -94,7 +94,7 @@
       "homepage": "https://www.wipo.int/wipolex/en/",
       "url": "https://www.wipo.int/en/web/wipolex/news/-/journal/rss/497678/7224680",
       "method": "rss",
-      "type": "law",
+      "type": "notice",
       "right": [
         "other"
       ],
@@ -357,6 +357,42 @@
       "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
     },
     {
+      "id": "uk-ip-consultations",
+      "name": "UK government: IP consultations and calls for evidence",
+      "homepage": "https://www.gov.uk/search/policy-papers-and-consultations?organisations%5B%5D=intellectual-property-office",
+      "url": "https://www.gov.uk/search/policy-papers-and-consultations.atom?organisations%5B%5D=intellectual-property-office",
+      "method": "rss",
+      "type": "consultation",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "only_links": "/government/(consultations|calls-for-evidence)/",
+      "dates_are_updates": true,
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it. The feed gives only the last-updated date, so an entry may be a closed consultation with a new response."
+    },
+    {
+      "id": "us-fr-rules",
+      "name": "US Federal Register: USPTO rules and proposed rules",
+      "homepage": "https://www.federalregister.gov/agencies/patent-and-trademark-office",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=patent-and-trademark-office&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&per_page=20&order=newest",
+      "method": "federal-register",
+      "type": "law",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "require_date": true,
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: public data service of the official daily journal; robots.txt allows it."
+    },
+    {
       "id": "uspto-fr",
       "name": "USPTO Federal Register notices",
       "homepage": "https://www.uspto.gov/learning-and-resources/federal-register",
@@ -397,7 +433,8 @@
       "forum": "foreign",
       "jurisdiction": "uk",
       "verify": true,
-      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it."
+      "note": "Checked 26 Dec 2026: public feed; robots.txt allows it.",
+      "dates_are_updates": true
     },
     {
       "id": "cipo",

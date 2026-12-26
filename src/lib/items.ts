@@ -11,9 +11,15 @@ interface ItemsFile {
 
 const file = raw as ItemsFile;
 
-/** All items, newest first. */
-export function getItems(): Item[] {
+/** Everything kept, newest first: 30 days of items, plus 12 months of law changes. */
+function getAllKept(): Item[] {
   return [...(file.items ?? [])].sort((a, b) => b.published_at.localeCompare(a.published_at));
+}
+
+/** All items from the last 30 days, newest first. */
+export function getItems(now = Date.now()): Item[] {
+  const cutoff = now - 30 * 86_400_000;
+  return getAllKept().filter((i) => new Date(i.published_at).getTime() >= cutoff);
 }
 
 /** Items published in the last `hours` hours (the Live wire uses 72). */
@@ -44,7 +50,7 @@ export function groupByDay(items: Item[]): DayGroup[] {
   return groups;
 }
 
-// ---- Which items each section page shows (all from the last 30 days kept in items.json) ----
+// ---- Which items each section page shows (the last 30 days, except law changes: 12 months) ----
 
 /** Indian IP Office and government notices, circulars and journal issues. */
 export function getNoticeItems(): Item[] {
@@ -53,9 +59,9 @@ export function getNoticeItems(): Item[] {
   );
 }
 
-/** Acts, rules, amendments and consultations, anywhere. */
+/** Acts, rules, amendments and consultations, anywhere, from the last 12 months. */
 export function getLawItems(): Item[] {
-  return getItems().filter((i) => i.type === 'law' || i.type === 'consultation');
+  return getAllKept().filter((i) => i.type === 'law' || i.type === 'consultation');
 }
 
 /** Everything outside India. */

@@ -79,7 +79,7 @@ function printSummary(status, total) {
     status: s.status.toUpperCase(),
     'in feed': s.items_in_feed,
     new: s.new_items,
-    [`kept (${KEEP_DAYS} days)`]: s.items_kept,
+    [`kept (${KEEP_DAYS} days, laws 365)`]: s.items_kept,
     problem: s.error ?? '',
   }));
   console.table(rows);

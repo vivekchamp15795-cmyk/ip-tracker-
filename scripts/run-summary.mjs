@@ -15,7 +15,7 @@ const newItems = sources.reduce((n, s) => n + (s.new_items ?? 0), 0);
 const lines = [
   '## Collection report',
   '',
-  `Checked **${ist(status.checked_at)}** · **${newItems}** new ${newItems === 1 ? 'item' : 'items'} · **${items.length}** items kept (last 30 days) · ${failing.length ? `**${failing.length} failing**` : 'no failing sources'}`,
+  `Checked **${ist(status.checked_at)}** · **${newItems}** new ${newItems === 1 ? 'item' : 'items'} · **${items.length}** items kept (last 30 days; law changes 12 months) · ${failing.length ? `**${failing.length} failing**` : 'no failing sources'}`,
   '',
   '| Source | Status | New | Kept | Problem |',
   '|---|---|---:|---:|---|',
