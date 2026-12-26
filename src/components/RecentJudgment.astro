@@ -1,6 +1,7 @@
 ---
 // One judgment in the recent list: date, court, right, parties, judge and case number (when the
-// source gives them), and clearly labelled links. Only our own reviewed summaries add a holding.
+// source gives them), and clearly labelled links. Only summaries the owner has
+// reviewed say what was decided; the short AI-assisted ones carry a label saying so.
 import RightBadge from './RightBadge.astro';
 import type { RecentJudgment } from '../lib/found';
 import { dayKeyDate, formatIST } from '../lib/time';
@@ -24,6 +25,12 @@ const day = j.decidedOn ?? j.reportedOn!;
       <p class="meta">{j.bench}{j.bench && j.caseNo && ' · '}{j.caseNo && <span class="mono">{j.caseNo}</span>}</p>
     )}
     {j.summary && !compact && <p class="held"><span class="held-label">Our summary.</span> {j.summary.held}</p>}
+    {!j.summary && j.brief && !compact && (
+      <>
+        <p class="held">{j.brief.text}</p>
+        <p class="ai-note">AI-assisted summary, not legal advice. Reviewed <time datetime={j.brief.reviewedOn}>{dayKeyDate(j.brief.reviewedOn)}</time>.</p>
+      </>
+    )}
     <p class="links">
       {j.summary && <a href={j.summary.href}>Read our summary<span class="visually-hidden"> of {j.parties}</span></a>}
       {j.links.map((l) => (
@@ -46,7 +53,7 @@ const day = j.decidedOn ?? j.reportedOn!;
   .title { font-size: var(--text-h3); line-height: var(--leading-h3); overflow-wrap: anywhere; }
   .title a { color: var(--ink); text-decoration: none; }
   .title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
-  .meta, .found { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
+  .meta, .found, .ai-note { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
   .held { margin-top: var(--space-2); }
   .held-label { font-weight: 500; }
   .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--text-meta); }

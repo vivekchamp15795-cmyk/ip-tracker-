@@ -8,7 +8,7 @@ import FilterBar from '../../components/FilterBar.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import { getRecentJudgments, getPressLeads, getFinderChecks, dateOf } from '../../lib/found';
 import { dayKeyDate, formatIST, formatDateIST } from '../../lib/time';
-import { url } from '../../lib/site';
+import { EDITOR, url } from '../../lib/site';
 
 const judgments = await getRecentJudgments();
 const leads = getPressLeads(judgments);
@@ -82,6 +82,7 @@ const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judg
             </ul>
             <p>We read the Delhi High Court's own list every hour or so, and once a day an open dataset of High Court judgments for Madras, Delhi, Calcutta and Bombay. The Supreme Court and other High Courts reach us through Indian Kanoon, SpicyIP and The Bar Bulletin. We open each order found through the dataset, and leave out those that only record a case being withdrawn, settled, restored or not pursued.</p>
             <p>Links marked “open dataset copy”, and the case details that come with them, are from <a href="https://registry.opendata.aws/indian-high-court-judgments/">Indian High Court Judgments</a> by Dattam Labs, used under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence. We select the IP cases and tidy the names.</p>
+            <p>Short summaries marked “AI-assisted” were drafted with an AI tool from the order itself, and approved by {EDITOR} before publishing. Interim orders are first views and may change at trial. A case without a summary is either new, or one where we have not found a copy of the order to work from.</p>
             <p>“Reported” is the date of the news report, used when the source doesn't give the date of the decision. Always check the official copy before relying on a judgment. <a href={url('sources/')}>All sources</a></p>
           </section>
         </div>

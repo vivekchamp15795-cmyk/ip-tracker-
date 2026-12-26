@@ -1,0 +1,293 @@
+{
+  "note": "Short AI-assisted summaries for the Recent IP judgments list, matched by the id in data/judgments.json. Each was drafted from the full order. Add one only after the owner has approved it; reviewed_on is the day of that approval.",
+  "summaries": [
+    {
+      "id": "b0e55d8f9731ff3b",
+      "parties": "Zee Entertainment Enterprises v. K. Sivaneswaran",
+      "reviewed_on": "2026-12-26",
+      "text": "Zee did not infringe copyright by streaming the film Simba. The film's financier held only a mortgage over the rights, not an assignment, so it could not sue for infringement, though it may still enforce its loan."
+    },
+    {
+      "id": "0d2f33a3e0a926df",
+      "parties": "Dr.P.K.Shibu v. The Registrar of Trade Marks",
+      "reviewed_on": "2026-12-26",
+      "text": "The order treating the BIOCOSMO trade mark applications as abandoned was quashed, because the Registry could not show that its emailed notice had been served on the applicant."
+    },
+    {
+      "id": "0b88fb5b03633062",
+      "parties": "FDC Limited v. Johnson and Johnson Pte. Ltd. and Anr",
+      "reviewed_on": "2026-12-26",
+      "text": "Johnson & Johnson was stopped, until trial, from using ERZL for electrolyte drinks, as it was deceptively similar to FDC's ENERZAL. The packaging was not found similar and can be used without the ERZL name."
+    },
+    {
+      "id": "b35be6311864b996",
+      "parties": "M/s Premium Seeds Pvt Ltd v. Registrar,Protection of Plant Varieties Farmers Rights Authority & Anr.",
+      "reviewed_on": "2026-12-26",
+      "text": "The plant varieties Registrar can extend time for filing an opposition even after the deadline has passed, by a special order. Namdhari Seeds may pursue its opposition to two chilli hybrids."
+    },
+    {
+      "id": "c7590f432304d1b0",
+      "parties": "M/s Premium Seeds Pvt Ltd v. Registrar Protection of Plant Varieties Farmers Rights Authority & Anr.",
+      "reviewed_on": "2026-12-26",
+      "text": "Decided together with appeal 1/2026: the plant varieties Registrar can extend time for filing an opposition even after the deadline has passed, by a special order."
+    },
+    {
+      "id": "b375f90e7284e372",
+      "parties": "TVS Motor Company Limited v. The Controller of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "TVS won its appeal over a vehicle safety system, and the court directed that the patent be granted. The Controller had overlooked the core feature: safety controls triggered by abnormal acceleration."
+    },
+    {
+      "id": "b89fbfab6f43144c",
+      "parties": "Turtle Shell Technologies Private Limited v. Controller General of Patents, Designs and Trade Marks",
+      "reviewed_on": "2026-12-26",
+      "text": "The court directed the grant of a patent for a contactless blood pressure monitor. The Controller had not shown why a skilled person would combine the earlier documents, and measuring blood pressure is not in itself diagnosis."
+    },
+    {
+      "id": "9edc6b1322ddd8a0",
+      "parties": "Pawan Kumar Mittal Proprietor of Shree Salasar Dev Basmati House v. J.R. Rice India Private Limited",
+      "reviewed_on": "2026-12-26",
+      "text": "A procedural order: costs imposed on the defendant in the trial court were cut from Rs 50,000 to Rs 10,000 without objection, on its undertaking to seek no more adjournments. No IP question was decided."
+    },
+    {
+      "id": "daae9d94d41c77f0",
+      "parties": "Mohammed Faizal P.M. v. The Registrar of Trade Marks",
+      "reviewed_on": "2026-12-26",
+      "text": "The Registry must decide three oppositions to the YOUTH FACE mark within three months. The applicant's replies had been on file since July 2024 without a hearing."
+    },
+    {
+      "id": "da92d22eda48caf0",
+      "parties": "Pares Chandra Das and Anr. v. New Central Book Agency Private Limited and Ors.",
+      "reviewed_on": "2026-12-26",
+      "text": "The court refused to stop a publisher from selling two English grammar books at this stage, as the authors' side had let the arrangement continue for years. The publisher must file annual sales accounts."
+    },
+    {
+      "id": "cf9e4dcfcda67d3e",
+      "parties": "Canva Pty Ltd v. The Joint Controller of Patents & Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "A patent on interactive slide-and-video presentations, asserted against Canva, was revoked. It was a computer programme per se, and obvious from earlier systems; the Delhi interim orders did not bind this appeal."
+    },
+    {
+      "id": "3e26c45c0cdf5911",
+      "parties": "M/s.Simpleenergy Private Limited v. The Controller of Patents",
+      "reviewed_on": "2026-12-26",
+      "text": "The refusal of a battery cooling patent was set aside. One prior art document was first raised only at the hearing, and the Controller did not show what in the others would lead a skilled person to the invention."
+    },
+    {
+      "id": "060bc728b56614d6",
+      "parties": "M/s. Abharan Timeless Jewellery Private Limited v. M/s. Abharan Jewelers Pvt Ltd",
+      "reviewed_on": "2026-12-26",
+      "text": "A procedural order: 14 photocopied documents were refused as secondary evidence in the ABHARAN trade mark case, because the absence of the originals was not explained as section 60 of the Bharatiya Sakshya Adhiniyam requires."
+    },
+    {
+      "id": "076ba07cbff96e01",
+      "parties": "M/s.CG Power and Industrial Solutions Limited v. M/s. John Gjerde AS",
+      "reviewed_on": "2026-12-26",
+      "text": "CG Power's opposition succeeded against a Norwegian company's logo for metal valves. The marks were likely to confuse shared customers, and a well-known mark is protected even in a class where it is not registered."
+    },
+    {
+      "id": "8963f354d1912311",
+      "parties": "Ravi Foods Private Limited v. V.K.Dhople trading as United (India) Interlinks",
+      "reviewed_on": "2026-12-26",
+      "text": "The HD HONEY DUKES registration for confectionery must be cancelled, as it was deceptively similar to the earlier DUKES mark. Delay alone did not help, without proof that the owner of DUKES knew of the use."
+    },
+    {
+      "id": "58d7bd911ceaf278",
+      "parties": "Kei Industries Limited v. Mr Ramchand Aildas Tekchandani & Ors",
+      "reviewed_on": "2026-12-26",
+      "text": "The suit over the KEI mark and HOMECAB wire packaging ended in a settlement with all three defendants, recorded as a decree. The court did not rule on infringement after a trial."
+    },
+    {
+      "id": "cc431c1372c56dd1",
+      "parties": "M/s. Sustainium Inc v. M/s. Finbird Technologies Private Ltd.",
+      "reviewed_on": "2026-12-26",
+      "text": "The SUSTAINIAM registration was cancelled because it had been granted by an ad hoc officer hired from the Quality Council of India, who was not competent under section 3(2) of the Trade Marks Act."
+    },
+    {
+      "id": "0d2cd9d3f3e358da",
+      "parties": "Shri Narinder Kumar trading as M/s Kundan trading Company v. Kyoto Tool Co., Ltd. & Ors.",
+      "reviewed_on": "2026-12-26",
+      "text": "IndiaMART stays out of a suit over the KTC mark. The real dispute is between the rival claimants to the mark, and the platform has undertaken to remove infringing listings when the court directs."
+    },
+    {
+      "id": "d5505bb6dfd09b87",
+      "parties": "Maharishi University of Information Technology v. Registrar of Trademark",
+      "reviewed_on": "2026-12-26",
+      "text": "The refusal of a TECH TALKS device mark goes back for fresh consideration, because the earlier mark cited against it expired in June 2025 and no renewal had been sought."
+    },
+    {
+      "id": "3360945d1f4a201d",
+      "parties": "Afreen Shahid v. Controller Of Patents & Anr",
+      "reviewed_on": "2026-12-26",
+      "text": "The refusal of a patent application was set aside because the Controller gave no reasons and ignored the applicant's detailed reply. A writ petition was allowed despite the right of appeal, as natural justice was breached."
+    },
+    {
+      "id": "3f1c0cff4fa7d859",
+      "parties": "JioStar India Private Limited v. HTTPS//CRICHDBEST.COM",
+      "reviewed_on": "2026-12-26",
+      "text": "JioStar won a permanent injunction against over 400 listed websites that streamed two 2026 ICC cricket tournaments without a licence. None of the sites defended the suit; damages were not pressed."
+    },
+    {
+      "id": "893d099142227a46",
+      "parties": "HT Media Limited v. Hindustan Live News",
+      "reviewed_on": "2026-12-26",
+      "text": "HT Media won an undefended decree against HINDUSTAN LIVE NEWS. The name and logo, used for online Hindi news, infringed its HINDUSTAN trade marks and copyright."
+    },
+    {
+      "id": "edc3194ae8cfb44c",
+      "parties": "Jiostar India Private Limited v. Ghd Sports & Ors",
+      "reviewed_on": "2026-12-26",
+      "text": "JioStar won a permanent injunction against four cricket streaming apps, and over 100 apps and web addresses added later. Summary judgment can be given once defendants are served, without waiting for their time to reply to run out."
+    },
+    {
+      "id": "485b2782d4e55442",
+      "parties": "Genzyme Corporation v. The Controller of Patents and Designs and Anr",
+      "reviewed_on": "2026-12-26",
+      "text": "Genzyme's patent application for a pharmaceutical composition of eliglustat goes back to the Patent Office. The refusal relied on papers published after the priority date and did not show why the formulation was obvious."
+    },
+    {
+      "id": "e89bfd0da505766f",
+      "parties": "Dermeco OY v. Assistant Controller of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "Patent claims can be narrowed at the appeal stage if they stay within the original claims. The amended claims for a biodegradable skin dressing go back to the Controller for fresh consideration."
+    },
+    {
+      "id": "56bc19f4b784a12a",
+      "parties": "Ambuja Cements Limited v. JSW Cement Limited & Anr.",
+      "reviewed_on": "2026-12-26",
+      "text": "Ambuja was refused an interim injunction against JSW Cement CHD Jal Kavach. KAWACH alone is neither registered nor the dominant part of AMBUJA KAWACH, and the marks and packaging, seen as a whole, are not deceptively similar."
+    },
+    {
+      "id": "5fb6d36ed28fc84a",
+      "parties": "Bajaj Finance Ltd v. Niko Das",
+      "reviewed_on": "2026-12-26",
+      "text": "Summary judgment for Bajaj Finance: two defendants who used its marks on fake employee cards and loan approval letters to collect fees are permanently barred. Damages and costs were not pressed."
+    },
+    {
+      "id": "e68e0f9c910981de",
+      "parties": "M/s Laxmi Agro Impex India v. M/s Ladli India Commodities & Anr.",
+      "reviewed_on": "2026-12-26",
+      "text": "The 'ladli BASMATI RICE' registration was cancelled. It rested on a doubtful assignment deed, the claimed use since 1993 was unproven, and the label was deceptively similar to the earlier SABKI LADLI mark."
+    },
+    {
+      "id": "40c1c8094d42c3d1",
+      "parties": "Nokia Technologies Oy v. Assistant Controller of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "The refusal of a 5G patent application goes back to a different Controller, after the Patent Office admitted citation errors in its order. Inventive step and section 3(k) must be decided afresh within four months."
+    },
+    {
+      "id": "2be1c4647ed0ef5f",
+      "parties": "NAO Spirits and Beverages Private Limited v. Mohan Meakin Limited",
+      "reviewed_on": "2026-12-26",
+      "text": "Until the suit is decided, Mohan Meakin may not sell its iQ gin in a bottle and label resembling GREATER THAN gin. It may keep the iQ name, but in a clearly different get-up."
+    },
+    {
+      "id": "9f1776e1cfe02db3",
+      "parties": "Mitsui Chemical Agro Inc v. The Controller of Patents",
+      "reviewed_on": "2026-12-26",
+      "text": "Patent claims can be amended during an appeal if the change works as a disclaimer and stays within the original claims. The claims were cut to 52 compounds, and the Patent Office must examine them afresh."
+    },
+    {
+      "id": "8e0837b7b2c23af2",
+      "parties": "Elements Homestead Products Private Limited v. Registrar of Trade Mark",
+      "reviewed_on": "2026-12-26",
+      "text": "The KABANI application should not have been treated as abandoned. A \"success\" entry in the Registry's own email log does not prove that the applicant received the notice of opposition."
+    },
+    {
+      "id": "fa915221dfe1e63a",
+      "parties": "The Polo/Lauren Company L.P. v. Registrar of Copyrights & Anr.",
+      "reviewed_on": "2026-12-26",
+      "text": "The Copyright Office registered the LOUIS POLO artwork without deciding Polo/Lauren's objections. The court did not cancel the registration, but ordered a hearing and a fresh reasoned decision under rule 70 of the Copyright Rules."
+    },
+    {
+      "id": "1ac340a1c83fdd36",
+      "parties": "M/s. Ashirvad Pipes Private Limited v. M/s. Champa Devi",
+      "reviewed_on": "2026-12-26",
+      "text": "A procedural order: Ashirvad Pipes may file additional documents in its petition to remove the ASHIRVAD GOLD mark from the register. The merits were not decided."
+    },
+    {
+      "id": "681dd2c8a25774ff",
+      "parties": "M/s. Bindu Vijayakumar v. M/s. T.K. Seshadri",
+      "reviewed_on": "2026-12-26",
+      "text": "A procedural order: a rectification case pending before the Trade Marks Registry was moved to the High Court, to be heard with a related petition. The merits were not decided."
+    },
+    {
+      "id": "58bf464714c5773e",
+      "parties": "E.R.Squibb and Sons LLC v. The Controller of Patents And designs",
+      "reviewed_on": "2026-12-26",
+      "text": "A post-grant opposition survives the expiry of the patent, because a revocation would date back to the grant. The Controller must decide Zydus's opposition to the expired PD-1 antibody patent on its merits."
+    },
+    {
+      "id": "9a7ef5a41e91aebb",
+      "parties": "Mohan Kumr Jindal and Shailja Jindal v. Assistant Commissioner of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "The refusal of a patent application for a data diode (a data-filtering device) goes back to a different Controller, because the applicant's detailed written submissions had not been considered. The decision is due by 30 April 2027."
+    },
+    {
+      "id": "181896b076ccf69e",
+      "parties": "Krishna Power Systems v. Surya Roshni Ltd",
+      "reviewed_on": "2026-12-26",
+      "text": "In a suit over the SURYA mark, the court refused to reopen the defendant's evidence after repeated adjournments. A litigant cannot put the whole blame for delay on its lawyers."
+    },
+    {
+      "id": "a88927e18a1d366e",
+      "parties": "Bristol Myers Squibb Company v. Assistant Controller of Patents Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "Method-of-treatment claims can be amended to composition claims if the original specification discloses the composition. Bristol Myers Squibb's cancer antibody application goes back for a fresh decision within three months."
+    },
+    {
+      "id": "54caf001c716c8a6",
+      "parties": "Esme Consumers Pvt Ltd v. Karanjeet Singh Sachdeva & Anr.",
+      "reviewed_on": "2026-12-26",
+      "text": "The Registrar can cancel a registered mark at its owner's own request under section 58(1)(c) of the Trade Marks Act. The owner's request, filed under the wrong rule, must be treated as one under that section."
+    },
+    {
+      "id": "77708325b82d01b1",
+      "parties": "Qualcomm Incorporated v. Assistant Controller of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "A patent application cannot be refused because the agent's power of attorney was not notarised or registered; the Patents Act and Rules do not require it. The case goes to a different Controller."
+    },
+    {
+      "id": "08b2c0d8c0fcaa90",
+      "parties": "Uyir Agriculture Private Limited v. The Registrar of Trade Marks",
+      "reviewed_on": "2026-12-26",
+      "text": "The Registry must decide five trade mark rectification petitions, pending since September 2020, within six months. The trial of the related infringement suit is stayed until then."
+    },
+    {
+      "id": "303bef812d7a48fe",
+      "parties": "Uyir Agriculture Private Limited v. The Registrar of Trade Marks",
+      "reviewed_on": "2026-12-26",
+      "text": "The Registry must decide five rectification petitions against a Tamil-language mark, pending since September 2020, within six months. The trial of the related infringement suit is stayed until then."
+    },
+    {
+      "id": "5e64a64283035140",
+      "parties": "Shalimar Chemical Works Limited v. Shalimar Agarbatti Company",
+      "reviewed_on": "2026-12-26",
+      "text": "Twelve trade mark matters go back to the Registry, which had relied on selected documents without discussing each case or the claimed dates of first use. Separate orders are due within six months."
+    },
+    {
+      "id": "732484f65985bae1",
+      "parties": "Malhotra International Private Limited v. Rohan Malhotra and Ors.",
+      "reviewed_on": "2026-12-26",
+      "text": "A suit over PANAMA shaving blades may go ahead without mediation first, because the alleged infringement is continuing. The court did not decide whether an injunction should be granted."
+    },
+    {
+      "id": "eb1083795002b674",
+      "parties": "Atrimed Pharmaceuticals private Limited v. The Registrar of Trademark",
+      "reviewed_on": "2026-12-26",
+      "text": "Removing the RILANX mark for non-renewal was set aside, because the Registry had not followed the mandatory notice requirement in section 25(3) of the Trade Marks Act. It must accept the renewal application on payment of the fee."
+    },
+    {
+      "id": "1c9d4b5df350b68e",
+      "parties": "Skillz Platform Inc v. Assistant Controller of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "After the applicant dropped its method claim during the appeal, a different Controller must re-examine the remaining system claim within four months, with help from an IIT Madras professor if needed."
+    },
+    {
+      "id": "c1a24f7108535ca1",
+      "parties": "Jacoti BV v. Assistant Controller of Patents and Designs",
+      "reviewed_on": "2026-12-26",
+      "text": "Where an applicant amends its patent claims during an appeal, the application needs a fresh look. The refusal goes back to a different Controller, to be decided within four months."
+    }
+  ]
+}

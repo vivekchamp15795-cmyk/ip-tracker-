@@ -1,6 +1,7 @@
 // Recent IP judgments for the Judgments page and the home page: the automatic list
 // (data/judgments.json, written by the judgment finder) joined with our own reviewed summaries.
 import raw from '../../data/judgments.json';
+import briefs from '../content/case-summaries.json';
 import registry from '../../sources/sources.json';
 import { partyKey } from '../../scripts/lib/judgment-parse.mjs';
 import { getJudgments, judgmentHref, COURT_NAMES, iso } from './content';
@@ -17,18 +18,21 @@ export interface RecentJudgment {
   reportedOn: string | null;
   caseNo: string; bench: string; links: JudgmentLink[];
   foundAt: string | null;     // when the finder first saw it; null for hand-added summaries
-  summary?: { href: string; held: string };
+  summary?: { href: string; held: string };       // our longer, hand-reviewed page about it
+  brief?: { text: string; reviewedOn: string };   // one or two AI-assisted sentences, approved by the owner
 }
 interface Stored {
-  parties: string; court: string; forum: string; rights: string[]; decided_on: string | null; reported_on: string | null;
+  id: string; parties: string; court: string; forum: string; rights: string[]; decided_on: string | null; reported_on: string | null;
   case_no: string; bench: string; links: JudgmentLink[]; found_at: string;
 }
+
+const BRIEFS = new Map(briefs.summaries.map((s) => [s.id, { text: s.text, reviewedOn: s.reviewed_on }]));
 
 /** Every IP judgment we know of, newest first. */
 export async function getRecentJudgments(): Promise<RecentJudgment[]> {
   const list: RecentJudgment[] = (raw.judgments as Stored[]).map((j) => ({
     parties: j.parties, court: j.court, forum: j.forum as Forum, rights: j.rights as Right[],
-    decidedOn: j.decided_on, reportedOn: j.reported_on, caseNo: j.case_no, bench: j.bench, links: j.links, foundAt: j.found_at,
+    decidedOn: j.decided_on, reportedOn: j.reported_on, caseNo: j.case_no, bench: j.bench, links: j.links, foundAt: j.found_at, brief: BRIEFS.get(j.id),
   }));
   for (const s of await getJudgments()) {
     const d = s.data;

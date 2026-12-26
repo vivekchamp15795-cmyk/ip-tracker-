@@ -26,7 +26,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /src/components/             one .astro file per component
 /src/layouts/                Base.astro
 /src/pages/                  routes
-/src/content/                judgments/, tracking/, analysis/ (Markdown + frontmatter)
+/src/content/                judgments/, tracking/, analysis/ (Markdown + frontmatter); case-summaries.json (short approved summaries)
 /public/fonts/               self-hosted woff2 files and their licences
 /.github/workflows/          collect-and-deploy.yml
 /tests/                      node:test unit tests for scripts
@@ -56,11 +56,13 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
 - Never store or display more than a headline and our own one-line summary from news sites or blogs.
 - Judgments: link to the official court or IP India copy where we have it. The automatic list may link to
   the Dattam Labs open dataset, Indian Kanoon or a news report instead, always labelled as such (owner's decision, 26 Dec 2026).
-  Our own summaries always need the official copy. Never copy law-report headnotes.
+  Full summaries (src/content/judgments) always need the official copy. Never copy law-report headnotes.
 - The judgment finder publishes only facts the source gives (parties, court, date, case number, judge, right).
   Credit Dattam Labs (CC BY 4.0) wherever its data is shown; never visit the eCourts portal (it has a CAPTCHA).
   Dataset orders that decide nothing (withdrawn, settled, not pursued) are left out: the finder opens each one first.
-  No automatic summaries. data/judgments.json is permanent: never drop entries by age.
+  No automatic summaries: the short ones in src/content/case-summaries.json are drafted from the full order (official or
+  dataset copy, never a news report), approved by the owner before publishing, and labelled "AI-assisted summary, not legal advice".
+  data/judgments.json is permanent: never drop entries by age.
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.
 - Collector must never crash the whole run because one source fails: log it in status.json.
