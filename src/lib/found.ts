@@ -10,7 +10,7 @@ import { istDayKey } from './time';
 import type { Item } from './types';
 import type { Right, Forum } from './taxonomy';
 
-export interface JudgmentLink { kind: 'official' | 'indiankanoon' | 'report'; url: string; name?: string }
+export interface JudgmentLink { kind: 'official' | 'dataset' | 'indiankanoon' | 'report'; url: string; name?: string }
 export interface RecentJudgment {
   parties: string; court: string; forum: Forum; rights: Right[];
   decidedOn: string | null;   // "YYYY-MM-DD"; null when only the report's date is known

@@ -1008,6 +1008,22 @@
       "jurisdiction": "in",
       "verify": true,
       "note": "Checked 26 Dec 2026: public feeds of new judgments, one court per run in turn. robots.txt allows them."
+    },
+    {
+      "id": "hc-dataset",
+      "name": "Indian High Court Judgments open dataset (Dattam Labs)",
+      "homepage": "https://registry.opendata.aws/indian-high-court-judgments/",
+      "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/",
+      "method": "finder",
+      "finder": "dataset",
+      "type": "judgment",
+      "right": [
+        "other"
+      ],
+      "forum": "hc-other",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: open data under CC BY 4.0, refreshed daily; it has no robots.txt. Used with the owner's approval, 26 Dec 2026."
     }
   ]
 }

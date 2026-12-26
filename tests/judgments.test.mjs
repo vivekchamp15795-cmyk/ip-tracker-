@@ -75,6 +75,7 @@ test('different cases are never merged', () => {
   assert.equal(addJudgments([], [rec({ decided_on: '2026-12-09' }), rec({ decided_on: '2026-12-10' })]).length, 2);
   assert.equal(addJudgments([], [rec({ decided_on: '2026-12-09' }), rec({ decided_on: '2026-12-09', court: 'Madras High Court' })]).length, 2);
   assert.equal(addJudgments([], [rec({ decided_on: '2026-12-09' }), rec({ decided_on: '2026-12-09', parties: 'Acme v. Nova' })]).length, 2);
+  assert.equal(addJudgments([], [rec({ decided_on: '2026-12-09', case_no: 'WP(IPD) 38/2026' }), rec({ decided_on: '2026-12-09', case_no: 'WP(IPD) 39/2026' })]).length, 2);
 });
 
 test('Delhi: list and judgments on alternate runs, one request each, each judgment opened once', async () => {

@@ -1,13 +1,15 @@
-// The judgment finder: looks for new Indian IP judgments in four places, once per run.
+// The judgment finder: looks for new Indian IP judgments in five places, once per run.
 // It keeps to one request per source per run:
 //  - Delhi High Court: one run reads the list of latest judgments, the next opens ONE judgment
 //    from it that might be about IP, and so on. Each judgment is opened only once.
 //  - Indian Kanoon: one court's feed per run, taking the courts in turn.
+//  - The open High Court dataset: its file list once a day, then one court's file per run (court-dataset.mjs).
 //  - SpicyIP and The Bar Bulletin: their feeds are already read by the collector; the same copy is used.
 // A source that fails is reported and never stops the run.
 import { checkRobots } from './robots.mjs';
 import { BOT_TOKEN } from './fetch.mjs';
 import { parseDelhiList, mayBeIP, parseKanoonFeed, parseSpicyWeekly, parseBarBulletin, rightsFromJudgment, benchFromJudgment } from './judgment-parse.mjs';
+import { datasetStep } from './court-dataset.mjs';
 import { toRecord, addJudgments } from './judgment-store.mjs';
 
 const hc = (forum, name) => ({ forum, name: `${name} High Court` });
@@ -84,13 +86,13 @@ const feedStep = (parse) => async (source, state, { getText }) => {
   return { found, count: found.length, state };
 };
 
-const STEPS = { delhi: delhiStep, kanoon: kanoonStep, 'spicyip-weekly': feedStep(parseSpicyWeekly), 'bar-bulletin': feedStep(parseBarBulletin) };
+const STEPS = { delhi: delhiStep, kanoon: kanoonStep, dataset: datasetStep, 'spicyip-weekly': feedStep(parseSpicyWeekly), 'bar-bulletin': feedStep(parseBarBulletin) };
 
 /**
  * Runs the finder. `previous` is data/judgments.json from the last run.
  * Returns { data, results }: the new file, and per source { count, found, error } for data/status.json.
  */
-export async function findJudgments({ sources, previous = {}, getText, getPdfText, now = Date.now() }) {
+export async function findJudgments({ sources, previous = {}, getText, getPdfText, getBytes, now = Date.now() }) {
   const foundAt = new Date(now).toISOString();
   const tomorrow = new Date(now + 5.5 * 3_600_000 + 86_400_000).toISOString().slice(0, 10);
   const state = { ...(previous.state ?? {}) };
@@ -100,7 +102,7 @@ export async function findJudgments({ sources, previous = {}, getText, getPdfTex
     try {
       const step = STEPS[source.finder];
       if (!step) throw new Error(`Unknown finder "${source.finder}" in sources.json`);
-      const r = await step(source, state[source.id] ?? {}, { getText, getPdfText, now });
+      const r = await step(source, state[source.id] ?? {}, { getText, getPdfText, getBytes, now, known: previous.judgments ?? [] });
       state[source.id] = r.state;
       // A decision dated in the future is a typing slip at the source: leave it out rather than show it.
       const usable = r.found.filter((f) => (f.decided_on ?? f.reported_on) < tomorrow);

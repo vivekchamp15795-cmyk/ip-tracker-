@@ -10,6 +10,9 @@ const daysBetween = (a, b) => (Date.parse(b) - Date.parse(a)) / DAY;
 export function sameJudgment(a, b) {
   if (a.links.some((l) => b.links.some((m) => m.url === l.url && l.kind !== 'report'))) return true;
   if (a.court !== b.court || partyKey(a.parties) !== partyKey(b.parties)) return false;
+  // Two cases between the same parties are often decided together: different numbers, different entries.
+  const [na, nb] = [a, b].map((j) => /(\d+)\/(\d{4})$/.exec(j.case_no ?? '')?.[0]);
+  if (na && nb && na !== nb) return false;
   if (a.decided_on && b.decided_on) return a.decided_on === b.decided_on;
   // One source gives only the day it reported the case: it must be within 3 weeks after the decision.
   const [decided, reported] = a.decided_on ? [a.decided_on, b.reported_on] : [b.decided_on, a.reported_on];
@@ -17,7 +20,7 @@ export function sameJudgment(a, b) {
   return Math.abs(daysBetween(a.reported_on, b.reported_on)) <= 7;
 }
 
-const KIND_ORDER = ['official', 'indiankanoon', 'report'];
+const KIND_ORDER = ['official', 'dataset', 'indiankanoon', 'report'];
 const SOURCE_OF = { report: { 'spicyip.com': 'SpicyIP', 'thebarbulletin.com': 'The Bar Bulletin' } };
 const reportName = (url) => SOURCE_OF.report[new URL(url).hostname.replace(/^www\./, '')] ?? new URL(url).hostname;
 

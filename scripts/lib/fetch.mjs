@@ -36,6 +36,17 @@ export async function fetchText(url, { timeoutMs = TIMEOUT_MS, fetchImpl = globa
   }
 }
 
+/** Downloads a file as bytes (used for the open dataset's compressed files). */
+export async function fetchBytes(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) throw Object.assign(new Error(`Server answered ${res.status}`), { answered: true });
+    return Buffer.from(await res.arrayBuffer());
+  } catch (err) {
+    throw err.answered ? err : new Error(describeNetworkError(err, TIMEOUT_MS));
+  }
+}
+
 function describeNetworkError(err, timeoutMs) {
   if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
     return `Timed out after ${timeoutMs / 1000} seconds`;

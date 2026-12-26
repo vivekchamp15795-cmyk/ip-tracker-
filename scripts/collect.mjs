@@ -4,7 +4,7 @@
 // A source that fails is reported in status.json; the run itself still succeeds.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { runCollection, KEEP_DAYS } from './lib/pipeline.mjs';
-import { fetchText } from './lib/fetch.mjs';
+import { fetchText, fetchBytes } from './lib/fetch.mjs';
 import { findJudgments } from './lib/finder.mjs';
 import { fetchPdfText } from './lib/pdf.mjs';
 
@@ -52,6 +52,7 @@ async function main() {
     previous: await readJson(JUDGMENTS_FILE, {}),
     getText,
     getPdfText: fetchPdfText,
+    getBytes: fetchBytes,
   });
 
   const { items, status, seen } = await runCollection({

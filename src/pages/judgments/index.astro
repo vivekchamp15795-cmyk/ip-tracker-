@@ -80,7 +80,8 @@ const count = `${judgments.length} ${judgments.length === 1 ? 'judgment' : 'judg
             <ul class="checks">
               {checks.map((c) => <li>{c.name}: {c.ok ? 'working' : c.checkedAt ? 'the last check had a problem' : 'not checked yet'}{c.checkedAt && <>, last checked <time datetime={c.checkedAt}>{formatIST(c.checkedAt)}</time></>}</li>)}
             </ul>
-            <p>We read the Delhi High Court's own list. We can't read the Supreme Court's or the Bombay High Court's website directly, and Calcutta's search needs a code typed by a person, so other courts reach us through Indian Kanoon, SpicyIP and The Bar Bulletin.</p>
+            <p>We read the Delhi High Court's own list every hour or so, and once a day an open dataset of High Court judgments for Madras, Delhi, Calcutta and Bombay. The Supreme Court and other High Courts reach us through Indian Kanoon, SpicyIP and The Bar Bulletin. From the dataset we leave out cases that were withdrawn, closed or not pursued.</p>
+            <p>Links marked “open dataset copy”, and the case details that come with them, are from <a href="https://registry.opendata.aws/indian-high-court-judgments/">Indian High Court Judgments</a> by Dattam Labs, used under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence. We select the IP cases and tidy the names.</p>
             <p>“Reported” is the date of the news report, used when the source doesn't give the date of the decision. Always check the official copy before relying on a judgment. <a href={url('sources/')}>All sources</a></p>
           </section>
         </div>

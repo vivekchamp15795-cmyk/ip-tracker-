@@ -75,18 +75,18 @@ const cap = (w) => w[0].toUpperCase() + w.slice(1).toLowerCase();
 
 // ---- Party names ----
 
-const KEEP_LOWER = new Set(['and', 'of', 'the', 'through', 'its']);
-const NOT_ACRONYM = new Set(['LTD', 'PVT', 'PTE', 'INC', 'ORS', 'ANR', 'CO', 'MR', 'MS', 'DR', 'SHRI', 'SMT', 'NEW', 'SONS', 'BROS']);
+const KEEP_LOWER = new Set(['and', 'of', 'the', 'through', 'its', 'as', 'by', 'for', 'trading']);
+const NOT_ACRONYM = new Set(['LTD', 'PVT', 'PTE', 'PTY', 'INC', 'ORS', 'ANR', 'CO', 'MR', 'MS', 'DR', 'SHRI', 'SMT', 'NEW', 'SONS', 'BROS', 'DAS', 'DEV', 'DE', 'DEY', 'LAL', 'RAM', 'RAI', 'ROY', 'SEN', 'SON', 'SRI', 'TOY', 'AND']);
 /** Court lists print names in capitals: "JOHNSON AND JOHNSON PTE. LTD." → "Johnson and Johnson Pte. Ltd." */
 export function readableName(name) {
   const t = tidy(name).replace(/\.\.+$/, '.').replace(/(& ORS\.?)( & ORS\.?)+/i, '$1');
-  if (/[a-z]/.test(t)) return t;
+  if (/[a-z]/.test(t.replace(/m\/s\.?/gi, ''))) return t;
   return t.split(' ').map((word, i) => {
     const bare = word.replace(/[^A-Z0-9]/g, '');
     if (i && KEEP_LOWER.has(word.toLowerCase())) return word.toLowerCase();
     // Short words are usually initials or acronyms (FDC, JSW): keep them as the court printed them.
     if (bare.length <= 3 && !NOT_ACRONYM.has(bare) && !KEEP_LOWER.has(word.toLowerCase())) return word;
-    return word.toLowerCase().replace(/(^|[-(/.])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+    return word.toLowerCase().replace(/(^|[-(/.,])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/^M\/S/, 'M/s');
   }).join(' ');
 }
 

@@ -1,30 +1,6 @@
 {
   "judgments": [
     {
-      "id": "b0e55d8f9731ff3b",
-      "parties": "Zee Entertainment Enterprises v. K. Sivaneswaran",
-      "court": "Madras High Court",
-      "forum": "hc-madras",
-      "decided_on": null,
-      "reported_on": "2026-12-24",
-      "case_no": "",
-      "bench": "",
-      "rights": [
-        "copyright"
-      ],
-      "links": [
-        {
-          "kind": "report",
-          "url": "https://thebarbulletin.com/madras-hc-loan-agreement-cannot-transfer-copyright-ownership/",
-          "name": "The Bar Bulletin"
-        }
-      ],
-      "found_by": [
-        "bar-bulletin"
-      ],
-      "found_at": "2026-12-26T07:48:46.753Z"
-    },
-    {
       "id": "bfa88a6465adf24b",
       "parties": "Tata Motors Passengers Vehicle Limited v. Ennoconn India Corporation Private Limited",
       "court": "Madras High Court",
@@ -50,26 +26,31 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
-      "id": "cf9e4dcfcda67d3e",
-      "parties": "Canva Pty Ltd v. The Joint Controller of Patents & Designs",
+      "id": "b0e55d8f9731ff3b",
+      "parties": "Zee Entertainment Enterprises v. K. Sivaneswaran",
       "court": "Madras High Court",
       "forum": "hc-madras",
-      "decided_on": null,
-      "reported_on": "2026-12-22",
-      "case_no": "",
-      "bench": "",
+      "decided_on": "2026-12-22",
+      "reported_on": "2026-12-24",
+      "case_no": "OSA(CAD) 150/2022",
+      "bench": "Justice N. Sathish Kumar, Justice GK.Muthukumaar",
       "rights": [
-        "patent"
+        "copyright"
       ],
       "links": [
         {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011365072022_1_2026-12-22.pdf"
+        },
+        {
           "kind": "report",
-          "url": "https://thebarbulletin.com/madras-hc-revokes-multimedia-patent-software-technical-contribution/",
+          "url": "https://thebarbulletin.com/madras-hc-loan-agreement-cannot-transfer-copyright-ownership/",
           "name": "The Bar Bulletin"
         }
       ],
       "found_by": [
-        "bar-bulletin"
+        "bar-bulletin",
+        "hc-dataset"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
     },
@@ -98,6 +79,29 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "0d2f33a3e0a926df",
+      "parties": "Dr.P.K.Shibu v. The Registrar of Trade Marks",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-21",
+      "reported_on": null,
+      "case_no": "WP(IPD) 35/2026",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA012248452026_1_2026-12-21.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
       "id": "0b88fb5b03633062",
       "parties": "FDC Limited v. Johnson and Johnson Pte. Ltd. and Anr",
       "court": "Delhi High Court",
@@ -119,55 +123,6 @@
         "delhi-hc-judgments"
       ],
       "found_at": "2026-12-26T07:49:38.285Z"
-    },
-    {
-      "id": "5fb6d36ed28fc84a",
-      "parties": "Bajaj Finance Ltd v. Niko Das",
-      "court": "Delhi High Court",
-      "forum": "hc-delhi",
-      "decided_on": null,
-      "reported_on": "2026-12-21",
-      "case_no": "",
-      "bench": "",
-      "rights": [
-        "trademark"
-      ],
-      "links": [
-        {
-          "kind": "report",
-          "url": "https://thebarbulletin.com/delhi-hc-restrains-fake-loan-offers-trademark-infringement-passing-off/",
-          "name": "The Bar Bulletin"
-        }
-      ],
-      "found_by": [
-        "bar-bulletin"
-      ],
-      "found_at": "2026-12-26T07:48:46.753Z"
-    },
-    {
-      "id": "893d099142227a46",
-      "parties": "HT Media Limited v. Hindustan Live News",
-      "court": "Delhi High Court",
-      "forum": "hc-delhi",
-      "decided_on": null,
-      "reported_on": "2026-12-21",
-      "case_no": "",
-      "bench": "",
-      "rights": [
-        "trademark",
-        "copyright"
-      ],
-      "links": [
-        {
-          "kind": "report",
-          "url": "https://thebarbulletin.com/delhi-hc-ex-parte-decree-trademark-copyright-infringement/",
-          "name": "The Bar Bulletin"
-        }
-      ],
-      "found_by": [
-        "bar-bulletin"
-      ],
-      "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
       "id": "faaac10e93f608cf",
@@ -194,6 +149,98 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "b35be6311864b996",
+      "parties": "M/s Premium Seeds Pvt Ltd v. Registrar,Protection of Plant Varieties Farmers Rights Authority & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-18",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PV) 1/2026",
+      "bench": "",
+      "rights": [
+        "plant-varieties"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010338492026_1_2026-12-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "c7590f432304d1b0",
+      "parties": "M/s Premium Seeds Pvt Ltd v. Registrar Protection of Plant Varieties Farmers Rights Authority & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-18",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PV) 2/2026",
+      "bench": "",
+      "rights": [
+        "plant-varieties"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010338862026_1_2026-12-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "b375f90e7284e372",
+      "parties": "TVS Motor Company Limited v. The Controller of Patents and Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-18",
+      "reported_on": null,
+      "case_no": "",
+      "bench": "Justice K.Kumaresh Babu",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011763942024_1_2026-12-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "b89fbfab6f43144c",
+      "parties": "Turtle Shell Technologies Private Limited v. Controller General of Patents, Designs and Trade Marks",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-18",
+      "reported_on": null,
+      "case_no": "CMA(PT) 1/2025",
+      "bench": "Justice A.D.Maria Clete",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA010058612025_1_2026-12-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
       "id": "e6f96e39d07f3368",
       "parties": "Shreya Goshal v. Starbar Corporation",
       "court": "Bombay High Court",
@@ -216,6 +263,98 @@
         "bar-bulletin"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "52cb9d9945ef8a1d",
+      "parties": "M/s Halonix Technologies Private Limited & Ors. v. G S Lights",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-17",
+      "reported_on": null,
+      "case_no": "CM(M)-IPD 34/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010246282026_1_2026-12-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "9edc6b1322ddd8a0",
+      "parties": "Pawan Kumar Mittal Proprietor of Shree Salasar Dev Basmati House v. J.R. Rice India Private Limited",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-17",
+      "reported_on": null,
+      "case_no": "CM(M)-IPD 65/2026",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010581232026_1_2026-12-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "daae9d94d41c77f0",
+      "parties": "Mohammed Faizal P.M. v. The Registrar of Trade Marks",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-17",
+      "reported_on": null,
+      "case_no": "WP(IPD) 47/2026",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA013032342026_1_2026-12-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "da92d22eda48caf0",
+      "parties": "Pares Chandra Das and Anr. v. New Central Book Agency Private Limited and Ors.",
+      "court": "Calcutta High Court",
+      "forum": "hc-calcutta",
+      "decided_on": "2026-12-16",
+      "reported_on": null,
+      "case_no": "APO-IPD 4/2026",
+      "bench": "Justice Debangsu Basak, Justice Aryak Dutt",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=19_16/bench=calcutta_original_side/WBCHCO0035322026_1_2026-12-16.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:29.359Z"
     },
     {
       "id": "6869c7e9ada2ee5b",
@@ -331,6 +470,58 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "cf9e4dcfcda67d3e",
+      "parties": "Canva Pty Ltd v. The Joint Controller of Patents & Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-15",
+      "reported_on": "2026-12-22",
+      "case_no": "CMA(PT) 55/2024",
+      "bench": "Justice A.D.Maria Clete",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA010851232024_1_2026-12-15.pdf"
+        },
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/madras-hc-revokes-multimedia-patent-software-technical-contribution/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin",
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "3e26c45c0cdf5911",
+      "parties": "M/s.Simpleenergy Private Limited v. The Controller of Patents",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-14",
+      "reported_on": null,
+      "case_no": "CMA(PT) 32/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011694612026_1_2026-12-14.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
       "id": "1d5e54844ac038f6",
       "parties": "Sonani Jewels Pvt Ltd v. Assistant Controller Of Patents And Designs and Ors",
       "court": "Bombay High Court",
@@ -357,6 +548,98 @@
         "spicyip"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "76fbb50060b938b9",
+      "parties": "Ynsect v. The Controller of Patents",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-11",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PAT) 46/2025",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010793542025_1_2026-12-11.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "060bc728b56614d6",
+      "parties": "M/s. Abharan Timeless Jewellery Private Limited v. M/s. Abharan Jewelers Pvt Ltd",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-11",
+      "reported_on": null,
+      "case_no": "(TM) A 47/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011818112026_1_2026-12-11.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "076ba07cbff96e01",
+      "parties": "M/s.CG Power and Industrial Solutions Limited v. M/s. John Gjerde AS",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-11",
+      "reported_on": null,
+      "case_no": "CMA(TM) 4/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011431512025_1_2026-12-11.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "8963f354d1912311",
+      "parties": "Ravi Foods Private Limited v. V.K.Dhople trading as United (India) Interlinks",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-11",
+      "reported_on": null,
+      "case_no": "(T)OP(TM) 405/2023",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA010886562023_1_2026-12-11.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
     },
     {
       "id": "36c90703687b6640",
@@ -393,13 +676,17 @@
       "forum": "hc-delhi",
       "decided_on": "2026-12-11",
       "reported_on": "2026-12-21",
-      "case_no": "",
-      "bench": "",
+      "case_no": "CS(COMM) 922/2025",
+      "bench": "Justice Vikas Mahajan",
       "rights": [
         "trademark",
         "copyright"
       ],
       "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010628102025_1_2026-12-11.pdf"
+        },
         {
           "kind": "indiankanoon",
           "url": "https://indiankanoon.org/doc/19115505/"
@@ -411,7 +698,8 @@
         }
       ],
       "found_by": [
-        "spicyip"
+        "spicyip",
+        "hc-dataset"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
     },
@@ -500,6 +788,29 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "cc431c1372c56dd1",
+      "parties": "M/s. Sustainium Inc v. M/s. Finbird Technologies Private Ltd.",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-12-10",
+      "reported_on": null,
+      "case_no": "OP(TM) 49/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA012371052026_1_2026-12-10.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
       "id": "3ad74ac3c93b1d4a",
       "parties": "Aristo Pharmaceuticals Pvt Ltd v. Livldus Pharmaceuticals Private",
       "court": "Bombay High Court",
@@ -556,18 +867,68 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "0d2cd9d3f3e358da",
+      "parties": "Shri Narinder Kumar trading as M/s Kundan trading Company v. Kyoto Tool Co., Ltd. & Ors.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": null,
+      "case_no": "CM(M)-IPD 13/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010070042026_1_2026-12-09.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "d5505bb6dfd09b87",
+      "parties": "Maharishi University of Information Technology v. Registrar of Trademark",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-TM) 61/2024",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010492482024_1_2026-12-09.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
       "id": "3360945d1f4a201d",
       "parties": "Afreen Shahid v. Controller Of Patents & Anr",
       "court": "Delhi High Court",
       "forum": "hc-delhi",
       "decided_on": "2026-12-09",
       "reported_on": "2026-12-21",
-      "case_no": "",
-      "bench": "",
+      "case_no": "W.P.(C)-IPD 24/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
       "rights": [
         "patent"
       ],
       "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010248982026_1_2026-12-09.pdf"
+        },
         {
           "kind": "indiankanoon",
           "url": "https://indiankanoon.org/doc/81174797/"
@@ -579,7 +940,8 @@
         }
       ],
       "found_by": [
-        "spicyip"
+        "spicyip",
+        "hc-dataset"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
     },
@@ -590,12 +952,16 @@
       "forum": "hc-delhi",
       "decided_on": "2026-12-09",
       "reported_on": "2026-12-19",
-      "case_no": "",
-      "bench": "",
+      "case_no": "CS(COMM) 81/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
       "rights": [
         "copyright"
       ],
       "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010027102026_1_2026-12-09.pdf"
+        },
         {
           "kind": "indiankanoon",
           "url": "https://indiankanoon.org/doc/94981272/"
@@ -613,7 +979,8 @@
       ],
       "found_by": [
         "bar-bulletin",
-        "spicyip"
+        "spicyip",
+        "hc-dataset"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
     },
@@ -674,6 +1041,36 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "893d099142227a46",
+      "parties": "HT Media Limited v. Hindustan Live News",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-09",
+      "reported_on": "2026-12-21",
+      "case_no": "CS(COMM) 617/2024",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark",
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010444042024_1_2026-12-09.pdf"
+        },
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/delhi-hc-ex-parte-decree-trademark-copyright-infringement/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin",
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
       "id": "aa6592c404817a0d",
       "parties": "Hero Motocorp Ltd. And Anr v. N.K. Lubricants Pvt. Ltd. And Anr",
       "court": "Delhi High Court",
@@ -709,12 +1106,16 @@
       "forum": "hc-delhi",
       "decided_on": "2026-12-09",
       "reported_on": "2026-12-21",
-      "case_no": "",
-      "bench": "",
+      "case_no": "CS(COMM) 89/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
       "rights": [
         "other"
       ],
       "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010030082026_1_2026-12-09.pdf"
+        },
         {
           "kind": "indiankanoon",
           "url": "https://indiankanoon.org/doc/63308794/"
@@ -726,9 +1127,56 @@
         }
       ],
       "found_by": [
-        "spicyip"
+        "spicyip",
+        "hc-dataset"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "7164bd15a55b3358",
+      "parties": "Highway Industries Ltd. v. Darshan Singh",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-08",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-TM) 154/2022",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010360352022_1_2026-12-08.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "06857213b99e7ad5",
+      "parties": "Rambabu Soni v. The Registrar of Trade Marks",
+      "court": "Bombay High Court",
+      "forum": "hc-bombay",
+      "decided_on": "2026-12-08",
+      "reported_on": null,
+      "case_no": "IA 6884/2026",
+      "bench": "Chief Justice, Justice Advait M. Sethna",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=27_1/bench=newos/HCBM020336892026_1_2026-12-08.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:29.789Z"
     },
     {
       "id": "485b2782d4e55442",
@@ -746,12 +1194,109 @@
         {
           "kind": "official",
           "url": "https://delhihighcourt.nic.in/app/showFileJudgment/59408122026CAP4302022_120217.pdf"
+        },
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010280072022_1_2026-12-08.pdf"
         }
       ],
       "found_by": [
-        "delhi-hc-judgments"
+        "delhi-hc-judgments",
+        "hc-dataset"
       ],
       "found_at": "2026-12-26T07:49:41.029Z"
+    },
+    {
+      "id": "9928bbcf00eae1bb",
+      "parties": "Havells India Limited v. Ashok Kumar & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": null,
+      "case_no": "CM(M)-IPD 55/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010480232026_1_2026-12-07.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "baf51504423c75c3",
+      "parties": "Harish Chand Nagpal v. Devanand Nagpal & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-TM) 25/2023",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010668482023_1_2026-12-07.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "d1dd0c8581708985",
+      "parties": "The UAB Research Foundation and Anr v. Controller General of Patents and Designs",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PAT) 221/2022",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010239772022_1_2026-12-07.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "e89bfd0da505766f",
+      "parties": "Dermeco OY v. Assistant Controller of Patents and Designs",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PAT) 14/2025",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010219162025_1_2026-12-07.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
     },
     {
       "id": "56bc19f4b784a12a",
@@ -775,6 +1320,35 @@
         "delhi-hc-judgments"
       ],
       "found_at": "2026-12-26T07:49:41.741Z"
+    },
+    {
+      "id": "5fb6d36ed28fc84a",
+      "parties": "Bajaj Finance Ltd v. Niko Das",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-07",
+      "reported_on": "2026-12-21",
+      "case_no": "CS(COMM) 233/2022",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010143692022_1_2026-12-07.pdf"
+        },
+        {
+          "kind": "report",
+          "url": "https://thebarbulletin.com/delhi-hc-restrains-fake-loan-offers-trademark-infringement-passing-off/",
+          "name": "The Bar Bulletin"
+        }
+      ],
+      "found_by": [
+        "bar-bulletin",
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
       "id": "89d20e700b00a908",
@@ -861,6 +1435,121 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "74183eb37cc135a0",
+      "parties": "E.I.Du Pont De Nemours & Co v. Dupont Sportswear Ltd",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-30",
+      "reported_on": null,
+      "case_no": "FAO-IPD 2/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010097642026_1_2026-11-30.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "e68e0f9c910981de",
+      "parties": "M/s Laxmi Agro Impex India v. M/s Ladli India Commodities & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-30",
+      "reported_on": null,
+      "case_no": "C.O. (COMM.IPD-TM) 36/2024",
+      "bench": "",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010087242024_1_2026-11-30.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "40c1c8094d42c3d1",
+      "parties": "Nokia Technologies Oy v. Assistant Controller of Patents and Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-30",
+      "reported_on": null,
+      "case_no": "CMA(PT) 25/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011071592026_1_2026-11-30.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "b163c724d2ed0e6d",
+      "parties": "Vimal Agro Products P. Ltd. v. Capital Foods P. Ltd. & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-27",
+      "reported_on": null,
+      "case_no": "C.O. (COMM.IPD-TM) 227/2023",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010645132023_1_2026-11-27.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "7ceb9ad46479747c",
+      "parties": "Aditya Birla Lifestyle Brands Limited v. Khadim India Limited",
+      "court": "Calcutta High Court",
+      "forum": "hc-calcutta",
+      "decided_on": "2026-11-27",
+      "reported_on": null,
+      "case_no": "APO-IPD 3/2026",
+      "bench": "Justice Debangsu Basak, Justice Aryak Dutt",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=19_16/bench=calcutta_original_side/WBCHCO0032722026_1_2026-11-27.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:29.359Z"
+    },
+    {
       "id": "2be1c4647ed0ef5f",
       "parties": "NAO Spirits and Beverages Private Limited v. Mohan Meakin Limited",
       "court": "Delhi High Court",
@@ -882,6 +1571,75 @@
         "delhi-hc-judgments"
       ],
       "found_at": "2026-12-26T07:49:44.221Z"
+    },
+    {
+      "id": "9f1776e1cfe02db3",
+      "parties": "Mitsui Chemical Agro Inc v. The Controller of Patents",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-25",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PAT) 132/2022",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010538442022_1_2026-11-25.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "d75076a3571bd9ac",
+      "parties": "Shakti Vyapar Pvt Ltd v. CB Chains Ltd & Ors.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-25",
+      "reported_on": null,
+      "case_no": "C.O. (COMM.IPD-TM) 257/2026",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010460562026_1_2026-11-25.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "8e0837b7b2c23af2",
+      "parties": "Elements Homestead Products Private Limited v. Registrar of Trade Mark",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-25",
+      "reported_on": null,
+      "case_no": "WP(IPD) 15/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011230402026_1_2026-11-25.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
     },
     {
       "id": "34fcd8d1d495c88a",
@@ -910,6 +1668,489 @@
         "spicyip"
       ],
       "found_at": "2026-12-26T07:48:46.753Z"
+    },
+    {
+      "id": "fa915221dfe1e63a",
+      "parties": "The Polo/Lauren Company L.P. v. Registrar of Copyrights & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-23",
+      "reported_on": null,
+      "case_no": "W.P.(C)-IPD 18/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010180732026_1_2026-11-23.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "1ac340a1c83fdd36",
+      "parties": "M/s. Ashirvad Pipes Private Limited v. M/s. Champa Devi",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-23",
+      "reported_on": null,
+      "case_no": "(TM) A 34/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011573612026_1_2026-11-23.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "681dd2c8a25774ff",
+      "parties": "M/s. Bindu Vijayakumar v. M/s. T.K. Seshadri",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-23",
+      "reported_on": null,
+      "case_no": "(TM) A 35/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011585662026_1_2026-11-23.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "58bf464714c5773e",
+      "parties": "E.R.Squibb and Sons LLC v. The Controller of Patents And designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-20",
+      "reported_on": null,
+      "case_no": "CMA(PT) 37/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA012316182026_1_2026-11-20.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "9a7ef5a41e91aebb",
+      "parties": "Mohan Kumr Jindal and Shailja Jindal v. Assistant Commissioner of Patents and Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-20",
+      "reported_on": null,
+      "case_no": "CMA(PT) 28/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA010356202026_1_2026-11-20.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "181896b076ccf69e",
+      "parties": "Krishna Power Systems v. Surya Roshni Ltd",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-19",
+      "reported_on": null,
+      "case_no": "CM(M)-IPD 57/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010514272026_1_2026-11-19.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "a88927e18a1d366e",
+      "parties": "Bristol Myers Squibb Company v. Assistant Controller of Patents Designs",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-19",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-PAT) 64/2024",
+      "bench": "",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010547622024_1_2026-11-19.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "54caf001c716c8a6",
+      "parties": "Esme Consumers Pvt Ltd v. Karanjeet Singh Sachdeva & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-18",
+      "reported_on": null,
+      "case_no": "C.O. (COMM.IPD-TM) 52/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010062922026_1_2026-11-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "ad2a401e8470d48c",
+      "parties": "DWD Pharmaceuticals Pvt Ltd v. The Registrar of Trademarks & Ors.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-18",
+      "reported_on": null,
+      "case_no": "W.P.(C)-IPD 54/2026",
+      "bench": "Justice Tejas Karia",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010546932026_1_2026-11-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "e0b823b88784cc15",
+      "parties": "Magnet Labs Private Limited v. Molnlycke Health Care AB & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-18",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-TM) 5/2023",
+      "bench": "Justice Tejas Karia",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010670962023_1_2026-11-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "77708325b82d01b1",
+      "parties": "Qualcomm Incorporated v. Assistant Controller of Patents and Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-18",
+      "reported_on": null,
+      "case_no": "CMA(PT) 7/2025",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA010726582025_1_2026-11-18.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "cfb699451bd7b287",
+      "parties": "Ishar Dass Amir Chand v. Amir Henna Products P. Ltd.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-17",
+      "reported_on": null,
+      "case_no": "C.O. (COMM.IPD-TM) 457/2022",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010135252022_1_2026-11-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "fb331977a3726fca",
+      "parties": "M/s K.C.J and Company v. M/s Sweta Mehandi Products and Ors",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-11-17",
+      "reported_on": null,
+      "case_no": "C.O.(COMM.IPD-CR) 824/2022",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "copyright"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010302852022_1_2026-11-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:36.050Z"
+    },
+    {
+      "id": "08b2c0d8c0fcaa90",
+      "parties": "Uyir Agriculture Private Limited v. The Registrar of Trade Marks",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-17",
+      "reported_on": null,
+      "case_no": "WP(IPD) 39/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA012285662026_1_2026-11-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "303bef812d7a48fe",
+      "parties": "Uyir Agriculture Private Limited v. The Registrar of Trade Marks",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-17",
+      "reported_on": null,
+      "case_no": "WP(IPD) 38/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA012285652026_1_2026-11-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "5e64a64283035140",
+      "parties": "Shalimar Chemical Works Limited v. Shalimar Agarbatti Company",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-17",
+      "reported_on": null,
+      "case_no": "(T)CMA(TM) 34/2023",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA010875782023_1_2026-11-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "66278be139097c9f",
+      "parties": "M/s Izuk Chemical Works (Ora/103/2006/Tm/Kol) v. Shri Usman Gani Ansari and Sukurulla Ansari trading as MD Sakurulla and Sons",
+      "court": "Calcutta High Court",
+      "forum": "hc-calcutta",
+      "decided_on": "2026-11-17",
+      "reported_on": null,
+      "case_no": "IPDATM 46/2023",
+      "bench": "Justice Arindam Mukherjee",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=19_16/bench=calcutta_original_side/WBCHCO0013442023_1_2026-11-17.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:29.359Z"
+    },
+    {
+      "id": "732484f65985bae1",
+      "parties": "Malhotra International Private Limited v. Rohan Malhotra and Ors.",
+      "court": "Calcutta High Court",
+      "forum": "hc-calcutta",
+      "decided_on": "2026-11-13",
+      "reported_on": null,
+      "case_no": "TEMPAPO-IPD 7/2026",
+      "bench": "Justice Debangsu Basak, Justice Ajay Kumar Gupta",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=19_16/bench=calcutta_original_side/WBCHCO0034772026_1_2026-11-13.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:29.359Z"
+    },
+    {
+      "id": "eb1083795002b674",
+      "parties": "Atrimed Pharmaceuticals private Limited v. The Registrar of Trademark",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-12",
+      "reported_on": null,
+      "case_no": "WP(IPD) 34/2026",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011050292026_1_2026-11-12.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "1c9d4b5df350b68e",
+      "parties": "Skillz Platform Inc v. Assistant Controller of Patents and Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-11",
+      "reported_on": null,
+      "case_no": "CMA(PT) 57/2024",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011032762024_1_2026-11-11.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
+    },
+    {
+      "id": "c1a24f7108535ca1",
+      "parties": "Jacoti BV v. Assistant Controller of Patents and Designs",
+      "court": "Madras High Court",
+      "forum": "hc-madras",
+      "decided_on": "2026-11-11",
+      "reported_on": null,
+      "case_no": "CMA(PT) 32/2024",
+      "bench": "Justice P.B. Balaji",
+      "rights": [
+        "patent"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011309432023_1_2026-11-11.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T08:05:30.178Z"
     }
   ],
   "state": {
@@ -953,6 +2194,17 @@
     },
     "spicyip": {},
     "bar-bulletin": {},
-    "indiankanoon": {}
+    "indiankanoon": {},
+    "hc-dataset": {
+      "listed": "2026-12-25",
+      "waiting": [],
+      "read": {
+        "year=2026/court=19_16/bench=calcutta_original_side": "metadata/tar/year=2026/court=19_16/bench=calcutta_original_side/part-20261225T091052Z.tar.gz",
+        "year=2026/court=27_1/bench=newos": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261225T084951Z.tar.gz",
+        "year=2026/court=33_10/bench=hc_cis_mas": "metadata/tar/year=2026/court=33_10/bench=hc_cis_mas/part-20261225T104942Z.tar.gz",
+        "year=2026/court=7_26/bench=dhcdb": "metadata/tar/year=2026/court=7_26/bench=dhcdb/part-20261225T092905Z.tar.gz"
+      },
+      "count": 44857
+    }
   }
 }

@@ -7,7 +7,7 @@ import { dayKeyDate, formatIST } from '../lib/time';
 
 interface Props { judgment: RecentJudgment; compact?: boolean }
 const { judgment: j, compact = false } = Astro.props;
-const LABEL = { official: 'Official copy', indiankanoon: 'Indian Kanoon copy', report: 'Report' } as const;
+const LABEL = { official: 'Official copy', dataset: 'Court order (open dataset copy)', indiankanoon: 'Indian Kanoon copy', report: 'Report' } as const;
 const rights = j.rights.filter((r) => r !== 'other');
 const main = j.summary?.href ?? j.links[0].url;
 const day = j.decidedOn ?? j.reportedOn!;
