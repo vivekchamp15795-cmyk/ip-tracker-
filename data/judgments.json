@@ -1839,18 +1839,14 @@
     "indiankanoon": {},
     "hc-dataset": {
       "listed": "2026-12-26",
-      "waiting": [
-        {
-          "key": "metadata/tar/year=2026/court=7_26/bench=dhcdb/part-20261226T082438Z.tar.gz"
-        }
-      ],
+      "waiting": [],
       "read": {
         "year=2026/court=19_16/bench=calcutta_original_side": "metadata/tar/year=2026/court=19_16/bench=calcutta_original_side/part-20261225T091052Z.tar.gz",
         "year=2026/court=27_1/bench=newos": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261226T080544Z.tar.gz",
         "year=2026/court=33_10/bench=hc_cis_mas": "metadata/tar/year=2026/court=33_10/bench=hc_cis_mas/part-20261226T085753Z.tar.gz",
-        "year=2026/court=7_26/bench=dhcdb": "metadata/tar/year=2026/court=7_26/bench=dhcdb/part-20261225T092905Z.tar.gz"
+        "year=2026/court=7_26/bench=dhcdb": "metadata/tar/year=2026/court=7_26/bench=dhcdb/part-20261226T082438Z.tar.gz"
       },
-      "count": 116500,
+      "count": 45144,
       "skip": [
         "DLHC010246282026_1_2026-12-17.pdf",
         "DLHC010793542025_1_2026-12-11.pdf",
@@ -1869,7 +1865,36 @@
         "DLHC010302852022_1_2026-11-17.pdf",
         "WBCHCO0013442023_1_2026-11-17.pdf"
       ],
-      "check": []
+      "check": [
+        {
+          "parties": "Future Foods India v. The Registrar of Trade Marks & Anr.",
+          "forum": "hc-delhi",
+          "court": "Delhi High Court",
+          "decided_on": "2026-12-21",
+          "case_no": "C.A.(COMM.IPD-TM) 49/2026",
+          "bench": "Justice Purushaindra Kumar Kaurav",
+          "rights": [
+            "trademark"
+          ],
+          "link": {
+            "kind": "dataset",
+            "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010320362026_1_2026-12-21.pdf"
+          }
+        },
+        {
+          "parties": "Kiran Shoes Manufacturers Pvt. Ltd. v. Fogglite Industries",
+          "forum": "hc-delhi",
+          "court": "Delhi High Court",
+          "decided_on": "2026-12-21",
+          "case_no": "CM(M)-IPD 70/2026",
+          "bench": "Justice Vikas Mahajan",
+          "rights": [],
+          "link": {
+            "kind": "dataset",
+            "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010615072026_1_2026-12-21.pdf"
+          }
+        }
+      ]
     }
   }
 }
