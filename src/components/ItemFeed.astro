@@ -1,12 +1,12 @@
 ---
 // A full feed page body: heading, intro, item count, filters (optional) and the items grouped by day.
-// Used by Live wire, Notices, Law changes and Global, which differ only in which items they show.
+// Used by Live wire, Notices, Law changes, AI & IP and Global, which differ only in which items they show.
 // - With JavaScript: filters work instantly and are kept in the page address (see src/scripts/live-filters.ts).
 // - Without JavaScript: every item is listed and the filter panel is hidden.
 import WireItem from './WireItem.astro';
 import FilterBar from './FilterBar.astro';
 import EmptyState from './EmptyState.astro';
-import { groupByDay, sourceName } from '../lib/items';
+import { groupByDay, isIndia, sourceName } from '../lib/items';
 import { dayHeading, dayKeyDate } from '../lib/time';
 import type { Item } from '../lib/types';
 
@@ -20,10 +20,18 @@ interface Props {
   filters?: Group[];        // which filter groups to offer; [] for none
   emptyTitle: string;       // shown when there are no items at all
   emptyMessage: string;
+  indiaFirst?: boolean;     // true: Indian items under their own heading, then everywhere else
   indexForSearch?: boolean; // true on the Live wire only, so search doesn't list the same headline three times
 }
-const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage, indexForSearch = false } = Astro.props;
-const groups = groupByDay(items);
+const { heading, lead, items, windowText, filters = ['right', 'forum', 'jurisdiction', 'type'], emptyTitle, emptyMessage, indiaFirst = false, indexForSearch = false } = Astro.props;
+const regions = (indiaFirst
+  ? [
+      { id: 'in-', heading: 'India', days: groupByDay(items.filter(isIndia)) },
+      { id: 'world-', heading: 'Rest of the world', days: groupByDay(items.filter((i) => !isIndia(i))) },
+    ]
+  : [{ id: '', heading: '', days: groupByDay(items) }]
+).filter((r) => r.days.length > 0);
+const Day = indiaFirst ? 'h3' : 'h2'; // day headings sit one level below the region heading
 const showFilters = filters.length > 0 && items.length > 1;
 const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${windowText}`;
 ---
@@ -47,26 +55,31 @@ const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${wi
       )}
 
       <div class="feed">
-        {groups.map((g) => (
-          <section class="day" data-day-group aria-labelledby={`day-${g.day}`}>
-            <h2 class="day-heading" id={`day-${g.day}`}>
-              <span data-day-label={g.day}>{dayHeading(g.day)}</span>
-              <span class="day-date" data-day-date={g.day} hidden={!['Today', 'Yesterday'].includes(dayHeading(g.day))}>{dayKeyDate(g.day)}</span>
-            </h2>
-            <ul class="rows" role="list">
-              {g.items.map((item) => (
-                <li
-                  data-live-row
-                  data-right={item.right.join(' ')}
-                  data-forum={item.forum}
-                  data-jurisdiction={item.jurisdiction}
-                  data-type={item.type}
-                >
-                  <WireItem item={item} sourceName={sourceName(item.source_id)} />
-                </li>
-              ))}
-            </ul>
-          </section>
+        {regions.map((r) => (
+          <div class="region">
+            {r.heading && <h2 class="region-heading">{r.heading}</h2>}
+            {r.days.map((g) => (
+              <section class="day" data-day-group aria-labelledby={`${r.id}day-${g.day}`}>
+                <Day class="day-heading" id={`${r.id}day-${g.day}`}>
+                  <span data-day-label={g.day}>{dayHeading(g.day)}</span>
+                  <span class="day-date" data-day-date={g.day} hidden={!['Today', 'Yesterday'].includes(dayHeading(g.day))}>{dayKeyDate(g.day)}</span>
+                </Day>
+                <ul class="rows" role="list">
+                  {g.items.map((item) => (
+                    <li
+                      data-live-row
+                      data-right={item.right.join(' ')}
+                      data-forum={item.forum}
+                      data-jurisdiction={item.jurisdiction}
+                      data-type={item.type}
+                    >
+                      <WireItem item={item} sourceName={sourceName(item.source_id)} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         ))}
 
         <div data-filter-empty hidden data-pagefind-ignore>
@@ -103,6 +116,10 @@ const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${wi
     }
   }
 
+  .region + .region { margin-top: var(--space-7); }
+  /* When filters hide every day in a region, hide its heading too. */
+  .region:not(:has(.day:not([hidden]))) { display: none; }
+  .region-heading { margin-bottom: var(--space-4); font-size: var(--text-h2); line-height: var(--leading-h2); }
   .day + .day { margin-top: var(--space-6); }
   .day[hidden] { display: none; }
   .day-heading {

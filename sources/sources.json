@@ -1,5 +1,5 @@
 {
-  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline. 'require_date': true leaves out entries with no readable date instead of dating them today. 'exclude': a pattern for headlines to skip (e.g. festive greetings). 'lang': language of the headlines if not English. 'feed_day_offset': for feeds that give only a day, their hours ahead of UTC. 'include': a pattern (headline or link) that an only_ip source keeps as well. 'first_seen': for lists without dates; new links are dated by when we first saw them, and labelled so.",
+  "_help": "Source registry. One entry per source. 'url' is what the collector fetches (the feed); 'homepage' is for readers. 'right', 'forum', 'jurisdiction' and 'type' are the tags every item from this source gets by default. 'detect_right': true means the collector also looks for words like 'patent' or 'trade mark' in each headline to pick the right(s), falling back to the default. 'verify': true means a person still has to check this feed by hand; set it to false once you have. Codes are listed in src/lib/taxonomy.ts. 'enabled': false turns a source off without deleting it (it shows as 'skipped'). For 'method': 'page' sources, 'page' holds CSS selectors: 'row' (one entry), and inside it 'title', 'link' (defaults to title) and 'date', plus 'date_format' ('DD-MM-YYYY'). 'only_ip': true keeps only headlines about IP (they name a right, or IP in general), for sources that publish on every subject. 'page.strip_leading_date': true removes a date written in front of a headline. 'require_date': true leaves out entries with no readable date instead of dating them today. 'exclude': a pattern for headlines to skip (e.g. festive greetings). 'lang': language of the headlines if not English. 'feed_day_offset': for feeds that give only a day, their hours ahead of UTC. 'include': a pattern (headline or link) that an only_ip source keeps as well. 'first_seen': for lists without dates; new links are dated by when we first saw them, and labelled so. 'only_ai_ip': true keeps only headlines about AI and IP together (scripts/lib/ai-ip.mjs); add 'ai_ip_site': true if the whole website is about that.",
   "sources": [
     {
       "id": "ipindia-news",
@@ -1208,6 +1208,182 @@
       "jurisdiction": "in",
       "verify": true,
       "note": "Checked 26 Dec 2026: open data under CC BY 4.0, refreshed daily; it has no robots.txt. Used with the owner's approval, 26 Dec 2026."
+    },
+    {
+      "id": "livelaw-ai",
+      "name": "LiveLaw: artificial intelligence (IP-related)",
+      "homepage": "https://www.livelaw.in/tags/artificial-intelligence",
+      "url": "https://www.livelaw.in/tags/artificial-intelligence",
+      "method": "page",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public AI tag page, no login used. Headline and link only. robots.txt allows it.",
+      "page": {
+        "row": "article.author_article_content",
+        "title": "h4",
+        "link": "a:has(h4)",
+        "date": "p.date",
+        "date_format": "words"
+      }
+    },
+    {
+      "id": "bar-and-bench-ai",
+      "name": "Bar and Bench: artificial intelligence (IP-related)",
+      "homepage": "https://www.barandbench.com/topic/artificial-intelligence",
+      "url": "https://www.barandbench.com/topic/artificial-intelligence",
+      "method": "page",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public AI topic page. Headline and link only. robots.txt allows it.",
+      "page": {
+        "row": ".arr--default-story-content",
+        "title": ".arr--headline a",
+        "date": "time",
+        "date_attr": "datetime"
+      }
+    },
+    {
+      "id": "bar-bulletin-ai",
+      "name": "The Bar Bulletin: artificial intelligence (IP-related)",
+      "homepage": "https://thebarbulletin.com/tag/artificial-intelligence/",
+      "url": "https://thebarbulletin.com/tag/artificial-intelligence/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public AI tag feed. Headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "scc-ai",
+      "name": "SCC Times: artificial intelligence (IP-related)",
+      "homepage": "https://www.scconline.com/blog/post/tag/artificial-intelligence/",
+      "url": "https://www.scconline.com/blog/post/tag/artificial-intelligence/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "in",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public AI tag feed. Headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "ipwatchdog-ai",
+      "name": "IPWatchdog (AI headlines only)",
+      "homepage": "https://ipwatchdog.com/",
+      "url": "https://ipwatchdog.com/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "us",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public feed. Headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "chatgpt-eating",
+      "name": "ChatGPT Is Eating the World (US AI copyright cases)",
+      "homepage": "https://chatgptiseatingtheworld.com/",
+      "url": "https://chatgptiseatingtheworld.com/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "copyright"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "us",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public feed; the whole site is about AI copyright cases. Headline and link only. robots.txt allows it.",
+      "ai_ip_site": true
+    },
+    {
+      "id": "technollama-ai",
+      "name": "TechnoLlama (AI and IP headlines only)",
+      "homepage": "https://www.technollama.co.uk/",
+      "url": "https://www.technollama.co.uk/feed",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "other"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "uk",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public feed. Headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "communia-ai",
+      "name": "Communia (AI and copyright headlines only)",
+      "homepage": "https://communia-association.org/",
+      "url": "https://communia-association.org/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "copyright"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "eu",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public feed. Headline and link only. robots.txt allows it."
+    },
+    {
+      "id": "authors-alliance-ai",
+      "name": "Authors Alliance (AI and copyright headlines only)",
+      "homepage": "https://www.authorsalliance.org/",
+      "url": "https://authorsalliance.org/feed/",
+      "method": "rss",
+      "type": "commentary",
+      "right": [
+        "copyright"
+      ],
+      "detect_right": true,
+      "only_ai_ip": true,
+      "require_date": true,
+      "forum": "media",
+      "jurisdiction": "us",
+      "verify": true,
+      "note": "Checked 26 Dec 2026: its public feed. Headline and link only. robots.txt allows it."
     }
   ]
 }

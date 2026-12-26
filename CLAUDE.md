@@ -20,7 +20,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 ## Folder structure
 /sources/sources.json        source registry (id, name, url, type, method, right, forum, jurisdiction)
 /scripts/collect.mjs         entry point for collection
-/scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs, law-type.mjs, federal-register.mjs; judgment finder: finder.mjs,
+/scripts/lib/                rss.mjs, page.mjs, normalise.mjs, dedupe.mjs, law-type.mjs, ai-ip.mjs, federal-register.mjs; judgment finder: finder.mjs,
                              judgment-parse.mjs, judgment-store.mjs, court-dataset.mjs, pdf.mjs
 /data/                       items.json, status.json, seen.json, judgments.json (written by scripts only)
 /src/styles/tokens.css       design tokens (below); global.css imports it
@@ -68,6 +68,8 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
   every other page shows 30 days (owner's decision, 26 Dec 2026).
 - Key law changes (src/content/key-law-changes.json): permanent list; every entry is read from its source, approved by the owner
   before publishing, and labelled AI-assisted.
+- AI & IP page (src/pages/ai-ip.astro): a headline must involve both AI and IP (scripts/lib/ai-ip.mjs); India first.
+  Ideas may come from pry.bebhuvan.com, never its text, code or look (owner's request, 26 Dec 2026).
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.
 - Collector must never crash the whole run because one source fails: log it in status.json.

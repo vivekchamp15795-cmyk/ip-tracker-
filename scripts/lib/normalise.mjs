@@ -3,6 +3,7 @@
 // No summary: feeds' own text is never stored. Summaries are written by us, later.
 import { createHash } from 'node:crypto';
 import { isDraft, typeFor } from './law-type.mjs';
+import { isAiIp } from './ai-ip.mjs';
 
 /** Query parameters that only track clicks; removing them makes the same page compare equal. */
 const TRACKING_PARAM = /^(utm_[a-z]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|_ga|igshid)$/i;
@@ -86,6 +87,9 @@ export function normaliseEntry(entry, source, fetchedAt) {
   // "include" is a pattern for others worth keeping, checked against the headline and the link.
   const included = Boolean(source.include) && new RegExp(source.include, 'iu').test(`${title} ${entry.link}`);
   if (source.only_ip && !included && !isAboutIP(title)) return null;
+
+  // "only_ai_ip": sources read for the AI & IP page keep only headlines about both.
+  if (source.only_ai_ip && !isAiIp(title, source)) return null;
 
   // "only_links": keep only entries whose web address matches (e.g. GOV.UK consultations, not reports).
   if (source.only_links && !new RegExp(source.only_links, 'u').test(entry.link)) return null;

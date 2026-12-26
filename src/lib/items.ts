@@ -3,6 +3,8 @@ import raw from '../../data/items.json';
 import type { Item } from './types';
 import { getStatus } from './status';
 import { istDayKey } from './time';
+import registry from '../../sources/sources.json';
+import { isAiIp } from '../../scripts/lib/ai-ip.mjs';
 
 interface ItemsFile {
   generated_at?: string;
@@ -62,6 +64,14 @@ export function getNoticeItems(): Item[] {
 /** Acts, rules, amendments and consultations, anywhere, from the last 12 months. */
 export function getLawItems(): Item[] {
   return getAllKept().filter((i) => i.type === 'law' || i.type === 'consultation');
+}
+
+/** AI and intellectual property together, anywhere: 30 days, plus 12 months of law changes. */
+export function getAiIpItems(): Item[] {
+  const sources = new Map(registry.sources.map((s) => [s.id, s as { ai_ip_site?: boolean }]));
+  return [...new Set([...getItems(), ...getLawItems()])]
+    .filter((i) => isAiIp(i.title, sources.get(i.source_id)))
+    .sort((a, b) => b.published_at.localeCompare(a.published_at));
 }
 
 /** Everything outside India. */

@@ -27,6 +27,7 @@ export const mainNav: NavLink[] = [
   { label: 'Judgments', path: 'judgments/' },
   { label: 'Notices', path: 'notices/' },
   { label: 'Law changes', path: 'legislation/' },
+  { label: 'AI & IP', path: 'ai-ip/' },
   { label: 'Global', path: 'global/' },
   { label: 'Tracking', path: 'tracking/' },
 ];

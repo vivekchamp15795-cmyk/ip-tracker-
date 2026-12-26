@@ -1,0 +1,23 @@
+---
+// AI & IP: headlines that involve both artificial intelligence and intellectual property.
+// Which headlines qualify is decided by scripts/lib/ai-ip.mjs.
+import Base from '../layouts/Base.astro';
+import ItemFeed from '../components/ItemFeed.astro';
+import { getAiIpItems } from '../lib/items';
+
+const items = getAiIpItems();
+---
+<Base title="AI & IP" description="Artificial intelligence and intellectual property: AI training, authorship, inventorship, and voice and personality rights, in India and abroad.">
+  <ItemFeed
+    heading="AI & IP"
+    lead="Where artificial intelligence meets intellectual property: AI training, authorship, inventorship, and voice and personality rights. India first, then the rest of the world."
+    items={items}
+    windowText="from the last 30 days, and law changes from the last 12 months"
+    filters={['right', 'jurisdiction', 'type']}
+    indiaFirst
+    emptyTitle="Nothing on AI and IP in the last 30 days"
+    emptyMessage="None of the sources we check has reported anything on AI and intellectual property recently."
+  >
+    <p slot="head" class="meta">Picked automatically by the words in each headline, so a relevant story can be missed. Many are reports or commentary: check the court order or official document before relying on them.</p>
+  </ItemFeed>
+</Base>
