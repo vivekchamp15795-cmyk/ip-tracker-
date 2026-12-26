@@ -67,7 +67,7 @@ const tracking = defineCollection({
             date: z.coerce.date(),
             text: z.string().min(5),
             url: z.url({ message: 'Each entry needs a url: a full web address to its source' }),
-            deadline: z.coerce.date().optional(),       // a date readers must act by (shown in "Deadlines this week")
+            deadline: z.coerce.date().optional(),       // a date readers must act by (shown on the Deadlines page)
           }),
         )
         .min(1, 'Add at least one dated entry'),

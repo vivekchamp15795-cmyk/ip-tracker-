@@ -1,15 +1,14 @@
 ---
 // Home page: today at four speeds.
 // Main column: speed index, Live block, Judgments to read.
-// Sidebar: Deadlines this week, Tracking moved this week, Subscribe.
+// Sidebar: Tracking moved this week, Subscribe.
 // (The status strip with "Last checked" is part of every page, from Base.astro.)
 import Base from '../layouts/Base.astro';
 import SpeedIndex from '../components/SpeedIndex.astro';
 import LiveBlock from '../components/LiveBlock.astro';
 import JudgmentCard from '../components/JudgmentCard.astro';
-import DeadlineRow from '../components/DeadlineRow.astro';
 import { getItems, getRecentItems } from '../lib/items';
-import { getJudgmentsToRead, getAnalysis, getTrackingMoved, getDeadlinesThisWeek } from '../lib/editorial';
+import { getJudgmentsToRead, getAnalysis, getTrackingMoved } from '../lib/editorial';
 import { formatDateIST } from '../lib/time';
 import { SITE_TITLE, url } from '../lib/site';
 import { websiteLd } from '../lib/structured-data';
@@ -19,7 +18,6 @@ const live = getRecentItems(72);
 const judgments = await getJudgmentsToRead();
 const analysis = await getAnalysis();
 const tracking = await getTrackingMoved();
-const deadlines = await getDeadlinesThisWeek();
 
 const speedRows = [
   {
@@ -76,18 +74,6 @@ const speedRows = [
       </div>
 
       <aside class="side" aria-label="This week">
-        <section class="card side-block" aria-labelledby="deadlines-heading">
-          <h2 id="deadlines-heading" class="h3">Deadlines this week</h2>
-          {deadlines.length ? (
-            <ul class="plain" role="list">
-              {deadlines.map((d) => <li><DeadlineRow {...d} /></li>)}
-            </ul>
-          ) : (
-            <p class="quiet">No deadlines we follow fall in the next 7 days.</p>
-          )}
-          <p class="more-link"><a class="tap" href={url('calendar/')}>All deadlines<span aria-hidden="true"> →</span></a></p>
-        </section>
-
         <section class="card side-block" aria-labelledby="tracking-heading">
           <h2 id="tracking-heading" class="h3">Tracking: moved this week</h2>
           {tracking.length ? (
@@ -131,7 +117,6 @@ const speedRows = [
   .cards { display: grid; gap: var(--space-4); }
   .side-block > * + * { margin-top: var(--space-3); }
   .quiet { color: var(--muted); font-size: var(--text-meta); line-height: var(--leading-meta); }
-  .more-link { margin-top: var(--space-3); font-size: var(--text-meta); }
   .plain { padding: 0; list-style: none; }
   .links li + li { margin-top: var(--space-2); }
 </style>

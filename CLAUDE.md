@@ -53,7 +53,7 @@ Dark mode: follow prefers-color-scheme, with a toggle stored in localStorage (da
   fetched_at, right[], forum, jurisdiction, type, summary (our own words, <= 200 chars, optional).
 - Never store or display more than a headline and our own one-line summary from news sites or blogs.
 - Judgments: link to the official court or IP India copy. Never copy law-report headnotes.
-- Deadlines come from a `deadline` date on tracking entries (src/content/tracking); the home page shows the next 7 days.
+- Deadlines come from a `deadline` date on tracking entries (src/content/tracking); they show on the Deadlines page only, not the home page.
 - Dedupe by canonical URL, then by normalised title + date.
 - Collector must never crash the whole run because one source fails: log it in status.json.
 - Respect robots.txt; User-Agent "IPUnpackedBot/1.0 (+https://vivekchamp15795-cmyk.github.io/ip-tracker-/about/)"; timeout 20s; 1 request per source per run.

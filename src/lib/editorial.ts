@@ -1,5 +1,5 @@
 // Hand-written content for the home page, shaped for its blocks:
-// judgments to read, analysis, tracking issues that moved, and deadlines this week.
+// judgments to read, analysis, tracking issues that moved, and deadlines.
 // The content itself lives in src/content/ (see the README there).
 import { getJudgments, getNotes, getIssues, judgmentHref, noteHref, issueHref, lastMoved, iso } from './content';
 import { daysUntilIST } from './time';
@@ -34,19 +34,6 @@ export async function getTrackingMoved(now = Date.now()): Promise<NoteLink[]> {
   return (await getIssues())
     .filter((i) => now - +lastMoved(i) <= WEEK_MS)
     .map((i) => ({ title: i.data.question, href: issueHref(i.id), date: iso(lastMoved(i)) }));
-}
-
-/** Deadlines from tracking entries falling today or in the next 7 days, soonest first. */
-export async function getDeadlinesThisWeek(now = Date.now()): Promise<Deadline[]> {
-  const out: Deadline[] = [];
-  for (const issue of await getIssues()) {
-    for (const e of issue.data.entries) {
-      if (!e.deadline) continue;
-      const days = daysUntilIST(iso(e.deadline), now);
-      if (days >= 0 && days <= 7) out.push({ date: iso(e.deadline), label: e.text, href: issueHref(issue.id) });
-    }
-  }
-  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export interface DeadlineEntry extends Deadline { issue: string; source: string; days: number }

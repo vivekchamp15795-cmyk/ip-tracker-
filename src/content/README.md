@@ -54,8 +54,7 @@ issue it belongs to).
 **Tracking**: `question` (ends with `?`), `status` (`open`, `moving` or `settled`),
 `followed_since`, `settles_when` (the event that would close it), `rights` (optional), and
 `entries`. Each entry has a `date`, a `text` and a `url` to its source. It can also have a
-`deadline`: if that date falls in the next 7 days, it appears under "Deadlines this week" on the
-home page. Under the top block, write "the story so far" as a short paragraph. To update an issue,
+`deadline`, which appears on the Deadlines page. Under the top block, write "the story so far" as a short paragraph. To update an issue,
 add a new entry and change `status` if needed.
 
 **Analysis**: `title`, `date`, `rights`, `summary` (one line, 200 characters at most),
