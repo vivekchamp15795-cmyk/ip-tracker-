@@ -102,6 +102,29 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "23366699f35f7775",
+      "parties": "Kiran Shoes Manufacturers Pvt. Ltd. v. Fogglite Industries",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-21",
+      "reported_on": null,
+      "case_no": "CM(M)-IPD 70/2026",
+      "bench": "Justice Vikas Mahajan",
+      "rights": [
+        "other"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010615072026_1_2026-12-21.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T15:38:01.033Z"
+    },
+    {
       "id": "f67f65346023ca13",
       "parties": "Future Foods India v. The Registrar of Trade Marks & Anr.",
       "court": "Delhi High Court",
@@ -1888,21 +1911,7 @@
         "DLHC010302852022_1_2026-11-17.pdf",
         "WBCHCO0013442023_1_2026-11-17.pdf"
       ],
-      "check": [
-        {
-          "parties": "Kiran Shoes Manufacturers Pvt. Ltd. v. Fogglite Industries",
-          "forum": "hc-delhi",
-          "court": "Delhi High Court",
-          "decided_on": "2026-12-21",
-          "case_no": "CM(M)-IPD 70/2026",
-          "bench": "Justice Vikas Mahajan",
-          "rights": [],
-          "link": {
-            "kind": "dataset",
-            "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010615072026_1_2026-12-21.pdf"
-          }
-        }
-      ]
+      "check": []
     }
   }
 }
