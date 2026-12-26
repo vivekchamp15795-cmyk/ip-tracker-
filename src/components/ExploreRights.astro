@@ -1,0 +1,48 @@
+---
+// "Explore by right" on the home page: six picture tiles, each opening that right's own page.
+import { EXPLORE } from '../lib/explore';
+import { url } from '../lib/site';
+---
+<section class="explore" aria-labelledby="explore-heading">
+  <div class="head">
+    <h2 id="explore-heading">Explore by right</h2>
+    <p class="meta">AI-generated images</p>
+  </div>
+  <ul role="list">
+    {EXPLORE.map((e) => (
+      <li>
+        <a href={url(`rights/${e.right}/`)}>
+          <img
+            src={url(`photos/right-${e.right}-small.webp`)}
+            srcset={`${url(`photos/right-${e.right}-small.webp`)} 440w, ${url(`photos/right-${e.right}-large.webp`)} 889w`}
+            sizes="(min-width: 1024px) 190px, (min-width: 640px) 33vw, 50vw"
+            width="440" height="240" alt="" loading="lazy" decoding="async"
+          />
+          <span>{e.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .explore { margin-top: var(--space-7); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-4); margin-bottom: var(--space-3); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
+  @media (min-width: 640px) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); } }
+  @media (min-width: 1024px) { ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  a {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  a:hover { border-color: var(--accent); color: var(--accent); }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  span { display: block; padding: var(--space-3); line-height: var(--leading-meta); }
+</style>

@@ -6,6 +6,7 @@
 import Base from '../layouts/Base.astro';
 import SpeedIndex from '../components/SpeedIndex.astro';
 import LeadStory from '../components/LeadStory.astro';
+import ExploreRights from '../components/ExploreRights.astro';
 import LiveBlock from '../components/LiveBlock.astro';
 import RecentJudgment from '../components/RecentJudgment.astro';
 import { getItems, getRecentItems, isIndia } from '../lib/items';
@@ -50,6 +51,8 @@ const speedRows = [
       <p class="meta">New intellectual property law developments, India first, checked about once an hour.</p>
     </LeadStory>
 
+    <ExploreRights />
+
     <div class="layout">
       <div class="main">
         <LiveBlock items={rest} />
@@ -73,6 +76,7 @@ const speedRows = [
         <section aria-labelledby="speeds-heading">
           <h2 id="speeds-heading" class="side-heading">Read at your speed</h2>
           <SpeedIndex rows={speedRows} />
+          <p class="meta image-note">The Live and Tracking images are AI-generated.</p>
         </section>
 
         <section class="card side-block" aria-labelledby="tracking-heading">
@@ -108,6 +112,7 @@ const speedRows = [
   .layout { display: grid; gap: var(--space-7); margin-top: var(--space-7); }
   /* :global because the Live block is its own component, which scoped styles would not reach */
   .main > :global(* + *) { margin-top: var(--space-7); }
+  .image-note { margin-top: var(--space-2); }
   .side > * + * { margin-top: var(--space-4); }
   @media (min-width: 1024px) {
     .layout { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }

@@ -11,6 +11,7 @@ import Provenance from '../../components/Provenance.astro';
 import { render } from 'astro:content';
 import { getIssues, relatedToIssue, lastMoved, dateText, iso, type Issue } from '../../lib/content';
 import { url } from '../../lib/site';
+import { issueImage, AI_LABEL } from '../../lib/photos';
 import type { Right } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
@@ -19,6 +20,7 @@ export async function getStaticPaths() {
 const { issue } = Astro.props as { issue: Issue };
 const d = issue.data;
 const { Content } = await render(issue);
+const image = issueImage(issue.id);
 const related = await relatedToIssue(issue);
 ---
 <Base title={d.question} description={`Followed since ${dateText(d.followed_since)}. ${d.settles_when}`}>
@@ -37,6 +39,18 @@ const related = await relatedToIssue(issue);
             {' '}· last moved <time datetime={iso(lastMoved(issue))}>{dateText(lastMoved(issue))}</time>
           </p>
         </header>
+
+        {image && (
+          <figure data-pagefind-ignore="all">
+            <img
+              src={url(`photos/${image.id}-large.webp`)}
+              srcset={`${url(`photos/${image.id}-small.webp`)} 440w, ${url(`photos/${image.id}-large.webp`)} 889w`}
+              sizes="(min-width: 800px) 736px, 100vw"
+              width="889" height="484" alt={image.alt} decoding="async"
+            />
+            <figcaption class="meta">{AI_LABEL}, for illustration only</figcaption>
+          </figure>
+        )}
 
         <section aria-labelledby="story">
           <h2 id="story">The story so far</h2>
@@ -75,6 +89,8 @@ const related = await relatedToIssue(issue);
   .main > :global(* + *) { margin-top: var(--space-6); }
   .head > * + * { margin-top: var(--space-3); }
   .head .meta { color: var(--muted); }
+  figure img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius-card); }
+  figcaption { margin-top: var(--space-2); }
   .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   section > h2 + * { margin-top: var(--space-3); }
 </style>

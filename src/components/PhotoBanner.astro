@@ -1,9 +1,9 @@
 ---
-// The photograph behind a page's title, with its caption and credit.
+// The picture behind a page's title, with its caption: a photographer's credit, or the words "AI-generated image".
 // - Always navy, in both themes (like the header), so the text stays readable.
 // - Phones: a strip of photo above the text. Wider screens: the photo fills the right side and fades into navy.
 // - The text sits in the page's normal column; only the backdrop runs edge to edge.
-import { photos, commonsUrl, type Photo, type PhotoId } from '../lib/photos';
+import { photos, commonsUrl, AI_LABEL, type Photo, type PhotoId } from '../lib/photos';
 import { url } from '../lib/site';
 
 interface Props {
@@ -30,7 +30,9 @@ const p: Photo = photos[photo];
   </div>
   <div class="text"><slot /></div>
   <p class="credit" data-pagefind-ignore="all">
-    {p.shows}. Photo: <a href={commonsUrl(p)}>{p.by}</a>, <a href={p.licence.url}>{p.licence.name}</a>.{note && ` ${note}`}
+    {p.ai
+      ? AI_LABEL
+      : <>{p.shows}. Photo: <a href={commonsUrl(p)}>{p.by}</a>, <a href={p.licence.url}>{p.licence.name}</a>.</>}{note && ` ${note}`}
   </p>
 </div>
 

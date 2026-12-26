@@ -38,10 +38,11 @@ const mail = `mailto:${CORRECTIONS_EMAIL}`;
     <h2 id="contact">Corrections, suggestions and tips</h2>
     <p>Write to <a href={mail}>{CORRECTIONS_EMAIL}</a>.</p>
 
-    <h2 id="photos">Photo credits</h2>
-    <p>The section photographs come from Wikimedia Commons. They set the scene only and are not linked to any case or headline. We resized and cropped each one and fade it into the page background; our copies of the CC BY-SA photographs are available under the same licences.</p>
+    <h2 id="photos">Images</h2>
+    <p>Most of the pictures on this site are <strong>AI-generated</strong> and labelled that way. They are there for illustration only: they show general scenes, not a real court, person, product or case. Individual judgments and headlines never carry a picture.</p>
+    <p>Two are real photographs from Wikimedia Commons, not linked to any case or headline. We resized and cropped them and fade them into the page background; our copies are available under the same licences.</p>
     <ul>
-      {Object.values(photos).map((p) => (
+      {Object.values(photos).filter((p) => !p.ai).map((p) => (
         <li>{p.section}: {p.shows}. <a href={commonsUrl(p)}>{p.by}, via Wikimedia Commons</a>, <a href={p.licence.url}>{p.licence.name}</a>.</li>
       ))}
     </ul>

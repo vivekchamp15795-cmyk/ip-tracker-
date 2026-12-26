@@ -1,0 +1,67 @@
+---
+// One page per IP right (Patents, Trade marks…), opened from "Explore by right" on the home page:
+// approved key law changes and tracked issues on that right, then its headlines, newest first.
+// (Not split into India and abroad: that split goes by the source, and foreign sites also report on India.)
+import Base from '../../layouts/Base.astro';
+import ItemFeed from '../../components/ItemFeed.astro';
+import { EXPLORE, getRightItems } from '../../lib/explore';
+import { getRecentJudgments } from '../../lib/found';
+import { getIssues, issueHref } from '../../lib/content';
+import { url } from '../../lib/site';
+import lawChanges from '../../content/key-law-changes.json';
+
+export function getStaticPaths() {
+  return EXPLORE.map((e) => ({ params: { right: e.right }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const onRight = (rights: readonly string[]) => rights.includes(entry.right);
+const items = getRightItems(entry.right);
+const judgments = (await getRecentJudgments()).filter((j) => onRight(j.rights)).length;
+const subject = entry.name.toLowerCase();
+const lists = [
+  {
+    heading: 'Key law changes',
+    links: lawChanges.changes.filter((c) => onRight(c.rights)).map((c) => ({ text: c.title, note: c.status, href: url(`legislation/#${c.id}`) })),
+  },
+  {
+    heading: 'Issues we are tracking',
+    links: (await getIssues()).filter((i) => onRight(i.data.rights)).map((i) => ({ text: i.data.question, note: '', href: issueHref(i.id) })),
+  },
+].filter((l) => l.links.length > 0);
+---
+<Base title={entry.name} description={`New headlines, notices and law changes on ${subject}, in India and abroad, with a link to recent Indian judgments.`}>
+  <ItemFeed
+    photo={`right-${entry.right}`}
+    heading={entry.name}
+    lead={`New headlines, notices and law changes on ${subject}, in India and abroad.`}
+    items={items}
+    windowText="in the latest headlines, from the last 30 days, and law changes from the last 12 months"
+    filters={['forum', 'jurisdiction', 'type']}
+    emptyTitle="No new headlines in the last 30 days"
+    emptyMessage={`The sources we check have had no headlines on ${subject} in that time.`}
+  >
+    {judgments > 0 && (
+      <p slot="head"><a class="tap" href={url(`judgments/?right=${entry.right}`)}>{judgments} recent {judgments === 1 ? 'judgment' : 'judgments'}<span aria-hidden="true"> →</span></a></p>
+    )}
+    <div slot="before" class="lists">
+      {lists.map((l) => (
+        <section class="card">
+          <h2>{l.heading}</h2>
+          <ul role="list">
+            {l.links.map((k) => <li><a class="tap" href={k.href}>{k.text}</a>{k.note && <span class="meta">{k.note}</span>}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </ItemFeed>
+</Base>
+
+<style>
+  .lists { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .lists:empty { display: none; }
+  @media (min-width: 768px) { .lists { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); align-items: start; } }
+  h2 { font-size: var(--text-h3); line-height: var(--leading-h3); }
+  ul { padding: 0; list-style: none; }
+  li { margin-top: var(--space-3); }
+  .meta { display: block; margin-top: var(--space-1); }
+</style>

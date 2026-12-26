@@ -30,7 +30,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /src/pages/                  routes
 /src/content/                judgments/, tracking/ (Markdown + frontmatter); case-summaries.json (short approved summaries); key-law-changes.json (approved law changes); ai-ip.json (approved AI & IP entries and questions)
 /public/fonts/               self-hosted woff2 files and their licences
-/public/photos/              section photographs (large, small and thumbnail copies)
+/public/photos/              pictures (large, small and thumbnail copies)
 /.github/workflows/          collect-and-deploy.yml
 /tests/                      node:test unit tests for scripts
 
@@ -45,9 +45,10 @@ Colours (light / dark):
           --copyright #04694C/#62D4A4  --design #B01655/#F892C1
           --gi #8A3D0C/#F0AE82  --other #475569/#A9B3C4
   Rights are shown as coloured words, not pills. The header stays navy in both themes.
-Photos: one real photograph behind the title of Home and each section page (PhotoBanner.astro), always on navy;
-  details, credits and licences in src/lib/photos.ts, files in public/photos (webp). Only free licences, licence page read first,
-  caption and credit always shown. Never put a photo beside an individual case or headline (owner's approval, 26 Dec 2026).
+Images: a picture behind the title of Home, each section page and each /rights/ page (PhotoBanner.astro), always on navy; one per Tracking issue.
+  Home and Judgments use real court photographs (free licence, caption and credit always shown). The rest are AI-generated and always
+  labelled "AI-generated image": general scenes only, never a real court, person or brand, and no readable text. Details in src/lib/photos.ts,
+  files in public/photos (webp). Never put a picture beside an individual judgment or headline (owner's decision, 26 Dec 2026).
 Fonts: Libre Caslon Text 400 (headings), Figtree 400/500 (body/UI),
        IBM Plex Mono 400 (citations, case numbers). Self-hosted, font-display: swap.
 Type scale: H1 34/44, H2 24/34, H3 18/28, body 16/26, lead 18/28, meta 14/20, badge 13/20 (sentence case).
