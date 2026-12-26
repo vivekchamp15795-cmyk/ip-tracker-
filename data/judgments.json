@@ -102,6 +102,29 @@
       "found_at": "2026-12-26T07:48:46.753Z"
     },
     {
+      "id": "f67f65346023ca13",
+      "parties": "Future Foods India v. The Registrar of Trade Marks & Anr.",
+      "court": "Delhi High Court",
+      "forum": "hc-delhi",
+      "decided_on": "2026-12-21",
+      "reported_on": null,
+      "case_no": "C.A.(COMM.IPD-TM) 49/2026",
+      "bench": "Justice Purushaindra Kumar Kaurav",
+      "rights": [
+        "trademark"
+      ],
+      "links": [
+        {
+          "kind": "dataset",
+          "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010320362026_1_2026-12-21.pdf"
+        }
+      ],
+      "found_by": [
+        "hc-dataset"
+      ],
+      "found_at": "2026-12-26T14:38:29.834Z"
+    },
+    {
       "id": "0d2f33a3e0a926df",
       "parties": "Dr.P.K.Shibu v. The Registrar of Trade Marks",
       "court": "Madras High Court",
@@ -1866,21 +1889,6 @@
         "WBCHCO0013442023_1_2026-11-17.pdf"
       ],
       "check": [
-        {
-          "parties": "Future Foods India v. The Registrar of Trade Marks & Anr.",
-          "forum": "hc-delhi",
-          "court": "Delhi High Court",
-          "decided_on": "2026-12-21",
-          "case_no": "C.A.(COMM.IPD-TM) 49/2026",
-          "bench": "Justice Purushaindra Kumar Kaurav",
-          "rights": [
-            "trademark"
-          ],
-          "link": {
-            "kind": "dataset",
-            "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010320362026_1_2026-12-21.pdf"
-          }
-        },
         {
           "parties": "Kiran Shoes Manufacturers Pvt. Ltd. v. Fogglite Industries",
           "forum": "hc-delhi",
