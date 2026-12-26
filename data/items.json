@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T08:47:44.391Z",
+  "generated_at": "2026-12-26T08:59:25.391Z",
   "items": [
     {
       "id": "32f8b37689ad4dde",
@@ -128,7 +128,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "d91808a72a7cbfd6",
@@ -276,7 +277,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "06eb3199570a037f",
@@ -318,7 +320,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "45c5d7aee21c92d6",
@@ -465,7 +468,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "5ac1881ebc5cab5f",
@@ -538,7 +542,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "f78699e478f9f34c",
@@ -842,7 +847,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "28b229e6d8fc29ac",
@@ -1014,7 +1020,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "c4ee8b23ef1a6d17",
@@ -1028,7 +1035,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "39d39ac45003c553",
@@ -1042,7 +1050,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "8f000263efd1c7a9",
@@ -1071,7 +1080,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "2d9810decbab0e01",
@@ -1100,7 +1110,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "2cecf8d2f333d737",
@@ -1330,7 +1341,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "b35d2a9e0174b2d0",
@@ -1344,7 +1356,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "aded258cba927f6c",
@@ -1401,7 +1414,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "b2f774daa30aa523",
@@ -1592,7 +1606,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "fee174bbaff7565a",
@@ -1954,7 +1969,7 @@
       ],
       "forum": "foreign",
       "jurisdiction": "other",
-      "type": "notice",
+      "type": "consultation",
       "date_only": true
     },
     {
@@ -2315,7 +2330,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "ed5615dabde059bf",
@@ -2329,7 +2345,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "4d46f3c94aa031e4",
@@ -2855,7 +2872,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "5c6d50d159258196",
@@ -2869,7 +2887,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "a6f2af9fefbd2c5a",
@@ -2928,7 +2947,8 @@
       ],
       "forum": "foreign",
       "jurisdiction": "uk",
-      "type": "notice"
+      "type": "notice",
+      "updated": true
     },
     {
       "id": "bc25c93aed49cd23",
@@ -3305,6 +3325,230 @@
       "forum": "ip-office",
       "jurisdiction": "in",
       "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "81a4fa9571d0753e",
+      "title": "Consultation on changes to the UK designs framework",
+      "url": "https://www.gov.uk/government/consultations/consultation-on-changes-to-the-uk-designs-framework",
+      "source_id": "uk-ip-consultations",
+      "published_at": "2026-11-04T11:01:50.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "design"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "consultation",
+      "updated": true
+    },
+    {
+      "id": "f16286cb2ebd89b8",
+      "title": "Feasibility of an IPO-led FRAND Opinion Service",
+      "url": "https://www.gov.uk/government/calls-for-evidence/feasibility-of-an-ipo-led-frand-opinion-service",
+      "source_id": "uk-ip-consultations",
+      "published_at": "2026-10-20T11:00:04.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "consultation",
+      "updated": true
+    },
+    {
+      "id": "c23572a6592b9019",
+      "title": "Consultation on Standard Essential Patents (SEPs)",
+      "url": "https://www.gov.uk/government/consultations/consultation-on-standard-essential-patents-seps",
+      "source_id": "uk-ip-consultations",
+      "published_at": "2026-10-13T10:00:03.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "consultation",
+      "updated": true
+    },
+    {
+      "id": "d0aabf6dc376dd07",
+      "title": "Review of the IP enforcement framework: Call for Evidence",
+      "url": "https://www.gov.uk/government/calls-for-evidence/review-of-the-ip-enforcement-framework-call-for-evidence",
+      "source_id": "uk-ip-consultations",
+      "published_at": "2026-09-30T23:01:08.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "consultation",
+      "updated": true
+    },
+    {
+      "id": "1cb4917df426a563",
+      "title": "International Trademark Classification Changes",
+      "url": "https://www.federalregister.gov/documents/2026/08/26/2026-17437/international-trademark-classification-changes",
+      "source_id": "us-fr-rules",
+      "published_at": "2026-08-25T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "43b87c621fd4db43",
+      "title": "Serbia Joins the Geneva Act of the Lisbon Agreement",
+      "url": "https://www.wipo.int/en/web/lisbon-system/w/news/2026/serbia-joins-the-geneva-act-of-the-lisbon-agreement",
+      "source_id": "wipo-lisbon",
+      "published_at": "2026-08-02T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "gi"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "0a0ea314beea4760",
+      "title": "Requirement To Identify All Real Parties in Interest to a Third Party Request for an Ex Parte Reexamination",
+      "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14793/requirement-to-identify-all-real-parties-in-interest-to-a-third-party-request-for-an-ex-parte",
+      "source_id": "us-fr-rules",
+      "published_at": "2026-07-21T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "consultation",
+      "date_only": true
+    },
+    {
+      "id": "6747abb329bc43d4",
+      "title": "References to Electronic Filing Systems in Rules of Practice in Filings Pursuant to the Protocol Relating to the Madrid Agreement Concerning the International Registration of Marks",
+      "url": "https://www.federalregister.gov/documents/2026/07/15/2026-14240/references-to-electronic-filing-systems-in-rules-of-practice-in-filings-pursuant-to-the-protocol",
+      "source_id": "us-fr-rules",
+      "published_at": "2026-07-14T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "8bd2358cd180477c",
+      "title": "Italy Joins the Geneva Act of the Lisbon Agreement",
+      "url": "https://www.wipo.int/en/web/lisbon-system/w/news/2026/italy-joins-the-geneva-act-of-the-lisbon-agreement",
+      "source_id": "wipo-lisbon",
+      "published_at": "2026-07-13T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "gi"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "882aef1a02a100f6",
+      "title": "Conditions for Additional Information and Fee in Petitions Filed in Patent Applications and Patents Based on Unintentional Delay",
+      "url": "https://www.federalregister.gov/documents/2026/06/24/2026-12717/conditions-for-additional-information-and-fee-in-petitions-filed-in-patent-applications-and-patents",
+      "source_id": "us-fr-rules",
+      "published_at": "2026-06-23T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "7942cb323a08dcb0",
+      "title": "Parliament passes the Patents Amendment Bill",
+      "url": "https://www.iponz.govt.nz/news/parliament-passes-the-patents-amendment-bill",
+      "source_id": "iponz",
+      "published_at": "2026-06-02T02:00:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "law"
+    },
+    {
+      "id": "fecbde3706cff2aa",
+      "title": "Bulgaria Joins the Geneva Act of the Lisbon Agreement",
+      "url": "https://www.wipo.int/en/web/lisbon-system/w/news/2026/bulgaria-joins-the-geneva-act-of-the-lisbon-agreement",
+      "source_id": "wipo-lisbon",
+      "published_at": "2026-04-30T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "gi"
+      ],
+      "forum": "treaty",
+      "jurisdiction": "intl",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "1dbf366a04844c75",
+      "title": "Required Use by Foreign Applicants and Patent Owners of a Patent Practitioner",
+      "url": "https://www.federalregister.gov/documents/2026/03/20/2026-05564/required-use-by-foreign-applicants-and-patent-owners-of-a-patent-practitioner",
+      "source_id": "us-fr-rules",
+      "published_at": "2026-03-19T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "law",
+      "date_only": true
+    },
+    {
+      "id": "4c392ba65563539d",
+      "title": "Copyright and Artificial Intelligence",
+      "url": "https://www.gov.uk/government/consultations/copyright-and-artificial-intelligence",
+      "source_id": "uk-ip-consultations",
+      "published_at": "2026-03-19T12:51:12.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "consultation",
+      "updated": true
+    },
+    {
+      "id": "5f177d203188b471",
+      "title": "Required Use by Foreign Applicants and Patent Owners of a Patent Practitioner",
+      "url": "https://www.federalregister.gov/documents/2025/12/29/2025-23917/required-use-by-foreign-applicants-and-patent-owners-of-a-patent-practitioner",
+      "source_id": "us-fr-rules",
+      "published_at": "2025-12-28T18:30:00.000Z",
+      "fetched_at": "2026-12-26T08:59:25.391Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "consultation",
       "date_only": true
     }
   ]
