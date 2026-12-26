@@ -12,10 +12,10 @@ export interface NoteLink { title: string; href: string; date: string }
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-/** Judgment summaries added in the last 7 days, newest decision first (all of them if fewer). */
-export async function getJudgmentsToRead(now = Date.now()): Promise<JudgmentSummary[]> {
+/** All published judgment summaries, newest decision first. The home page shows the first five,
+ *  so its box never goes blank just because nothing was added this week. */
+export async function getJudgmentsToRead(): Promise<JudgmentSummary[]> {
   return (await getJudgments())
-    .filter((j) => now - +j.data.added_on <= WEEK_MS)
     .map((j) => ({
       title: j.data.parties, href: judgmentHref(j.id), forum: j.data.court, rights: j.data.rights as Right[],
       decided: iso(j.data.decided_on), holding: j.data.held, bench: j.data.bench, caseNumber: j.data.case_no, status: j.data.status,
