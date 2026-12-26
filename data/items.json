@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T19:23:51.437Z",
+  "generated_at": "2026-12-26T05:33:00.109Z",
   "items": [
     {
       "id": "32f8b37689ad4dde",
@@ -28,6 +28,21 @@
       "forum": "media",
       "jurisdiction": "us",
       "type": "commentary"
+    },
+    {
+      "id": "dafb4d2715fc68ba",
+      "title": "Loan Agreement Does Not Confer Copyright Ownership: Madras HC Rules in Favour of Zee Entertainment in ‘Simba’ Dispute",
+      "url": "https://thebarbulletin.com/madras-hc-loan-agreement-cannot-transfer-copyright-ownership",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-23T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
     },
     {
       "id": "e07c5eaaa980eff6",
@@ -59,6 +74,21 @@
       "type": "commentary"
     },
     {
+      "id": "7f0e57856fd7310c",
+      "title": "PUBLICATION N° 12NC / 2026 du 23 Decembre 2026",
+      "url": "https://oapi.int/2026/12/23/publication-n-12nc-2026-du-23-decembre-2026",
+      "source_id": "oapi",
+      "published_at": "2026-12-23T09:33:54.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
       "id": "64bfaad93ed5c8ce",
       "title": "Are you gearing up for Barcelona's Mobile World Congress 2027?",
       "url": "https://legalblogs.wolterskluwer.com/patent-blog/are-you-gearing-up-for-barcelonas-mobile-world-congress-2027",
@@ -73,6 +103,20 @@
       "type": "commentary"
     },
     {
+      "id": "6369a9da027d948f",
+      "title": "Notice: Patent Journal special notices: 7179",
+      "url": "https://www.gov.uk/government/publications/patent-journal-special-notices-7179",
+      "source_id": "ukipo",
+      "published_at": "2026-12-23T04:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
       "id": "d91808a72a7cbfd6",
       "title": "Safeguarding European Know-How: Commission Proposes Amendments to the Trade Secrets Directive",
       "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/safeguarding-european-know-how-commission-proposes-amendments-trade-secrets-directive-2026-12-23_en",
@@ -85,6 +129,97 @@
       "forum": "foreign",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "084eaa7f7eedc336",
+      "title": "Madras High Court Restrains Foxconn Group From Using Vehicle Design Strikingly Similar to Tata Sierra",
+      "url": "https://thebarbulletin.com/madras-hc-restrains-foxconn-vehicle-design-tata-sierra",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-22T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "8e9ea141dc1270e4",
+      "title": "Disruptions due to earthquake in China and explosion in Serbia",
+      "url": "https://www.epo.org/en/news-events/news/disruptions-due-earthquake-china-and-explosion-serbia",
+      "source_id": "epo",
+      "published_at": "2026-12-22T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "1f22a380f1db4860",
+      "title": "Modernised disciplinary framework for professional representatives in 2027",
+      "url": "https://www.epo.org/en/news-events/news/modernised-disciplinary-framework-professional-representatives-2027",
+      "source_id": "epo",
+      "published_at": "2026-12-22T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "830c3307d25ca830",
+      "title": "Two new members of the IPI Executive Board",
+      "url": "https://www.ige.ch/en/services/newsroom/news/news-details/zwei-neue-mitglieder-in-der-direktion-des-ige-1",
+      "source_id": "ige",
+      "published_at": "2026-12-22T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "3ac9a2c3fd621382",
+      "title": "Disruption to online services, 24th December 2026 to 29th December 2026",
+      "url": "https://ipoi.gov.ie/en/news-events/news-categories/intellectual-property-office-of-ireland-publishes-2025-annual-report/disruption-to-online-services-24th-december-2026-to-29th-december-2026",
+      "source_id": "ipoi",
+      "published_at": "2026-12-22T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "4da72abb9e6f47c9",
+      "title": "Formulário da Tomada Pública de Subsídios sobre registro de jogos eletrônicos está temporariamente indisponível",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/formulario-da-tomada-publica-de-subsidios-sobre-registro-de-jogos-eletronicos-esta-temporariamente-indisponivel",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-22T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
     },
     {
       "id": "a29dac87ccd3ddb0",
@@ -116,6 +251,20 @@
       "date_only": true
     },
     {
+      "id": "0e37c03732244565",
+      "title": "Don't 'gift the risk': 4 in 10 Gen Z received fake beauty gifts for Christmas",
+      "url": "https://www.gov.uk/government/news/dont-gift-the-risk-4-in-10-gen-z-received-fake-beauty-gifts-for-christmas",
+      "source_id": "ukipo",
+      "published_at": "2026-12-22T14:20:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
       "id": "06eb3199570a037f",
       "title": "SpicyIP Bells & Whistles: IP Events and Opportunities (22.12.2026)",
       "url": "https://spicyip.com/2026/12/spicyip-bells-whistles-ip-events-and-opportunities-22-12-2026.html",
@@ -142,6 +291,20 @@
       "forum": "media",
       "jurisdiction": "us",
       "type": "commentary"
+    },
+    {
+      "id": "ad50531484d76378",
+      "title": "Requests for opinions: 2026",
+      "url": "https://www.gov.uk/guidance/requests-for-opinions-2026",
+      "source_id": "ukipo",
+      "published_at": "2026-12-22T12:46:27.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "45c5d7aee21c92d6",
@@ -187,6 +350,81 @@
       "type": "commentary"
     },
     {
+      "id": "a2194106d679f226",
+      "title": "Software-Based Inventions Must Demonstrate Technical Contribution; Madras HC Revokes Interactive Multimedia Patent Following Canva’s Challenge",
+      "url": "https://thebarbulletin.com/madras-hc-revokes-multimedia-patent-software-technical-contribution",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-21T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "085238a9574c7ee1",
+      "title": "Delhi High Court Appoints Local Commissioners to Inspect Three ‘Lord of the Drinks’ Outlets in PPL Copyright Infringement Suit Against First Fiddle",
+      "url": "https://thebarbulletin.com/delhi-hc-local-commissioners-lord-of-the-drinks-copyright-infringement",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-21T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "c852c60ab1883cda",
+      "title": "Common Communication for Requirements and Means of Design Representation",
+      "url": "https://ipoi.gov.ie/en/news-events/news-categories/intellectual-property-office-of-ireland-publishes-2025-annual-report/common-communication-for-requirements-and-means-of-design-representation",
+      "source_id": "ipoi",
+      "published_at": "2026-12-21T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "a4f657bc8e86bef6",
+      "title": "INPI divulga calendário de feriados e pontos facultativos regionais de 2027",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-divulga-calendario-de-feriados-e-pontos-facultativos-regionais-de-2027",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-21T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "57c9167fafbda57f",
+      "title": "Intellectual Property Office: service availability and issues",
+      "url": "https://www.gov.uk/guidance/intellectual-property-office-service-availability-and-issues",
+      "source_id": "ukipo",
+      "published_at": "2026-12-21T16:56:17.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
       "id": "5ac1881ebc5cab5f",
       "title": "PUBLIC NOTICE:Trade Marks Yatra: Reach to the Stakeholders” – Celebrating 27 Years of the Enactment of the Trade Marks Act, 1999 (23 December – 30 December 2026)",
       "url": "https://ipindia.gov.in/dynamic/news-details/174",
@@ -230,6 +468,20 @@
       "jurisdiction": "in",
       "type": "notice",
       "date_only": true
+    },
+    {
+      "id": "8fff60c1e9dbafb0",
+      "title": "UK-China Cooperation on Intellectual Property",
+      "url": "https://www.gov.uk/government/case-studies/uk-china-cooperation-on-intellectual-property",
+      "source_id": "ukipo",
+      "published_at": "2026-12-21T09:08:54.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "f78699e478f9f34c",
@@ -288,6 +540,97 @@
       "type": "commentary"
     },
     {
+      "id": "88bcba1eb993db8e",
+      "title": "Fake Loan Offers Using Bajaj Finance’s Trademarks Amount to Infringement and Passing Off: Delhi HC Permanently Restrains Impersonators From Such Misuse",
+      "url": "https://thebarbulletin.com/delhi-hc-restrains-fake-loan-offers-trademark-infringement-passing-off",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-20T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "c6a20265ae3b317b",
+      "title": "Overlapping Travel Services Increase Likelihood of Consumer Confusion; Bombay HC Restrains ‘The Akasaa Group’ From Using Marks Deceptively Similar to ‘Akasa Air’",
+      "url": "https://thebarbulletin.com/bombay-hc-restrains-deceptively-similar-trademarks-consumer-confusion",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-20T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "2c4f345e6009e0bc",
+      "title": "Delhi HC Rules Against Hindustan Live News for Trademark and Copyright Infringement, Grants Ex-Parte Decree in Favour of HT Media",
+      "url": "https://thebarbulletin.com/delhi-hc-ex-parte-decree-trademark-copyright-infringement",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-20T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark",
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "e816e731dfaf9f53",
+      "title": "Delhi High Court Refers Himalaya–Lupin Trademark Dispute Over Similar ‘Liv’ Product Packaging to Mediation",
+      "url": "https://thebarbulletin.com/delhi-hc-liv-product-packaging-trademark-dispute-mediation",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-20T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary",
+      "date_only": true
+    },
+    {
+      "id": "cec487d1aeb02954",
+      "title": "Expanding the list of acceptable telephone amendments",
+      "url": "https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/expanding-list-acceptable-telephone-amendments",
+      "source_id": "cipo",
+      "published_at": "2026-12-20T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "49700a4af2b30500",
+      "title": "Beware of Unsolicited Renewal Services and Other Paid Services",
+      "url": "https://www.ipd.gov.hk/en/home/whats-new/index_id_883.html",
+      "source_id": "hk-news",
+      "published_at": "2026-12-20T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
       "id": "f51d96f6ff581e77",
       "title": "Inoperable for Its Intended Purpose: In re Netlist, In re Gordon and Motivation to Combine",
       "url": "https://patentlyo.com/patent/2026/12/inoperable-for-its-intended-purpose-in-re-netlist-in-re-gordon-and-motivation-to-combine.html",
@@ -330,6 +673,21 @@
       "type": "commentary"
     },
     {
+      "id": "33d7b0f58df2d693",
+      "title": "PUBLICATION N° 23MQ / 2026 du 18 Decembre 2026",
+      "url": "https://oapi.int/2026/12/19/publication-n-23mq-2026-du-18-decembre-2026",
+      "source_id": "oapi",
+      "published_at": "2026-12-19T00:53:31.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
       "id": "61e1b4d01cd1d987",
       "title": "Chile: New Nice Classification to Take Effect on 2 January 2027",
       "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/chile-new-nice-classification-take-effect-2-january-2027-2026-12-19_en",
@@ -342,6 +700,20 @@
       "forum": "foreign",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "4b5c9c5254e72b12",
+      "title": "Web Filing closes on 18 January 2027",
+      "url": "https://www.gov.uk/government/news/new-digital-patents-services-have-launched",
+      "source_id": "ukipo",
+      "published_at": "2026-12-18T16:40:31.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "28b229e6d8fc29ac",
@@ -429,6 +801,122 @@
       "type": "commentary"
     },
     {
+      "id": "97b8e5230e79d63c",
+      "title": "The Journal - December 2026",
+      "url": "https://www.iponz.govt.nz/news/the-journal-december-2026",
+      "source_id": "iponz",
+      "published_at": "2026-12-17T20:00:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice"
+    },
+    {
+      "id": "fa11ad9893c523ed",
+      "title": "Lithuania launches new digital patent portfolio service developed with EPO",
+      "url": "https://www.epo.org/en/news-events/news/lithuania-launches-new-digital-patent-portfolio-service-developed-epo",
+      "source_id": "epo",
+      "published_at": "2026-12-17T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "9a7e7448b79e32ef",
+      "title": "INPI prorroga prazos dos dias 24 e 31 de dezembro",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-prorroga-prazos-dos-dias-24-e-31-de-dezembro",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-17T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "7b36bc86f52250a2",
+      "title": "Transparency data: IPO payments: 2026",
+      "url": "https://www.gov.uk/government/publications/ipo-payments-2026",
+      "source_id": "ukipo",
+      "published_at": "2026-12-17T15:50:36.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "c4ee8b23ef1a6d17",
+      "title": "Transparency data: IPO government procurement card spending 2026",
+      "url": "https://www.gov.uk/government/publications/ipo-government-procurement-card-spending-2026",
+      "source_id": "ukipo",
+      "published_at": "2026-12-17T15:50:29.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "39d39ac45003c553",
+      "title": "Notice: Trade marks and designs: hearing diaries",
+      "url": "https://www.gov.uk/government/publications/trade-marks-and-designs-hearing-diaries",
+      "source_id": "ukipo",
+      "published_at": "2026-12-17T15:50:09.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "8f000263efd1c7a9",
+      "title": "L’OAPI renforce son dispositif d’examen des modèles d’utilité avec la collaboration de l’INPI France",
+      "url": "https://oapi.int/2026/12/17/loapi-renforce-son-dispositif-dexamen-des-modeles-dutilite-avec-la-collaboration-de-linpi-france",
+      "source_id": "oapi",
+      "published_at": "2026-12-17T15:47:20.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
+      "id": "b92ab4364c342e72",
+      "title": "Decision: Trade mark disputes: unpaid costs orders",
+      "url": "https://www.gov.uk/government/publications/trade-mark-disputes-unpaid-costs-orders",
+      "source_id": "ukipo",
+      "published_at": "2026-12-17T12:47:01.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
       "id": "2d9810decbab0e01",
       "title": "A Fascinating Fount of Indian Archives spanning 1854–2026: OpenIndica",
       "url": "https://spicyip.com/2026/12/a-fascinating-fount-of-indian-archives-spanning-1854-2026-openindica.html",
@@ -441,6 +929,21 @@
       "forum": "media",
       "jurisdiction": "in",
       "type": "commentary"
+    },
+    {
+      "id": "2ced5f603a2de0ff",
+      "title": "Official Statistics: Monthly statistics: Patents, trade marks and designs: November 2026",
+      "url": "https://www.gov.uk/government/statistics/monthly-statistics-patents-trade-marks-and-designs-november-2026",
+      "source_id": "ukipo",
+      "published_at": "2026-12-17T09:30:10.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent",
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "2cecf8d2f333d737",
@@ -513,6 +1016,38 @@
       "type": "commentary"
     },
     {
+      "id": "ee262abff040a5ca",
+      "title": "INPI disponibiliza depósito de pedidos de patentes via API em 15/1",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-disponibiliza-deposito-de-pedidos-de-patentes-via-api-em-15-1",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-16T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "8b85c86650a334c5",
+      "title": "Se llevó a cabo el primer Encuentro Nacional de Denominaciones de Origen e Indicaciones Geográficas",
+      "url": "https://www.gob.mx/impi/es/articulos/se-llevo-a-cabo-el-primer-encuentro-nacional-de-denominaciones-de-origen-e-indicaciones-geograficas?idiom=es",
+      "source_id": "impi-mx",
+      "published_at": "2026-12-16T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "es"
+    },
+    {
       "id": "7ca5cae55cb214aa",
       "title": "Section 271(e)(2) and Off-Label Evidence: Supreme Court Wants Teva’s Response in Corcept",
       "url": "https://patentlyo.com/patent/2026/12/section-271e2-and-off-label-evidence-supreme-court-wants-tevas-response-in-corcept.html",
@@ -525,6 +1060,21 @@
       "forum": "media",
       "jurisdiction": "us",
       "type": "commentary"
+    },
+    {
+      "id": "10c106be3fbb259c",
+      "title": "ANIC 2026 : L’OAPI engagée à accompagner la transformation industrielle du Congo",
+      "url": "https://oapi.int/2026/12/16/anic-2026-loapi-engagee-a-accompagner-la-transformation-industrielle-du-congo",
+      "source_id": "oapi",
+      "published_at": "2026-12-16T11:52:16.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
     },
     {
       "id": "c6fb5b6907f2eb6f",
@@ -583,6 +1133,49 @@
       "type": "commentary"
     },
     {
+      "id": "c6b3b642e525187f",
+      "title": "Notice: Patent Journal special notices: 7178",
+      "url": "https://www.gov.uk/government/publications/patent-journal-special-notices-7178",
+      "source_id": "ukipo",
+      "published_at": "2026-12-16T04:30:03.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "b35d2a9e0174b2d0",
+      "title": "Guidance: UK-China Intellectual Property newsletter",
+      "url": "https://www.gov.uk/government/publications/china-ip-newsletter",
+      "source_id": "ukipo",
+      "published_at": "2026-12-16T02:55:39.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "60dc2dab02fa530c",
+      "title": "Notice No. 7/26 of the President",
+      "url": "https://www.dpma.de/en/our-office/publications/notices-of-the-president/notice-no-7/26",
+      "source_id": "dpma",
+      "published_at": "2026-12-15T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
       "id": "425438f20dbe6ad6",
       "title": "Level of Ordinary Skill as a Trap for Expert Witnesses: UMass v. Forte",
       "url": "https://patentlyo.com/patent/2026/12/level-of-ordinary-skill-as-a-trap-for-expert-witnesses-umass-v-forte.html",
@@ -595,6 +1188,20 @@
       "forum": "media",
       "jurisdiction": "us",
       "type": "commentary"
+    },
+    {
+      "id": "ca3eb9fff946a000",
+      "title": "Transparency data: IPO gender pay gap 2026",
+      "url": "https://www.gov.uk/government/publications/ipo-gender-pay-gap-2026",
+      "source_id": "ukipo",
+      "published_at": "2026-12-15T14:00:03.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "b2f774daa30aa523",
@@ -697,6 +1304,69 @@
       "date_only": true
     },
     {
+      "id": "c44e2d01cc17124a",
+      "title": "Christmas Office Closure Dates 2026",
+      "url": "https://ipoi.gov.ie/en/news-events/news-categories/intellectual-property-office-of-ireland-publishes-2025-annual-report/christmas-office-closure-dates-2026",
+      "source_id": "ipoi",
+      "published_at": "2026-12-14T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "e1e04317d2a91919",
+      "title": "INPI inicia envio de alertas sobre vencimento do alto renome de marcas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-inicia-envio-de-alertas-sobre-vencimento-do-reconhecimento-de-alto-renome-de-marcas",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-14T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "a0f12b37699c4037",
+      "title": "Brasil e Uruguai criam programa-piloto de tramitação prioritária de marcas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/brasil-e-uruguai-estabelecem-programa-piloto-de-tramitacao-prioritaria-de-marcas",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-14T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "f4305dd94f399f4e",
+      "title": "INPI divulga resultado final da seleção de bolsista de Linguística",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-divulga-resultado-final-da-selecao-de-bolsista-de-linguistica",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-14T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
       "id": "f069709d623b8c03",
       "title": "Sports Piracy in the EU: More Enforcement, or Better Enforcement?",
       "url": "https://legalblogs.wolterskluwer.com/copyright-blog/sports-piracy-in-the-eu-more-enforcement-or-better-enforcement",
@@ -709,6 +1379,20 @@
       "forum": "media",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "4f36c8ec65d9c6b6",
+      "title": "Patents service updates and improvements",
+      "url": "https://www.gov.uk/guidance/patents-service-updates-and-improvements",
+      "source_id": "ukipo",
+      "published_at": "2026-12-14T11:04:17.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "fee174bbaff7565a",
@@ -738,6 +1422,82 @@
       "jurisdiction": "in",
       "type": "notice",
       "date_only": true
+    },
+    {
+      "id": "d9d6c58b50648d05",
+      "title": "Merry Christmas and a look ahead to the DPMA’s 150th anniversary",
+      "url": "https://www.dpma.de/en/our-office/about-us/history/150-years-of-the-german-patent-and-trade-mark-office",
+      "source_id": "dpma",
+      "published_at": "2026-12-13T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "c21511cebc1f6750",
+      "title": "G7 emphasize importance of IP for growth and prosperity",
+      "url": "https://www.dpma.de/en/our-office/dpma-the-world/g7-emphasize-importance-of-ip-for-growth-and-prosperity",
+      "source_id": "dpma",
+      "published_at": "2026-12-13T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "0d06a1a4a3bb2983",
+      "title": "Opening hours during the festive season",
+      "url": "https://www.dpma.de/en/our-office/publications/notices-of-the-president/notice-no-3/26",
+      "source_id": "dpma",
+      "published_at": "2026-12-13T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "eedf5566355b2fd0",
+      "title": "International PPH Survey",
+      "url": "https://www.dpma.de/en/protect/patents/protection-outside-germany/patent-prosecution-highway",
+      "source_id": "dpma",
+      "published_at": "2026-12-13T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "3b6f087a25537093",
+      "title": "INTA reconhece avanços do INPI e destaca sua liderança na América Latina e no Caribe",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inta-reconhece-avancos-do-inpi-e-destaca-sua-lideranca-na-america-latina-e-no-caribe",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-13T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
     },
     {
       "id": "912be019c50e27cc",
@@ -910,6 +1670,190 @@
       "date_only": true
     },
     {
+      "id": "747067c554fa970e",
+      "title": "Chen Fuli Meets with Esteban Figueroa Nagel, National Director of INAPI",
+      "url": "https://english.cnipa.gov.cn/art/2026/12/11/art_3090_209673.html",
+      "source_id": "cnipa",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "cn",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "261b0fe98a5a38de",
+      "title": "Chen Fuli Attends China-UK Intellectual Property Symposium",
+      "url": "https://english.cnipa.gov.cn/art/2026/12/11/art_3090_209672.html",
+      "source_id": "cnipa",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "cn",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "9c59277a17133419",
+      "title": "Chen Fuli Meets with UKIPO Chief Executive Adam Williams",
+      "url": "https://english.cnipa.gov.cn/art/2026/12/11/art_3090_209671.html",
+      "source_id": "cnipa",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "cn",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "219d1042097a1079",
+      "title": "Federal Council initiates consultation on Design Law Treaty",
+      "url": "https://www.ige.ch/en/services/newsroom/news/news-details/bundesrat-eroeffnet-die-vernehmlassung-zum-vertrag-ueber-das-designrecht",
+      "source_id": "ige",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "design"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "7a7248c488081448",
+      "title": "Supporting the patent professionals of tomorrow",
+      "url": "https://www.ige.ch/en/services/newsroom/news/news-details/unterstuetzung-fuer-die-patentfachleute-von-morgen-1",
+      "source_id": "ige",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "df2a40ef4537eb37",
+      "title": "Notice No. 6/26 of the President",
+      "url": "https://www.dpma.de/en/vorlagen/translate-to-english-vorlage-leere-seite-3",
+      "source_id": "dpma",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "1d9e98e9e7bd7e80",
+      "title": "2027 version of the thirteenth edition of the Nice Classification",
+      "url": "https://www.ipd.gov.hk/en/home/whats-new/index_id_875.html",
+      "source_id": "hk-news",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "b63d5ab485dd23d7",
+      "title": "Notice of classification of goods and services",
+      "url": "https://www.ipd.gov.hk/filemanager/ipd/en/content_251/Notice%20of%20Classification%20of%20Goods%20and%20Services_Eng_Dec26.pdf",
+      "source_id": "hk-notices",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "daa5843afe11fa46",
+      "title": "Formulário Inteligente de Marcas passa por ajustes e receberá novas melhorias",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/formulario-inteligente-de-marcas-passa-por-ajustes-e-recebera-novas-melhorias",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "e957161217572f87",
+      "title": "Encontro com usuários apresenta novo Fale Conosco",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/encontro-com-usuarios-apresenta-novo-fale-conosco",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "eb8e63f5e91edfa0",
+      "title": "Evento sobre biodiversidade e PI na Amazônia reúne instituições nacionais e internacionais em Manaus",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/evento-sobre-biodiversidade-e-pi-na-amazonia-reune-instituicoes-nacionais-e-internacionais-em-manaus",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "13099b8255c9314a",
+      "title": "INPI completa 56 anos com foco no desenvolvimento econômico e social do Brasil",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-completa-56-anos-com-foco-no-desenvolvimento-economico-e-social-do-brasil",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-10T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
       "id": "16be43f1708cb005",
       "title": "Australia’s AI and copyright reforms: Can you believe what you read?",
       "url": "https://legalblogs.wolterskluwer.com/copyright-blog/australias-ai-and-copyright-reforms-can-you-believe-what-you-read",
@@ -966,6 +1910,128 @@
       "type": "commentary"
     },
     {
+      "id": "9fbe1821ef31cbd3",
+      "title": "Updates to our trade marks system and trade mark forms",
+      "url": "https://www.iponz.govt.nz/news/updates-to-our-trade-marks-system-and-trade-mark-forms",
+      "source_id": "iponz",
+      "published_at": "2026-12-09T20:00:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice"
+    },
+    {
+      "id": "cd26d3557b8d921b",
+      "title": "ARIPO 50th Anniversary High-Level Bilaterals Reinforce Global Partnerships and Africa's IP Ambitions",
+      "url": "https://www.aripo.org/news/ARIPO+50th+Anniversary+High-Level+Bilaterals+Reinforce+Global+Partnerships+and+Africa's+IP+Ambitions-1797236457",
+      "source_id": "aripo",
+      "published_at": "2026-12-09T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "569f0ccc5c3396bc",
+      "title": "Additional appointments to the Institute Council of the Swiss Federal Institute of Intellectual Property (IPI)",
+      "url": "https://www.ige.ch/en/services/newsroom/news/news-details/ergaenzungswahlen-beim-institutsrat-des-ige",
+      "source_id": "ige",
+      "published_at": "2026-12-09T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "bfc8eb7052a61d11",
+      "title": "erfinden: the Podcast",
+      "url": "https://www.dpma.de/en/explore/erfinden/erfinden-der-podcast",
+      "source_id": "dpma",
+      "published_at": "2026-12-09T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "3e938215038bdf33",
+      "title": "Atualização sobre o novo Formulário Inteligente para Depósitos de Marcas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/atualizacao-sobre-o-novo-formulario-inteligente-para-depositos-de-marcas",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-09T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "7abd87e09289ab35",
+      "title": "Nota de pesar pelo falecimento de Bruno Quick, diretor do Sebrae",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/nota-de-pesar-pelo-falecimento-de-bruno-quick-diretor-do-sebrae",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-09T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "2b198e75077a6a9d",
+      "title": "MPI reconoce a la innovación mexicana con el Premio IMPI 2026 en InnovaFest Morelos 2026",
+      "url": "https://www.gob.mx/impi/es/articulos/mpi-reconoce-a-la-innovacion-mexicana-con-el-premio-impi-2026-en-innovafest-morelos-2026?idiom=es",
+      "source_id": "impi-mx",
+      "published_at": "2026-12-09T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "es"
+    },
+    {
+      "id": "600d35ea63503ac9",
+      "title": "PUBLICATION N° 09 BR / 2026 du 09 Decembre 2026",
+      "url": "https://oapi.int/2026/12/09/publication-n-09-br-2026-du-09-decembre-2026",
+      "source_id": "oapi",
+      "published_at": "2026-12-09T17:02:12.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
       "id": "e9faf9dd427715d1",
       "title": "Article review: Matthieu Dhenne, “One Invention, Many Patents: Procedural Transnationality in the Age of the Unified Patent Court – An EU and U.S. Comparison of Patent Litigation Architecture”",
       "url": "https://legalblogs.wolterskluwer.com/patent-blog/article-review-matthieu-dhenne-one-invention-many-patents-procedural-transnationality-in-the-age-of-the-unified-patent-court-an-eu-and-us-comparison-of-patent-litigation-architecture-2",
@@ -978,6 +2044,34 @@
       "forum": "media",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "492e3317abd82315",
+      "title": "Requests to amend a patent after grant",
+      "url": "https://www.gov.uk/guidance/requests-to-amend-a-patent-after-grant",
+      "source_id": "ukipo",
+      "published_at": "2026-12-09T04:30:04.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "ed5615dabde059bf",
+      "title": "Notice: Patent Journal special notices: 7177",
+      "url": "https://www.gov.uk/government/publications/patent-journal-special-notices-7177",
+      "source_id": "ukipo",
+      "published_at": "2026-12-09T04:30:04.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
     },
     {
       "id": "4d46f3c94aa031e4",
@@ -1020,6 +2114,52 @@
       "forum": "foreign",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "0165b63d1bcc8dff",
+      "title": "L’OAPI présente au 50e anniversaire de l’ARIPO à Lusaka",
+      "url": "https://oapi.int/2026/12/08/loapi-presente-au-50e-anniversaire-de-laripo-a-lusaka",
+      "source_id": "oapi",
+      "published_at": "2026-12-08T18:42:03.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
+      "id": "f1bb2fbc72c5e40b",
+      "title": "Current study: opportunities and obstacles for start-ups in the IP system",
+      "url": "https://www.dpma.de/en/newsroom/press/press-releases/09122026",
+      "source_id": "dpma",
+      "published_at": "2026-12-08T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "e35b80465639af12",
+      "title": "Confira o formulário inteligente de depósito de marcas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/confira-o-formulario-inteligente-de-deposito-de-marcas",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-08T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
     },
     {
       "id": "11a441b2a80ddc39",
@@ -1106,6 +2246,69 @@
       "type": "commentary"
     },
     {
+      "id": "dbf34ee95c0b62de",
+      "title": "Save the Date: DPMAnutzerforum 2027",
+      "url": "https://www.dpma.de/en/service/events/dpmanutzerforum-2027",
+      "source_id": "dpma",
+      "published_at": "2026-12-07T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "18def6841f1791c4",
+      "title": "Formulário de depósito inteligente de marcas será lançado em 9 de dezembro",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/lancamento-do-formulario-de-deposito-inteligente-de-marcas-sera-em-9-de-dezembro",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-07T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "ca7e3dd9044cca41",
+      "title": "INPI lança painel interativo para pesquisa das indicações geográficas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-lanca-painel-interativo-para-pesquisa-das-indicacoes-geograficas",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-07T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "a4e18b3ab389232a",
+      "title": "Da ciência à produção: terceiro volume da série Ensaios Econômicos em PI & Inovação mostra onde se decide o caminho das ideias",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/da-ciencia-a-producao-terceiro-volume-da-serie-ensaios-economicos-em-pi-inovacao-mostra-onde-se-decide-o-caminho-das-ideias",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-07T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
       "id": "a4e0f177d950fd61",
       "title": "Shein v Temu: when is an online marketplace liable for its sellers’ copyright infringement?",
       "url": "https://legalblogs.wolterskluwer.com/copyright-blog/shein-v-temu-when-is-an-online-marketplace-liable-for-its-sellers-copyright-infringement",
@@ -1174,6 +2377,54 @@
       "forum": "foreign",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "7ddb5dc30f76c8c2",
+      "title": "Novo Fale Conosco do INPI já está disponível para testes",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/novo-fale-conosco-do-inpi-ja-esta-disponivel-para-testes",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-06T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "4d574db3e35c4d4b",
+      "title": "INPI debate inteligência artificial e apresenta casos de sucesso em propriedade intelectual",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-debate-inteligencia-artificial-e-apresenta-casos-de-sucesso-em-propriedade-intelectual",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-06T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "4ee77a52e84201db",
+      "title": "INPI lança Política de Linguagem Simples, Manual e Guia Prático",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-lanca-politica-de-linguagem-simples-manual-e-guia-pratico",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-06T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
     },
     {
       "id": "809b3021c5cb5319",
@@ -1261,6 +2512,49 @@
       "type": "commentary"
     },
     {
+      "id": "f7de2b211a1bc9e6",
+      "title": "ARIPO Concludes Historic 50th Session of the Administrative Council",
+      "url": "https://www.aripo.org/news/ARIPO+Concludes+Historic+50th+Session+of+the+Administrative+Council-1796474676",
+      "source_id": "aripo",
+      "published_at": "2026-12-04T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "c33a54825b39f6a9",
+      "title": "Guidance: Applications for reviews on patent opinions",
+      "url": "https://www.gov.uk/government/publications/applications-for-reviews-on-patent-opinions",
+      "source_id": "ukipo",
+      "published_at": "2026-12-04T13:17:40.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
+      "id": "5c6d50d159258196",
+      "title": "Transparency data: IPO customer service standards",
+      "url": "https://www.gov.uk/government/publications/ipo-customer-service-standards",
+      "source_id": "ukipo",
+      "published_at": "2026-12-04T13:16:07.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
       "id": "a6f2af9fefbd2c5a",
       "title": "Brazil and Uruguay Join Forces to Accelerate Trademark Registration",
       "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/brazil-and-uruguay-join-forces-accelerate-trademark-registration-2026-12-04_en",
@@ -1275,6 +2569,51 @@
       "type": "commentary"
     },
     {
+      "id": "8c52aa000000de26",
+      "title": "A Journey Through Eastern Jiangxi: Porcelain Heritage, Natural Beauty and Local Delights",
+      "url": "https://english.cnipa.gov.cn/art/2026/12/4/art_3090_209561.html",
+      "source_id": "cnipa",
+      "published_at": "2026-12-03T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "cn",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "1e8b8651fbadd646",
+      "title": "INPI lança versão beta da RPI Online para consulta das publicações da revista",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-lanca-versao-beta-da-rpi-online",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-03T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "57ec148daab990e9",
+      "title": "Guidance: Protecting Intellectual Property Rights on e-commerce stores",
+      "url": "https://www.gov.uk/government/publications/protecting-intellectual-property-rights-on-e-commerce-stores",
+      "source_id": "ukipo",
+      "published_at": "2026-12-03T14:04:20.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "uk",
+      "type": "notice"
+    },
+    {
       "id": "bc25c93aed49cd23",
       "title": "Public AI and EU Copyright: Preserving Space for Research",
       "url": "https://legalblogs.wolterskluwer.com/copyright-blog/public-ai-and-eu-copyright-preserving-space-for-research",
@@ -1287,6 +2626,97 @@
       "forum": "media",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "adacf9a60d787bec",
+      "title": "Brasil e Uruguai assinam acordo inédito para criar Procedimento Acelerado de Tramitação de Marcas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/brasil-e-uruguai-assinam-acordo-inedito-para-criar-procedimento-acelerado-de-tramitacao-de-marcas",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-02T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "277f1a5e848558cf",
+      "title": "INPI participa de encontro do Mercosul sobre cooperação em propriedade intelectual",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-participa-de-encontro-do-mercosul-sobre-cooperacao-em-propriedade-intelectual",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-02T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "e26dc0f7cc0c6902",
+      "title": "En la FIL Guadalajara, el IMPI presentó “Origen y destino”,",
+      "url": "https://www.gob.mx/impi/es/articulos/en-la-fil-guadalajara-el-impi-presento-origen-y-destino?idiom=es",
+      "source_id": "impi-mx",
+      "published_at": "2026-12-02T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "es"
+    },
+    {
+      "id": "85a95ae795c3dd1c",
+      "title": "Incubateurs sélectionnés dans le cadre de la mise œuvre du Mécanisme de financement de l’Invention et de l’innovation (AFINVENT)",
+      "url": "https://oapi.int/2026/12/02/incurbateurs-selectionnes-pour-afinvent",
+      "source_id": "oapi",
+      "published_at": "2026-12-02T17:46:33.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
+      "id": "faee85053c5c680f",
+      "title": "Decisions of the Commissioner – November 2026",
+      "url": "https://www.iponz.govt.nz/news/decisions-of-the-commissioner-november-2026",
+      "source_id": "iponz",
+      "published_at": "2026-12-01T22:00:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice"
+    },
+    {
+      "id": "579bdc793f24d5dd",
+      "title": "Update to Trade Mark practice guidelines",
+      "url": "https://www.iponz.govt.nz/news/update-to-trade-mark-practice-guidelines-2026",
+      "source_id": "iponz",
+      "published_at": "2026-12-01T22:00:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice"
     },
     {
       "id": "fe70bb21e372bcc8",
@@ -1304,6 +2734,145 @@
       "date_only": true
     },
     {
+      "id": "3f6130747c6bfdcb",
+      "title": "INPI divulga nova página de legislação de patentes",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-divulga-nova-pagina-de-legislacao-de-patentes",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-01T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "ea2fa0e7b7f0bbcf",
+      "title": "INPI apresenta novo Fale Conosco em encontro com usuários",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-apresenta-novo-fale-conosco-em-encontro-com-usuarios",
+      "source_id": "inpi-br",
+      "published_at": "2026-12-01T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "a29883ab58425691",
+      "title": "COMMUNIQUE DE PRESSE : 66e Session Ordinaire du CONSEIL D’ADMINISTRATION DE L’OAPI",
+      "url": "https://oapi.int/2026/12/01/communique-de-presse-66e-session-ordinaire-du-conseil-dadministration-de-loapi",
+      "source_id": "oapi",
+      "published_at": "2026-12-01T10:55:37.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
+    },
+    {
+      "id": "44325cf42a2aa6c8",
+      "title": "Planned updates to our trade marks system and trade mark forms",
+      "url": "https://www.iponz.govt.nz/news/planned-updates-to-our-trade-marks-system-and-trade-mark-forms",
+      "source_id": "iponz",
+      "published_at": "2026-11-30T20:00:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice"
+    },
+    {
+      "id": "a201e09bd742d2e3",
+      "title": "IP Animated Explainer Video for Businesses",
+      "url": "https://ipoi.gov.ie/en/news-events/news-categories/intellectual-property-office-of-ireland-publishes-2025-annual-report/ip-animated-explainer-video-for-businesses",
+      "source_id": "ipoi",
+      "published_at": "2026-11-30T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "577610398ee90bc8",
+      "title": "IP Animated Explainer Video from the IPOI",
+      "url": "https://ipoi.gov.ie/en/news-events/news-categories/intellectual-property-office-of-ireland-publishes-2025-annual-report/ip-animated-explainer-video-from-the-ipoi",
+      "source_id": "ipoi",
+      "published_at": "2026-11-30T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "eu",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "ee6275e2447df149",
+      "title": "INPI participa do lançamento do Fórum Origens Pernambuco e entrega certificados de Indicações Geográficas",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-participa-do-lancamento-do-forum-origens-pernambuco-e-entrega-certificados-de-indicacoes-geograficas",
+      "source_id": "inpi-br",
+      "published_at": "2026-11-30T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "49ff55fd08a93e1f",
+      "title": "INPI divulga Radar Tecnológico sobre fluxo de depósitos de ativos de PI entre Brasil e Uruguai",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-divulga-radar-tecnologico-sobre-fluxo-de-depositos-de-ativos-de-pi-entre-brasil-e-uruguai",
+      "source_id": "inpi-br",
+      "published_at": "2026-11-30T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
+      "id": "2bda1856f44706a2",
+      "title": "INPI atualiza arquivo da seção de Comunicados da RPI nº 2917",
+      "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-atualiza-arquivo-da-secao-de-comunicados-da-rpi-no-2917",
+      "source_id": "inpi-br",
+      "published_at": "2026-11-30T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true,
+      "lang": "pt"
+    },
+    {
       "id": "017dea2c13f1d740",
       "title": "From Judicial Adaptation to Statutory Frameworks: AI Copyright Regulation in Russia and Kazakhstan",
       "url": "https://legalblogs.wolterskluwer.com/copyright-blog/from-judicial-adaptation-to-statutory-frameworks-ai-copyright-regulation-in-russia-and-kazakhstan",
@@ -1316,6 +2885,21 @@
       "forum": "media",
       "jurisdiction": "eu",
       "type": "commentary"
+    },
+    {
+      "id": "0f9c2f52eaac2253",
+      "title": "PUBLICATION N° 22DM / 2026 du 30 Novembre 2026",
+      "url": "https://oapi.int/2026/11/30/publication-n-22dm-2026-du-30-decembre-2026",
+      "source_id": "oapi",
+      "published_at": "2026-11-30T09:05:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "lang": "fr"
     },
     {
       "id": "c8d00a6a4d3af7fb",
@@ -1346,6 +2930,50 @@
       "jurisdiction": "in",
       "type": "notice",
       "date_only": true
+    },
+    {
+      "id": "4acebf695f5504ca",
+      "title": "Grant of Interim Extension of Term: U.S. Patent No. 7,319,099; Bitopertin (GlyT1 inhibitor) Oral Tablets, 77139 [2026–24195]",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/html/2026-24195.htm",
+      "source_id": "uspto-fr",
+      "published_at": "2026-11-29T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "patent"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "us",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "c8963e06bd1fe032",
+      "title": "Coming in 2027: A simpler way to file PCT applications",
+      "url": "https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/coming-2027-simpler-way-file-pct-applications",
+      "source_id": "cipo",
+      "published_at": "2026-11-29T18:30:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice",
+      "date_only": true
+    },
+    {
+      "id": "c847ebc4be5fbf14",
+      "title": "The Journal - November 2026",
+      "url": "https://www.iponz.govt.nz/news/the-journal-november-2026",
+      "source_id": "iponz",
+      "published_at": "2026-11-26T20:00:00.000Z",
+      "fetched_at": "2026-12-26T05:33:00.109Z",
+      "right": [
+        "other"
+      ],
+      "forum": "foreign",
+      "jurisdiction": "other",
+      "type": "notice"
     },
     {
       "id": "00e5d29a6e313f58",
