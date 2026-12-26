@@ -37,7 +37,7 @@ export async function getFeedEntries(): Promise<FeedEntry[]> {
       link: i.url,
       guid: `item-${i.id}`,
       pubDate: i.published_at,
-      description: i.summary ? `${i.summary} (our summary)` : `${TYPES[i.type]} from ${sourceName(i.source_id)}.${i.first_seen ? ' Dated by when we first saw it.' : ''}${i.updated ? ' Dated by its last update.' : ''}`,
+      description: i.summary ? `${i.summary} (our summary)` : `${TYPES[i.type]} from ${sourceName(i.source_id)}.${i.first_seen ? ' Dated by when we first saw it.' : ''}${i.updated ? ' Dated by its last update; a consultation may already be closed.' : ''}`,
       categories: [...i.right.map((r) => RIGHTS[r]), FORUMS[i.forum], JURISDICTIONS[i.jurisdiction]],
       sourceName: sourceName(i.source_id),
       sourceUrl: absolute('sources/'),
