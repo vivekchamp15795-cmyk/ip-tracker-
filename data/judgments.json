@@ -916,13 +916,6 @@
     "delhi-hc-judgments": {
       "waiting": [
         {
-          "file": "78027112026FAC3232026_154921.pdf",
-          "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78027112026FAC3232026_154921.pdf",
-          "case_no": "FAO(OS) (COMM) 323/2026",
-          "decided_on": "2026-11-27",
-          "parties": "Vaibhav Gupta v. Aakash Educational Services Limited"
-        },
-        {
           "file": "78026112026RFAC1392026_182325.pdf",
           "url": "https://delhihighcourt.nic.in/app/showFileJudgment/78026112026RFAC1392026_182325.pdf",
           "case_no": "RFA(COMM) 139/2026",
@@ -953,9 +946,13 @@
         "PMS01122026RFAC7942026_181916.pdf",
         "PMS01122026RFAC2532026_170728.pdf",
         "75930112026FAOC1132024_171133.pdf",
-        "59626112026SC6702024_142306.pdf"
+        "59626112026SC6702024_142306.pdf",
+        "78027112026FAC3232026_154921.pdf"
       ],
-      "last": "list"
-    }
+      "last": "judgment"
+    },
+    "spicyip": {},
+    "bar-bulletin": {},
+    "indiankanoon": {}
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:35:36.918Z",
+  "generated_at": "2026-12-26T07:53:00.748Z",
   "items": [
     {
       "id": "32f8b37689ad4dde",
@@ -100,6 +100,20 @@
       ],
       "forum": "media",
       "jurisdiction": "eu",
+      "type": "commentary"
+    },
+    {
+      "id": "fcfb2fb9e0be23e4",
+      "title": "Is your mosquito repellent spying on you? Delhi High Court steps in over hidden cameras",
+      "url": "https://www.barandbench.com/news/litigation/is-your-mosquito-repellent-spying-on-you-delhi-high-court-steps-in-over-hidden-cameras",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-23T08:12:55.354Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
       "type": "commentary"
     },
     {
@@ -322,6 +336,20 @@
       "date_only": true
     },
     {
+      "id": "70d0c0f9432c3ed1",
+      "title": "Delhi High Court orders inspection of Lord of the Drinks outlets for playing music without licence",
+      "url": "https://www.barandbench.com/news/litigation/delhi-high-court-orders-inspection-of-lord-of-the-drinks-outlets-for-playing-music-without-licence",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-22T07:35:19.958Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
       "id": "3f98e340e3e88252",
       "title": "WIPO Helps Dominican SMEs Turn Intellectual Property into Business Growth",
       "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/wipo-helps-dominican-smes-turn-intellectual-property-business-growth-2026-12-22_en",
@@ -469,6 +497,20 @@
       "type": "commentary"
     },
     {
+      "id": "5ac41997928504b2",
+      "title": "Madras High Court restrains Taiwanese firm from making, selling car that resembles Tata Sierra",
+      "url": "https://www.barandbench.com/news/litigation/madras-high-court-restrains-taiwanese-firm-from-making-selling-car-that-resembles-tata-sierra",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-21T11:23:51.200Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
       "id": "f0756c1a3aafe476",
       "title": "Advisory Regarding the Discontinuance of Impermissible Promotional and Publicity Activities on Social Media and Other Digital Platforms by Registered Patent Agents, Trade Marks Agents, Advocates and Attorneys Practising Before the Office of the CGPDTM",
       "url": "https://ipindia.gov.in/dynamic/news-details/173",
@@ -519,6 +561,20 @@
       "source_id": "spicyip",
       "published_at": "2026-12-21T06:54:32.000Z",
       "fetched_at": "2026-12-21T07:26:03.512Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "a987d4957317c72c",
+      "title": "Justice Prathiba M Singh named among world's 50 most influential people in IP for third time",
+      "url": "https://www.barandbench.com/news/justice-prathiba-m-singh-named-among-worlds-50-most-influential-people-in-ip-for-third-time",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-21T04:14:39.635Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
       "right": [
         "other"
       ],
@@ -718,6 +774,34 @@
       "type": "commentary"
     },
     {
+      "id": "10b020541f318b31",
+      "title": "Bikanervala has no monopoly over words ‘Bikaner’ and ‘Vala’ but rivals can't use similar packaging: Delhi court",
+      "url": "https://www.barandbench.com/news/litigation/bikanervala-has-no-monopoly-over-words-bikaner-and-vala-but-rivals-cant-use-similar-packaging-delhi-court",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-19T16:36:05.959Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "065a6f6eb5641d18",
+      "title": "Delhi HC Restrains Over 400 Rogue Websites Permanently for Pirating ICC Cricket World Cup Matches",
+      "url": "https://thebarbulletin.com/delhi-hc-permanent-injunction-400-rogue-websites-icc-cricket-piracy",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-19T09:39:36.000Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
       "id": "33d7b0f58df2d693",
       "title": "PUBLICATION N° 23MQ / 2026 du 18 Decembre 2026",
       "url": "https://oapi.int/2026/12/19/publication-n-23mq-2026-du-18-decembre-2026",
@@ -775,12 +859,40 @@
       "type": "commentary"
     },
     {
+      "id": "5027847a6d5129d0",
+      "title": "Bombay High Court Protects Shreya Ghoshal’s Voice and Personality Rights; Restrains AI Platforms From Cloning Her Voice Without Consent",
+      "url": "https://thebarbulletin.com/bombay-hc-protects-voice-personality-rights-ai-cloning",
+      "source_id": "bar-bulletin",
+      "published_at": "2026-12-18T09:56:36.000Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
       "id": "93d458d84a928c0b",
       "title": "Reminder: 2026 Shamnad Basheer Essay Competition on Intellectual Property Law",
       "url": "https://spicyip.com/2026/12/reminder-2026-shamnad-basheer-essay-competition-on-intellectual-property-law.html",
       "source_id": "spicyip",
       "published_at": "2026-12-18T07:54:53.000Z",
       "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "60d9a2cbc9406ea1",
+      "title": "When secrets walk out, contracts speak: The power of precisely drafted NDA in protecting registered corporate IP",
+      "url": "https://www.barandbench.com/law-firms/view-point/when-secrets-walk-out-contracts-speak-the-power-of-precisely-drafted-nda-in-protecting-registered-corporate-ip",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-18T06:39:31.047Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
       "right": [
         "other"
       ],
@@ -1193,6 +1305,20 @@
       "type": "commentary"
     },
     {
+      "id": "f318719807561e2f",
+      "title": "Supreme Court upholds HC order mandating hotels to obtain copyright licence for music played through cable TV in rooms",
+      "url": "https://www.barandbench.com/news/supreme-court-upholds-hc-order-mandating-hotels-to-obtain-copyright-licence-for-music-played-through-cable-tv-in-rooms",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-16T05:22:43.412Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "copyright"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
       "id": "c6b3b642e525187f",
       "title": "Notice: Patent Journal special notices: 7178",
       "url": "https://www.gov.uk/government/publications/patent-journal-special-notices-7178",
@@ -1219,6 +1345,20 @@
       "forum": "foreign",
       "jurisdiction": "uk",
       "type": "notice"
+    },
+    {
+      "id": "aded258cba927f6c",
+      "title": "No need to prove actual sale to establish jurisdiction in trademark infringement suits: Delhi High Court",
+      "url": "https://www.barandbench.com/news/litigation/no-need-to-prove-actual-sale-to-establish-jurisdiction-in-trademark-infringement-suits-delhi-high-court",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-15T21:05:15.394Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
     },
     {
       "id": "60dc2dab02fa530c",
@@ -1461,6 +1601,34 @@
       "source_id": "spicyip",
       "published_at": "2026-12-14T07:15:55.000Z",
       "fetched_at": "2026-12-20T11:42:52.117Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "1b249dc5f6a2280e",
+      "title": "The New Indian Express can't host events outside South India: Supreme Court upholds Bombay HC restriction",
+      "url": "https://www.barandbench.com/news/litigation/the-new-indian-express-cant-host-events-outside-south-india-supreme-court-upholds-bombay-hc-restriction",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-14T06:35:25.159Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "other"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
+    },
+    {
+      "id": "1c3e37a9274d1286",
+      "title": "Businesses can't use songs from social media audio libraries for promotion without licence: Bombay High Court",
+      "url": "https://www.barandbench.com/news/litigation/businesses-cant-use-songs-from-social-media-audio-libraries-for-promotion-without-licence-bombay-high-court",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-14T02:45:24.860Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
       "right": [
         "other"
       ],
@@ -2442,6 +2610,20 @@
       "jurisdiction": "intl",
       "type": "notice",
       "date_only": true
+    },
+    {
+      "id": "078e2580d7a57262",
+      "title": "Delhi High Court rejects Adani Ambuja Cements' plea to restrain JSW from using ‘Jal Kavach’ trademark",
+      "url": "https://www.barandbench.com/news/litigation/delhi-high-court-rejects-adani-ambuja-cements-plea-to-restrain-jsw-from-using-jal-kavach-trademark",
+      "source_id": "bar-and-bench",
+      "published_at": "2026-12-07T12:36:42.198Z",
+      "fetched_at": "2026-12-26T07:53:00.748Z",
+      "right": [
+        "trademark"
+      ],
+      "forum": "media",
+      "jurisdiction": "in",
+      "type": "commentary"
     },
     {
       "id": "a4e0f177d950fd61",
