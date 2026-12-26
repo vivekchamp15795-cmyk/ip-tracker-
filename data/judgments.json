@@ -1838,8 +1838,18 @@
     "bar-bulletin": {},
     "indiankanoon": {},
     "hc-dataset": {
-      "listed": "2026-12-25",
-      "waiting": [],
+      "listed": "2026-12-26",
+      "waiting": [
+        {
+          "key": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261226T080544Z.tar.gz"
+        },
+        {
+          "key": "metadata/tar/year=2026/court=33_10/bench=hc_cis_mas/part-20261226T085753Z.tar.gz"
+        },
+        {
+          "key": "metadata/tar/year=2026/court=7_26/bench=dhcdb/part-20261226T082438Z.tar.gz"
+        }
+      ],
       "read": {
         "year=2026/court=19_16/bench=calcutta_original_side": "metadata/tar/year=2026/court=19_16/bench=calcutta_original_side/part-20261225T091052Z.tar.gz",
         "year=2026/court=27_1/bench=newos": "metadata/tar/year=2026/court=27_1/bench=newos/part-20261225T084951Z.tar.gz",
