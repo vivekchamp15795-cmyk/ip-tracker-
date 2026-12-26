@@ -1,0 +1,359 @@
+{
+  "note": "Key law changes, India first, newest first. Drafted from the linked sources, approved by the owner before publishing. \"date\" is only used for ordering.",
+  "changes": [
+    {
+      "id": "plant-varieties-rule-30",
+      "title": "Plant varieties: draft change to Rule 30",
+      "kind": "Draft",
+      "status": "Draft; comments were invited within 15 days of 11 December 2026",
+      "date": "2026-12-11",
+      "jurisdiction": "in",
+      "rights": [
+        "plant-varieties"
+      ],
+      "text": "The Agriculture Ministry proposes to replace Rule 30 of the Protection of Plant Varieties and Farmers' Rights Rules, 2003. Applications would be advertised in the journal twice: before DUS (distinctness, uniformity and stability) testing, so the variety can be inspected, and after it, to invite opposition.",
+      "links": [
+        {
+          "label": "Notice and draft, Plant Varieties Authority",
+          "url": "https://plantauthority.gov.in/sites/default/files/notice-stakeholder-consl-rule-30for-uploading.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "draft-patent-manual-2026",
+      "title": "Draft Manual of Patent Office Practice and Procedure, 2026",
+      "kind": "Draft",
+      "status": "Draft; the 30-day comment period is over",
+      "date": "2026-08-20",
+      "jurisdiction": "in",
+      "rights": [
+        "patent"
+      ],
+      "text": "The Patent Office published version 4.0 of its draft manual on 20 August 2026 and asked for comments within 30 days. The 2019 manual is still listed on its website.",
+      "links": [
+        {
+          "label": "IP India: patent manuals",
+          "url": "https://ipindia.gov.in/resource/patents-resources-manuals"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "draft-trade-marks-manual-2026",
+      "title": "Draft Manual of Trade Marks Practice and Procedure, 2026",
+      "kind": "Draft",
+      "status": "Draft; the 15-day comment period is over",
+      "date": "2026-08-20",
+      "jurisdiction": "in",
+      "rights": [
+        "trademark"
+      ],
+      "text": "The Trade Marks Registry published a new draft manual on 20 August 2026 and asked for comments within 15 days.",
+      "links": [
+        {
+          "label": "IP India: trade mark manuals",
+          "url": "https://ipindia.gov.in/trade-marks-resources-manual"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "copyright-act-section-67",
+      "title": "Copyright Act: section 67 removed",
+      "kind": "In force",
+      "status": "In force since 15 June 2026",
+      "date": "2026-06-15",
+      "jurisdiction": "in",
+      "rights": [
+        "copyright"
+      ],
+      "text": "The Jan Vishwas (Amendment of Provisions) Act, 2026 omits section 67 of the Copyright Act, 1957, which set a penalty for making false entries in the register and for producing or tendering false entries.",
+      "links": [
+        {
+          "label": "Act, Gazette of 8 April 2026 (copy on PRS India)",
+          "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Jan_Vishwas_Act_2026.pdf"
+        },
+        {
+          "label": "Start-date notification S.O. 2875(E)",
+          "url": "https://egazette.gov.in/WriteReadData/2026/273214.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "patents-act-jan-vishwas-2026",
+      "title": "Patents Act: relief for some foreign-filing breaches, and section 119 removed",
+      "kind": "In force",
+      "status": "In force since 1 June 2026",
+      "date": "2026-06-01",
+      "jurisdiction": "in",
+      "rights": [
+        "patent"
+      ],
+      "text": "The Jan Vishwas (Amendment of Provisions) Act, 2026 adds a proviso to section 118: the section does not apply to a breach of section 39 (filing abroad without permission) if, in the Central Government's opinion, the invention was not relevant to defence or atomic energy at the time. Section 119, on falsifying register entries, is omitted.",
+      "links": [
+        {
+          "label": "Act, Gazette of 8 April 2026 (copy on PRS India)",
+          "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Jan_Vishwas_Act_2026.pdf"
+        },
+        {
+          "label": "Start-date notification S.O. 2846(E)",
+          "url": "https://egazette.gov.in/WriteReadData/2026/273147.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "designs-act-concept-note",
+      "title": "Designs Act: reform proposal",
+      "kind": "Proposed",
+      "status": "Proposal; the comment period ended in February 2026",
+      "date": "2026-01-23",
+      "jurisdiction": "in",
+      "rights": [
+        "design"
+      ],
+      "text": "As described by INTA and the EU IP Helpdesk, a DPIIT concept note of January 2026 proposes protecting virtual designs, a 12-month grace period, deferring publication for up to 30 months, a 5+5+5 year term, and joining the Hague Agreement and the Riyadh Design Law Treaty.",
+      "links": [
+        {
+          "label": "European Commission IP Helpdesk",
+          "url": "https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/india-proposes-major-reform-design-law-2026-02-19_en"
+        },
+        {
+          "label": "INTA's comments, 24 February 2026",
+          "url": "https://www.inta.org/wp-content/uploads/public-files/advocacy/testimony-submissions/INTA-Comments-Design-Law-Revisions-India_February-2026-1.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "patents-amendment-rules-2025",
+      "title": "Patents (Amendment) Rules, 2025",
+      "kind": "In force",
+      "status": "In force since publication in the Gazette (notification dated 25 November 2025)",
+      "date": "2025-11-25",
+      "jurisdiction": "in",
+      "rights": [
+        "patent"
+      ],
+      "text": "G.S.R. 865(E) replaces Chapter XIV-A of the Patents Rules, 2003 on penalties. Complaints under sections 120, 122 and 123 are filed electronically in Form 32. Appeals go in Form 33 within sixty days of receiving the order, and are ordinarily completed within six months.",
+      "links": [
+        {
+          "label": "Official Gazette",
+          "url": "https://egazette.gov.in/WriteReadData/2025/267955.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "gi-amendment-rules-2025",
+      "title": "Geographical Indications (Amendment) Rules, 2025",
+      "kind": "In force",
+      "status": "In force since publication in the Gazette (notification dated 3 November 2025)",
+      "date": "2025-11-03",
+      "jurisdiction": "in",
+      "rights": [
+        "gi"
+      ],
+      "text": "G.S.R. 812(E) replaces the First Schedule of fees under the GI Rules, 2002. Applying to register an Indian geographical indication in one class now costs Rs 1,000, and renewal costs Rs 500.",
+      "links": [
+        {
+          "label": "Gazette copy on IP India",
+          "url": "https://ipindia.gov.in/storage/uploads/docs-operator/66d60e47-9ec2-4b9f-a970-c6e2f916df7f.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "patent-agents-code-draft",
+      "title": "Patent agents: draft code of conduct",
+      "kind": "Draft",
+      "status": "Draft dated 31 October 2025; the 30-day comment period is over",
+      "date": "2025-10-31",
+      "jurisdiction": "in",
+      "rights": [
+        "patent"
+      ],
+      "text": "Draft rules G.S.R. 814(E) would add a code of conduct for patent agents to the Patents Rules, 2003, with complaints filed electronically and referred to a Disciplinary Committee.",
+      "links": [
+        {
+          "label": "Official Gazette",
+          "url": "https://egazette.gov.in/WriteReadData/2025/267434.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "trade-mark-agents-code-draft",
+      "title": "Trade mark agents: draft code of conduct",
+      "kind": "Draft",
+      "status": "Draft dated 31 October 2025; the 30-day comment period is over",
+      "date": "2025-10-31",
+      "jurisdiction": "in",
+      "rights": [
+        "trademark"
+      ],
+      "text": "Draft rules G.S.R. 813(E) would add a code of conduct for trade mark agents and attorneys to the Trade Marks Rules, 2017, with complaints to the Registrar in Form TM-DP and a Disciplinary Committee.",
+      "links": [
+        {
+          "label": "Official Gazette",
+          "url": "https://egazette.gov.in/WriteReadData/2025/267443.pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "swiss-design-law-treaty",
+      "title": "Switzerland: joining the Design Law Treaty",
+      "kind": "Consultation",
+      "status": "Open for comments until 25 March 2027",
+      "date": "2026-12-11",
+      "jurisdiction": "other",
+      "rights": [
+        "design"
+      ],
+      "text": "On 11 December 2026 the Federal Council opened a consultation on ratifying the Design Law Treaty. The Designs Act would not need amending; parts of the Designs Ordinance would.",
+      "links": [
+        {
+          "label": "Swiss IP Institute",
+          "url": "https://www.ige.ch/en/services/newsroom/news/news-details/bundesrat-eroeffnet-die-vernehmlassung-zum-vertrag-ueber-das-designrecht"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "eu-trade-secrets-proposal",
+      "title": "European Union: proposal to amend the Trade Secrets Directive",
+      "kind": "Proposed",
+      "status": "Proposed on 9 December 2026",
+      "date": "2026-12-09",
+      "jurisdiction": "eu",
+      "rights": [
+        "confidential"
+      ],
+      "text": "COM(2026) 1186 would add an administrative procedure for trade secrets of EU companies that have a foreign investor effectively taking part in management, where that investment has been through foreign investment screening. National authorities could take interim measures and impose financial penalties.",
+      "links": [
+        {
+          "label": "Council document 17113/26",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-17113-2026-INIT/en/pdf"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "uk-designs-reform",
+      "title": "United Kingdom: designs reform",
+      "kind": "Planned",
+      "status": "Government response published 4 November 2026; legislation to follow \"when parliamentary time allows\"",
+      "date": "2026-11-04",
+      "jurisdiction": "uk",
+      "rights": [
+        "design"
+      ],
+      "text": "The government plans search and examination of some design applications, a 30-month deferment period, and clearer protection for animated designs. It has dropped the proposed observation period and opposition process.",
+      "links": [
+        {
+          "label": "GOV.UK",
+          "url": "https://www.gov.uk/government/consultations/consultation-on-changes-to-the-uk-designs-framework"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "uk-sep-response",
+      "title": "United Kingdom: standard essential patents",
+      "kind": "Planned",
+      "status": "Government response published 13 October 2026",
+      "date": "2026-10-13",
+      "jurisdiction": "uk",
+      "rights": [
+        "patent"
+      ],
+      "text": "The government will explore early neutral evaluation of FRAND disputes in court and a voluntary register of standard-related patents at the IPO. It will not create a new rate-setting track in the IP Enterprise Court or change the law on injunctions.",
+      "links": [
+        {
+          "label": "GOV.UK",
+          "url": "https://www.gov.uk/government/consultations/consultation-on-standard-essential-patents-seps"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "us-late-petitions",
+      "title": "United States: late patent petitions",
+      "kind": "In force",
+      "status": "In force since 13 August 2026",
+      "date": "2026-08-13",
+      "jurisdiction": "us",
+      "rights": [
+        "patent"
+      ],
+      "text": "Petitions based on unintentional delay need additional information once the delay exceeds one year. The earlier threshold was two years.",
+      "links": [
+        {
+          "label": "Federal Register, 24 June 2026",
+          "url": "https://www.federalregister.gov/documents/2026/06/24/2026-12717/conditions-for-additional-information-and-fee-in-petitions-filed-in-patent-applications-and-patents"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "us-reexamination-parties",
+      "title": "United States: naming who is behind a reexamination request",
+      "kind": "Proposed",
+      "status": "Proposed; comments closed 21 August 2026",
+      "date": "2026-07-22",
+      "jurisdiction": "us",
+      "rights": [
+        "patent"
+      ],
+      "text": "The USPTO proposes that anyone requesting ex parte reexamination of another's patent must identify all real parties in interest. The statement would be kept confidential on request.",
+      "links": [
+        {
+          "label": "Federal Register, 22 July 2026",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14793/requirement-to-identify-all-real-parties-in-interest-to-a-third-party-request-for-an-ex-parte"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "us-foreign-applicants",
+      "title": "United States: foreign applicants must use a US patent practitioner",
+      "kind": "In force",
+      "status": "In force since 20 July 2026",
+      "date": "2026-07-20",
+      "jurisdiction": "us",
+      "rights": [
+        "patent"
+      ],
+      "text": "Patent applicants and owners domiciled outside the United States must be represented by a registered patent practitioner.",
+      "links": [
+        {
+          "label": "Federal Register, 20 March 2026",
+          "url": "https://www.federalregister.gov/documents/2026/03/20/2026-05564/required-use-by-foreign-applicants-and-patent-owners-of-a-patent-practitioner"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    },
+    {
+      "id": "nz-patents-amendment-bill",
+      "title": "New Zealand: Patents Amendment Bill",
+      "kind": "Passed",
+      "status": "Passed by Parliament (announced 2 June 2026); in force the day after Royal Assent",
+      "date": "2026-06-02",
+      "jurisdiction": "other",
+      "rights": [
+        "patent"
+      ],
+      "text": "Divisional applications stemming from applications under the Patents Act 1953 must meet the 2013 Act's tests of novelty, inventive step and support if filed after the change takes effect.",
+      "links": [
+        {
+          "label": "IPONZ",
+          "url": "https://www.iponz.govt.nz/news/parliament-passes-the-patents-amendment-bill"
+        }
+      ],
+      "reviewed_on": "2026-12-26"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ Owner: an Indian lawyer and a beginner coder. Explain what you change in plain w
 /src/components/             one .astro file per component
 /src/layouts/                Base.astro
 /src/pages/                  routes
-/src/content/                judgments/, tracking/ (Markdown + frontmatter); case-summaries.json (short approved summaries)
+/src/content/                judgments/, tracking/ (Markdown + frontmatter); case-summaries.json (short approved summaries); key-law-changes.json (approved law changes)
 /public/fonts/               self-hosted woff2 files and their licences
 /.github/workflows/          collect-and-deploy.yml
 /tests/                      node:test unit tests for scripts
@@ -66,6 +66,8 @@ Dark (navy) is the default for everyone; a toggle switches to light, stored in l
   data/judgments.json is permanent: never drop entries by age.
 - Law changes: official notices are re-labelled law/consultation from their headline (scripts/lib/law-type.mjs) and kept 12 months;
   every other page shows 30 days (owner's decision, 26 Dec 2026).
+- Key law changes (src/content/key-law-changes.json): permanent list; every entry is read from its source, approved by the owner
+  before publishing, and labelled AI-assisted.
 - A tracking entry (src/content/tracking) can have a `deadline` date, shown on that issue's timeline only. No separate deadlines page or home-page box (owner's decision, 26 Dec 2026).
 - Dedupe by canonical URL, then by normalised title + date.
 - Collector must never crash the whole run because one source fails: log it in status.json.

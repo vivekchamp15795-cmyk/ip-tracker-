@@ -34,6 +34,7 @@ const countText = `${items.length} ${items.length === 1 ? 'item' : 'items'} ${wi
     <p class="meta" data-result-count data-count-label={windowText} aria-live="polite">{countText}</p>
     <slot name="head" />
   </header>
+  <slot name="before" />
 
   {items.length === 0 ? (
     <EmptyState title={emptyTitle} message={emptyMessage} />
